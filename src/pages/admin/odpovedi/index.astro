@@ -86,7 +86,7 @@ const btn = 'inline-flex min-h-11 items-center rounded-lg px-4 text-sm font-medi
           </header>
           <p class="text-xs text-gray-500">
             {formatDate(r.updated_at)}, {r.user_name}, odpověď „{FEEDBACK_LABELS[r.answer]}“{sections.length > 0 && `, části: ${sections.join(', ')}`}
-            {r.current_version > r.lesson_version && `. Lekce je od připomínky upravená (verze ${r.lesson_version} → ${r.current_version}).`}
+            {r.current_version > r.lesson_version && `. Čtenář četl verzi ${r.lesson_version}, teď je ${r.current_version}.`}
           </p>
           {r.comment
             ? <p class="mt-2 break-words whitespace-pre-wrap border-l-4 border-gray-300 pl-3 text-sm text-gray-900">{r.comment}</p>

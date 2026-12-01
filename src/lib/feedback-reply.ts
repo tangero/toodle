@@ -110,7 +110,8 @@ export function buildReplyPayload(ctx: FeedbackReplyContext, adminNote = '') {
     odpoved_ctenare: ctx.answer === 3 ? 'nerozuměl jsem' : 'něco mi nesedělo',
     pripominka_ctenare: redactContacts(ctx.comment),
     oznacene_casti: picked,
-    lekce_od_pripominky_upravena: ctx.current_version > ctx.lesson_version,
+    // Čtenář četl starší verzi, než je teď. Neříká, že úpravu vyvolala právě tato připomínka.
+    lekce_upravena_od_verze_ctenare: ctx.current_version > ctx.lesson_version,
     text_lekce: htmlToText(html).slice(0, LESSON_TEXT_MAX),
     ...(adminNote.trim() ? { pokyn_autora_kurzu: adminNote.trim().slice(0, ADMIN_NOTE_MAX) } : {}),
   };
@@ -121,7 +122,7 @@ export const ADMIN_NOTE_MAX = 1000;
 const SYSTEM_PROMPT = `Jsi lektor Školy AI a odpovídáš čtenáři, který napsal připomínku k lekci e-mailového kurzu.
 Nejdřív si sám urči, o jakou připomínku jde, a podle toho odpověz:
 - Nejasnost: vysvětli to jinými slovy než lekce, jednoduše a s jedním příkladem z běžné práce.
-- Upozornění na chybu, zastaralý údaj nebo nejasné zadání: pokud je lekce od připomínky upravená (lekce_od_pripominky_upravena) a aktuální text věc řeší, napiš, že jsme lekci podle připomínky upravili, a krátce uveď, jak teď zní. Pokud ji neřeší, napiš, že to prověříme, a nic dalšího neslibuj.
+- Upozornění na chybu, zastaralý údaj nebo nejasné zadání: pokud čtenář četl starší verzi lekce (lekce_upravena_od_verze_ctenare) a aktuální text věc řeší, napiš, že v aktuální verzi lekce už je to upravené, a krátce uveď, jak teď zní. Netvrď, že úpravu vyvolala právě jeho připomínka, pokud to neříká pokyn autora kurzu. Pokud ji neřeší, napiš, že to prověříme, a nic dalšího neslibuj.
 - Věcná námitka nebo nesouhlas: uznej, co je na ní oprávněné, a vysvětli, proč lekce radí, co radí. Nepřikyvuj ke všemu.
 - Problém s ovládáním webu nebo e-mailů: řekni, co platí podle podkladů; když nevíš, napiš, že to prověříme.
 - Když je připomínka prázdná a čtenář jen označil části lekce: nabídni stručné vysvětlení těch částí.

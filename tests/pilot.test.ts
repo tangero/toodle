@@ -186,9 +186,9 @@ describe('podklady pro model: úprava lekce a pokyn admina', () => {
     lesson_body: '<p>Text.</p>', lesson_version: 1, current_version: 2,
   } as FeedbackReplyContext;
 
-  it('řekne modelu, že lekce je od připomínky upravená', () => {
-    expect(buildReplyPayload(base).lekce_od_pripominky_upravena).toBe(true);
-    expect(buildReplyPayload({ ...base, current_version: 1 }).lekce_od_pripominky_upravena).toBe(false);
+  it('řekne modelu, že čtenář četl starší verzi lekce', () => {
+    expect(buildReplyPayload(base).lekce_upravena_od_verze_ctenare).toBe(true);
+    expect(buildReplyPayload({ ...base, current_version: 1 }).lekce_upravena_od_verze_ctenare).toBe(false);
   });
 
   it('pokyn admina přidá jen neprázdný a zkrácený', () => {
