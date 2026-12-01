@@ -48,9 +48,11 @@ export const POST: APIRoute = async ({ request }) => {
   const logRow = await getOne<{ id: string; enrollment_id: string | null }>(
     env.DB, `SELECT id, enrollment_id FROM email_log WHERE resend_id = ?`, resendId,
   );
-  if (!logRow) return new Response('OK', { status: 200 });
-
   const now = toSqlDateTime(new Date());
+  if (!logRow) {
+    await recordCampaignEvent(event.type, resendId, now);
+    return new Response('OK', { status: 200 });
+  }
 
   switch (event.type) {
     case 'email.opened':
@@ -61,7 +63,9 @@ export const POST: APIRoute = async ({ request }) => {
       await run(env.DB, `UPDATE email_log SET clicked_at = ? WHERE id = ? AND clicked_at IS NULL`, now, logRow.id);
       break;
 
+    // Potlačený e-mail (adresa je v Resendu na seznamu potlačených po dřívějším vrácení) vůbec neodešel.
     case 'email.bounced':
+    case 'email.suppressed':
       await run(env.DB, `UPDATE email_log SET bounced_at = ? WHERE id = ?`, now, logRow.id);
       // Pause enrollment on hard bounce
       if (logRow.enrollment_id) {
@@ -87,6 +91,25 @@ export const POST: APIRoute = async ({ request }) => {
 
   return new Response('OK', { status: 200 });
 };
+
+/**
+ * Pozvánky (campaign_recipients) nejsou v email_log. Nedoručení a stížnost se zapíší k příjemci
+ * vlny, aby šlo před další vlnou posoudit doručitelnost. Kdo pozvánku označil jako spam,
+ * nabídky už nedostane (promo_opt_out_at), stejně jako po odhlášení odkazem.
+ */
+async function recordCampaignEvent(type: string, resendId: string, now: string): Promise<void> {
+  if (type === 'email.bounced' || type === 'email.suppressed') {
+    await run(env.DB, `UPDATE campaign_recipients SET bounced_at = COALESCE(bounced_at, ?) WHERE resend_id = ?`, now, resendId);
+  } else if (type === 'email.complained') {
+    await run(env.DB, `UPDATE campaign_recipients SET complained_at = COALESCE(complained_at, ?) WHERE resend_id = ?`, now, resendId);
+    await run(
+      env.DB,
+      `UPDATE users SET promo_opt_out_at = COALESCE(promo_opt_out_at, ?)
+        WHERE id IN (SELECT user_id FROM campaign_recipients WHERE resend_id = ?)`,
+      now, resendId,
+    );
+  }
+}
 
 async function verifyWebhookSignature(
   body: string,

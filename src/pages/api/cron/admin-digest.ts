@@ -5,6 +5,10 @@ import { adminDigestEmail } from '@lib/email-templates/admin-digest';
 
 import { env } from '@lib/env';
 import { isCronAuthorized } from '@lib/cron';
+import { draftPendingReplies, replyQueueCounts } from '@lib/feedback-reply';
+
+/** Kolik návrhů odpovědí na připomínky připraví jeden běh (placená volání modelu). */
+const DIGEST_DRAFT_LIMIT = 10;
 
 export const POST: APIRoute = async ({ request }) => {
 
@@ -25,6 +29,16 @@ export const POST: APIRoute = async ({ request }) => {
       getOne<{ count: number }>(env.DB, `SELECT COUNT(*) as count FROM email_log WHERE datetime(bounced_at) >= ${since}`),
     ]);
 
+  // Návrhy odpovědí na nové připomínky, aby je admin v přehledu jen schválil. Až po počtech za 24 hodin:
+  // volání modelu trvají minuty a posunula by okno přehledu. Chyba přehled nezastaví.
+  let drafts = { drafted: 0, failed: 0 };
+  try {
+    drafts = await draftPendingReplies(env, DIGEST_DRAFT_LIMIT);
+  } catch (err) {
+    console.error('admin-digest: návrhy odpovědí selhaly:', err);
+  }
+  const replyQueue = await replyQueueCounts(env.DB).catch(() => ({ waiting: 0, drafted: 0 }));
+
   const html = adminDigestEmail({
     newEnrollments: newEnrollments?.count ?? 0,
     completedEnrollments: completedEnrollments?.count ?? 0,
@@ -32,6 +46,8 @@ export const POST: APIRoute = async ({ request }) => {
     revenue: revenue?.total ?? 0,
     unmatchedPayments: unmatchedPayments?.count ?? 0,
     bouncedEmails: bouncedEmails?.count ?? 0,
+    repliesWaiting: replyQueue.waiting,
+    repliesDrafted: replyQueue.drafted,
     date: new Date().toLocaleDateString('cs-CZ'),
     appUrl: env.APP_URL,
   });
@@ -43,7 +59,7 @@ export const POST: APIRoute = async ({ request }) => {
     tags: [{ name: 'type', value: 'admin-digest' }],
   });
 
-  return new Response(JSON.stringify({ ok: true }), {
+  return new Response(JSON.stringify({ ok: true, drafts }), {
     headers: { 'Content-Type': 'application/json' },
   });
 };

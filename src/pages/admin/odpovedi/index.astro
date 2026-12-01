@@ -1,20 +1,28 @@
 ---
 /**
- * Připomínky čtenářů k lekcím (odpovědi 2 a 3 s upřesněním) a stav odpovědí na ně.
+ * Připomínky čtenářů k lekcím (odpovědi 2 a 3 s upřesněním) a odpovědi na ně.
+ *
+ * Návrhy odpovědí připravuje jazykový model sám (denní cron admin-digest, nebo tlačítko
+ * „Připravit návrhy“). V seznamu jde koncept rovnou upravit, uložit a odeslat; detail
+ * připomínky nabízí navíc nový návrh s vlastním pokynem.
  * Text připomínek píše uživatel: vypisuje se jen jako `{text}`, nikdy přes set:html.
  */
 import AdminLayout from '@layouts/AdminLayout.astro';
 import { getAll } from '@lib/db';
 import { env } from '@lib/env';
 import { FEEDBACK_LABELS, parseSectionsJson, type FeedbackAnswer } from '@lib/feedback';
+import { REPLY_MAX_LENGTH, REPLY_MODEL } from '@lib/feedback-reply';
 
 const rows = await getAll<{
   id: string; answer: FeedbackAnswer; comment: string; sections_json: string; updated_at: string;
-  lesson_title: string; position: number; course_title: string; user_name: string; reply_status: string | null;
+  lesson_version: number; current_version: number;
+  lesson_title: string; position: number; course_title: string; user_name: string;
+  reply_status: 'draft' | 'sending' | 'sent' | null; reply_body: string | null; reply_model: string | null; reply_sent_at: string | null;
 }>(
   env.DB,
-  `SELECT f.id, f.answer, f.comment, f.sections_json, f.updated_at, l.title AS lesson_title, l.position,
-          c.title AS course_title, u.name AS user_name, r.status AS reply_status
+  `SELECT f.id, f.answer, f.comment, f.sections_json, f.updated_at, f.lesson_version, l.version AS current_version,
+          l.title AS lesson_title, l.position, c.title AS course_title, u.name AS user_name,
+          r.status AS reply_status, r.body AS reply_body, r.model AS reply_model, r.sent_at AS reply_sent_at
      FROM lesson_feedback f
      JOIN enrollments e ON e.id = f.enrollment_id
      JOIN users u ON u.id = e.user_id AND u.deleted_at IS NULL
@@ -25,37 +33,100 @@ const rows = await getAll<{
     ORDER BY (r.status = 'sent'), f.updated_at DESC
     LIMIT 300`,
 );
-const waiting = rows.filter((r) => r.reply_status !== 'sent').length;
+const open = rows.filter((r) => r.reply_status !== 'sent');
+const sent = rows.filter((r) => r.reply_status === 'sent');
+const withoutDraft = open.filter((r) => !r.reply_status).length;
+
+const params = Astro.url.searchParams;
+const stav = params.get('stav') ?? '';
+const touched = params.get('u') ?? '';
+const notices: Record<string, [string, string]> = {
+  navrhy: ['ok', `Připraveno návrhů: ${params.get('n') ?? 0}${Number(params.get('chyby') ?? 0) > 0 ? `, nepovedlo se: ${params.get('chyby')}` : ''}.`],
+  ulozeno: ['ok', 'Koncept je uložený.'],
+  odeslano: ['ok', 'Odpověď odešla čtenáři.'],
+  'chyba-odeslani': ['err', 'E-mail se nepodařilo odeslat, koncept zůstal uložený. Zkuste to znovu.'],
+  prazdne: ['err', 'Text odpovědi je prázdný.'],
+  'odesila-se': ['err', 'Odpověď se právě odesílá, nebo se odeslání přerušilo. Za 10 minut ji můžete odeslat znovu.'],
+};
+const notice = notices[stav];
 const formatDate = (v: string) => v.slice(0, 10).split('-').reverse().map(Number).join('. ');
-const badge: Record<string, string> = { draft: 'koncept', sending: 'odesílá se', sent: 'odesláno' };
+const btn = 'inline-flex min-h-11 items-center rounded-lg px-4 text-sm font-medium';
 ---
 
 <AdminLayout title="Odpovědi na připomínky">
-  <p class="mb-6 max-w-3xl text-sm text-gray-600">
-    Čtenáři, kteří u lekce odpověděli „{FEEDBACK_LABELS[2]}“ nebo „{FEEDBACK_LABELS[3]}“ a upřesnili, čemu nerozuměli.
-    Na každou připomínku můžete poslat vysvětlení. Návrh připraví jazykový model, vy ho upravíte a odešlete.
-    Bez odpovědi: {waiting}.
+  <p class="mb-4 max-w-3xl text-sm text-gray-600">
+    Čtenáři, kteří u lekce odpověděli „{FEEDBACK_LABELS[2]}“ nebo „{FEEDBACK_LABELS[3]}“ a upřesnili proč.
+    Návrh odpovědi připraví model {REPLY_MODEL} sám (jednou denně spolu s denním přehledem, nebo hned tlačítkem níže). Přečtěte ho, upravte a odešlete.
+    Oslovení, poděkování a podpis doplní e-mail. Čeká: {open.length}, z toho bez návrhu {withoutDraft}.
   </p>
 
-  {rows.length === 0 ? <p class="text-sm text-gray-500">Zatím žádné připomínky.</p> : (
-    <ul class="max-w-4xl divide-y divide-gray-100 rounded-xl border border-gray-200 bg-white">
-      {rows.map((r) => {
-        const sections = parseSectionsJson(r.sections_json).map((s) => s.title);
-        return (
+  {notice && (
+    <p role="status" class={`mb-4 max-w-3xl rounded-lg border p-3 text-sm ${notice[0] === 'ok' ? 'border-green-200 bg-green-50 text-green-900' : 'border-red-200 bg-red-50 text-red-900'}`}>{notice[1]}</p>
+  )}
+
+  {withoutDraft > 0 && (
+    <form method="post" action="/api/admin/feedback-replies/draft-all" class="mb-6">
+      <button type="submit" class={`${btn} border border-gray-300 bg-white text-gray-900`}>Připravit návrhy ({Math.min(withoutDraft, 5)} z {withoutDraft})</button>
+      <span class="ml-2 text-xs text-gray-500">Placená volání modelu, trvá až několik minut. Existující koncepty nepřepíše.</span>
+    </form>
+  )}
+
+  {rows.length === 0 && <p class="text-sm text-gray-500">Zatím žádné připomínky.</p>}
+
+  <div class="max-w-4xl space-y-4">
+    {open.map((r) => {
+      const sections = parseSectionsJson(r.sections_json).map((s) => s.title);
+      return (
+        <article id={`p-${r.id}`} class={`rounded-xl border bg-white p-4 ${touched === r.id ? 'border-gray-900' : 'border-gray-200'}`}>
+          <header class="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 class="font-medium text-gray-900">{r.course_title}, {r.position}. {r.lesson_title}</h2>
+            <span class={`rounded-full px-2 py-0.5 text-xs font-medium ${r.reply_status ? 'bg-amber-100 text-amber-800' : 'bg-gray-100 text-gray-700'}`}>
+              {r.reply_status === 'sending' ? 'odesílá se' : r.reply_status === 'draft' ? 'návrh k odeslání' : 'bez návrhu'}
+            </span>
+          </header>
+          <p class="text-xs text-gray-500">
+            {formatDate(r.updated_at)}, {r.user_name}, odpověď „{FEEDBACK_LABELS[r.answer]}“{sections.length > 0 && `, části: ${sections.join(', ')}`}
+            {r.current_version > r.lesson_version && `. Čtenář četl verzi ${r.lesson_version}, teď je ${r.current_version}.`}
+          </p>
+          {r.comment
+            ? <p class="mt-2 break-words whitespace-pre-wrap border-l-4 border-gray-300 pl-3 text-sm text-gray-900">{r.comment}</p>
+            : <p class="mt-2 text-sm text-gray-500">Bez slovní připomínky.</p>}
+
+          {r.reply_status === 'draft' ? (
+            <form method="post" action={`/api/admin/feedback-replies/${r.id}`} class="mt-3 space-y-2">
+              <input type="hidden" name="z" value="seznam" />
+              <label for={`body-${r.id}`} class="block text-sm font-medium text-gray-900">Odpověď čtenáři</label>
+              <textarea id={`body-${r.id}`} name="body" rows="9" maxlength={REPLY_MAX_LENGTH}
+                class="w-full rounded-lg border border-gray-300 p-3 text-sm">{r.reply_body ?? ''}</textarea>
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="submit" name="action" value="save" class={`${btn} border border-gray-300 bg-white text-gray-900`}>Uložit</button>
+                <button type="submit" name="action" value="send" class={`${btn} bg-gray-900 text-white`}>Schválit a odeslat</button>
+                <a href={`/admin/odpovedi/${r.id}`} class="text-sm text-gray-600 underline hover:text-gray-900">Nový návrh s pokynem</a>
+              </div>
+            </form>
+          ) : r.reply_status === 'sending' ? (
+            <p class="mt-3 text-sm"><a href={`/admin/odpovedi/${r.id}`} class="underline">Otevřít odesílanou odpověď</a></p>
+          ) : (
+            <p class="mt-3 text-sm"><a href={`/admin/odpovedi/${r.id}`} class="underline">Napsat odpověď nebo připravit návrh</a></p>
+          )}
+        </article>
+      );
+    })}
+  </div>
+
+  {sent.length > 0 && (
+    <>
+      <h2 class="mt-10 mb-3 text-lg font-bold text-gray-900">Odeslané ({sent.length})</h2>
+      <ul class="max-w-4xl divide-y divide-gray-100 rounded-xl border border-gray-200 bg-white">
+        {sent.map((r) => (
           <li>
             <a href={`/admin/odpovedi/${r.id}`} class="block px-4 py-3 hover:bg-gray-50">
-              <span class="flex flex-wrap items-baseline justify-between gap-2">
-                <span class="font-medium text-gray-900">{r.course_title}, {r.position}. {r.lesson_title}</span>
-                <span class={`rounded-full px-2 py-0.5 text-xs font-medium ${r.reply_status === 'sent' ? 'bg-green-100 text-green-800' : r.reply_status ? 'bg-amber-100 text-amber-800' : 'bg-gray-100 text-gray-700'}`}>
-                  {r.reply_status ? badge[r.reply_status] : 'bez odpovědi'}
-                </span>
-              </span>
-              <span class="block text-xs text-gray-500">{formatDate(r.updated_at)}, {r.user_name}, odpověď {r.answer}{sections.length > 0 && `, části: ${sections.join(', ')}`}</span>
-              {r.comment && <span class="mt-1 block break-words whitespace-pre-wrap text-sm text-gray-700">{r.comment}</span>}
+              <span class="font-medium text-gray-900">{r.course_title}, {r.position}. {r.lesson_title}</span>
+              <span class="block text-xs text-gray-500">{r.user_name}, odesláno {r.reply_sent_at && formatDate(r.reply_sent_at)}</span>
             </a>
           </li>
-        );
-      })}
-    </ul>
+        ))}
+      </ul>
+    </>
   )}
 </AdminLayout>

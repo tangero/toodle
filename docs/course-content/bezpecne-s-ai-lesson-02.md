@@ -7,7 +7,8 @@
 - Název: Osobní a citlivé údaje: co nenahrávat a jak text anonymizovat
 - Předmět e-mailu: Lekce 2: Jména pryč, práce zůstane
 - Preheader: Semafor na data a pět minut ruční práce, po které můžete AI dát i citlivý text.
-- Délka čtení: 7 minut
+- Délka čtení: 8 minut
+- Odstavec „A co vaše vlastní zdraví?“ doplněn 1. 12. 2026 po připomínce čtenáře. Neobsahuje nová fakta o produktech, nastavení odkazuje na lekci 1, ověřování na lekci 3.
 - Poznámka pro autory: cvičný e-mail v lekci je smyšlený, jména, adresa i číslo zakázky jsou vymyšlené.
 - Právní tvrzení revidována 16. 11. 2026 podle článku https://www.marigold.cz/item/smlouvy-ai-gdpr/ (ověřený právníkem). Z článku pocházejí: právní titul a nezbytný rozsah, pseudonymizace jako stále osobní údaj, odstranění údajů před odesláním, obchodní tajemství a NDA jako samostatná překážka, kontrola PDF.
 - Ověřit před publikací: zařazení rodných čísel a čísel dokladů do červené je praktické doporučení lekce, článek je výslovně neuvádí (v červené má hesla, zvláštní kategorie údajů a důvěrné informace, které se nesmějí předat).
@@ -50,6 +51,14 @@
 </ul>
 
 <p>Dobrá pomůcka pro oranžovou: <strong>vadilo by tomu člověku, kdyby věděl, že to do AI vkládám?</strong> Pokud ano, anonymizujte.</p>
+
+<p><strong>A co vaše vlastní zdraví?</strong> Červená platí pro zdravotní údaje <em>jiných</em> lidí. O svých vlastních rozhodujete sami a AI umí dobře vysvětlit lékařskou zprávu nebo pomoct připravit otázky pro lékaře. Vymýšlet si „kamaráda“, kterému se něco děje, nemusíte. Konverzace je stejně ve vašem účtu. Rozumnější je tohle:</p>
+
+<ul>
+  <li><p><strong>Ptejte se na věc, ne na sebe.</strong> Popište příznaky, hodnoty nebo diagnózu, ale bez jména, rodného čísla, data narození, čísla pojištěnce a jmen lékařů. Ze zprávy vložte jen potřebnou část, ne celý dokument s hlavičkou.</p></li>
+  <li><p><strong>Nastavte si soukromí.</strong> Na citlivé věci použijte inkognito nebo dočasný chat a vypněte trénování na svých konverzacích. Obojí jste si prošli včera v lekci 1.</p></li>
+  <li><p><strong>Odpověď berte jako přípravu</strong> na rozhovor s lékařem, ne jako náhradu za něj. AI nevidí vaše vyšetření a může se splést stejně jako u jiných faktů (víc v lekci 3).</p></li>
+</ul>
 
 <h3><strong>2. Proč na osobních údajích záleží</strong></h3>
 

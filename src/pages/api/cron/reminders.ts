@@ -3,7 +3,7 @@ import { getAll, run } from '@lib/db';
 import { sendEmail, logEmail, listUnsubscribeHeaders, isAlreadySentConflict } from '@lib/email';
 import { reminderEmail } from '@lib/email-templates/reminder';
 import { ratingRequestEmail } from '@lib/email-templates/rating-request';
-import { createRatingToken, createUnsubscribeToken } from '@lib/unsubscribe';
+import { createNextLessonToken, createRatingToken, createUnsubscribeToken } from '@lib/unsubscribe';
 import { toSqlDateTime } from '@lib/time';
 import { logAudit } from '@lib/audit';
 import { isCronAuthorized } from '@lib/cron';
@@ -15,9 +15,9 @@ const RATING_BATCH_SIZE = 100;
 /**
  * Denní cron se dvěma nezávislými úkoly:
  *
- * 1. Připomínky. On-click kurzy, kde uživatel 3+ dny nepokročil: jedna připomínka a stav `stalled`.
- *    Ze stavu `stalled` lze dál normálně pokračovat tlačítkem „Hotovo“ (vrátí se na `active`).
- *    Připomínka se pošle jen jednou – stalled zápisy už se znovu nevybírají.
+ * 1. Připomínky. On-click kurzy, kde uživatel 3+ dny nepokročil: připomínka a stav `stalled`,
+ *    po dalším týdnu druhá a poslední (viz sendStalledReminders). Ze stavu `stalled` lze dál
+ *    normálně pokračovat (vrátí se na `active`).
  * 2. Žádosti o hodnocení: jednou, tři dny po dokončení kurzu (viz sendRatingRequests).
  *
  * Chyba v jednom úkolu nezastaví druhý.
@@ -52,18 +52,32 @@ export const POST: APIRoute = async ({ request }) => {
   });
 };
 
+interface StalledRow {
+  id: string; current_lesson: number; run_no: number;
+  user_email: string; course_title: string; last_lesson_id: string | null;
+}
+
+const STALLED_SELECT = `
+  SELECT e.id, e.current_lesson, e.run_no, u.email as user_email, c.title as course_title,
+         (SELECT l.id FROM lessons l WHERE l.course_id = e.course_id AND l.position = e.current_lesson - 1) as last_lesson_id
+  FROM enrollments e
+  JOIN users u ON e.user_id = u.id AND u.deleted_at IS NULL
+  JOIN courses c ON e.course_id = c.id`;
+
+/** Kdy čtenář dostal naposledy lekci (nebo uvítání při startu kurzu). */
+const LAST_LESSON_AT = `(SELECT MAX(datetime(el.sent_at)) FROM email_log el
+   WHERE el.enrollment_id = e.id AND el.template IN ('lesson', 'welcome'))`;
+
+/**
+ * Připomínky u kurzů na potvrzení, dvě nejvýš:
+ * - první 3 dny po poslední lekci (zápis přejde do `stalled`),
+ * - druhá a poslední týden po první, když čtenář mezitím nepokračoval.
+ * Obě nesou odkaz, který pošle další lekci bez přihlášení.
+ */
 async function sendStalledReminders(): Promise<number> {
-  const stalled = await getAll<{
-    id: string; current_lesson: number;
-    user_email: string; user_name: string; course_title: string;
-  }>(
+  const first = await getAll<StalledRow>(
     env.DB,
-    `SELECT e.id, e.current_lesson,
-            u.email as user_email, u.name as user_name,
-            c.title as course_title
-     FROM enrollments e
-     JOIN users u ON e.user_id = u.id AND u.deleted_at IS NULL
-     JOIN courses c ON e.course_id = c.id
+    `${STALLED_SELECT}
      WHERE e.status = 'active'
        AND c.delivery_mode = 'on_click'
        AND e.next_send_at IS NULL
@@ -71,36 +85,70 @@ async function sendStalledReminders(): Promise<number> {
            < datetime('now', '-3 days')
      LIMIT 200`,
   );
+  const final = await getAll<StalledRow>(
+    env.DB,
+    `${STALLED_SELECT}
+     WHERE e.status = 'stalled'
+       AND c.delivery_mode = 'on_click'
+       AND NOT EXISTS (SELECT 1 FROM email_log r WHERE r.enrollment_id = e.id AND r.template = 'reminder_final'
+                         AND datetime(r.sent_at) > ${LAST_LESSON_AT})
+       AND EXISTS (SELECT 1 FROM email_log r WHERE r.enrollment_id = e.id AND r.template = 'reminder'
+                     AND datetime(r.sent_at) > ${LAST_LESSON_AT})
+       AND (SELECT MAX(datetime(r.sent_at)) FROM email_log r WHERE r.enrollment_id = e.id AND r.template = 'reminder')
+           < datetime('now', '-7 days')
+       -- Na adresu, kam se e-mail vrátil (i první připomínka), už nepíšeme.
+       AND NOT EXISTS (SELECT 1 FROM email_log b WHERE b.enrollment_id = e.id AND b.bounced_at IS NOT NULL)
+     LIMIT 200`,
+  );
 
   let reminded = 0;
-  for (const enrollment of stalled) {
-    try {
-      const unsubToken = await createUnsubscribeToken(enrollment.id, env.JWT_SECRET);
-      const { id: resendId } = await sendEmail(env, {
-        to: enrollment.user_email,
-        subject: `Pokračujte v kurzu ${enrollment.course_title}`,
-        html: reminderEmail(
-          enrollment.course_title,
-          enrollment.current_lesson,
-          enrollment.id,
-          env.APP_URL,
-          unsubToken,
-        ),
-        tags: [{ name: 'type', value: 'reminder' }],
-        headers: listUnsubscribeHeaders(env.APP_URL, unsubToken),
-        idempotencyKey: `reminder-${enrollment.id}-${enrollment.current_lesson}`,
-      });
-
-      await logEmail(env, { enrollmentId: enrollment.id, template: 'reminder', resendId });
-      await run(env.DB, `UPDATE enrollments SET status = 'stalled' WHERE id = ? AND status = 'active'`, enrollment.id);
-      await logAudit(env.DB, 'cron', 'reminder.sent', enrollment.id);
-      reminded++;
-    } catch (err) {
-      console.error(`Reminder error for ${enrollment.id}:`, err);
+  for (const [rows, isFinal] of [[first, false], [final, true]] as const) {
+    for (const enrollment of rows) {
+      try {
+        await sendReminder(enrollment, isFinal);
+        reminded++;
+      } catch (err) {
+        console.error(`Reminder error for ${enrollment.id}:`, err);
+      }
     }
   }
-
   return reminded;
+}
+
+async function sendReminder(enrollment: StalledRow, isFinal: boolean): Promise<void> {
+  const lastPosition = enrollment.current_lesson - 1;
+  if (lastPosition < 1 || !enrollment.last_lesson_id) return;
+  const unsubToken = await createUnsubscribeToken(enrollment.id, env.JWT_SECRET);
+  const nextToken = await createNextLessonToken(enrollment.id, enrollment.last_lesson_id, env.JWT_SECRET);
+  const template = isFinal ? 'reminder_final' : 'reminder';
+  let resendId: string | null = null;
+  try {
+    const sent = await sendEmail(env, {
+      to: enrollment.user_email,
+      subject: `Pokračujte v kurzu ${enrollment.course_title}`,
+      html: reminderEmail({
+        courseTitle: enrollment.course_title,
+        lastLessonPosition: lastPosition,
+        nextLessonUrl: `${env.APP_URL}/dalsi-lekce/${nextToken}`,
+        enrollmentId: enrollment.id,
+        appUrl: env.APP_URL,
+        unsubscribeToken: unsubToken,
+        final: isFinal,
+      }),
+      tags: [{ name: 'type', value: 'reminder' }],
+      headers: listUnsubscribeHeaders(env.APP_URL, unsubToken),
+      idempotencyKey: `${template}-${enrollment.id}-${enrollment.run_no}-${enrollment.current_lesson}`,
+    });
+    resendId = sent.id;
+  } catch (err) {
+    if (!isAlreadySentConflict(err)) throw err;
+  }
+
+  await logEmail(env, { enrollmentId: enrollment.id, template, resendId });
+  if (!isFinal) {
+    await run(env.DB, `UPDATE enrollments SET status = 'stalled' WHERE id = ? AND status = 'active'`, enrollment.id);
+  }
+  await logAudit(env.DB, 'cron', isFinal ? 'reminder.final' : 'reminder.sent', enrollment.id);
 }
 
 /**

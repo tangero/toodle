@@ -47,6 +47,9 @@ export interface CampaignCounts {
   failed: number;
   skipped: number;
   total: number;
+  /** Nedoručené pozvánky a stížnosti na spam podle webhooku Resendu. */
+  bounced: number;
+  complained: number;
 }
 
 export interface InvitationTemplate extends InvitationTemplateInput {
@@ -58,11 +61,19 @@ export async function campaignCounts(db: D1Database, campaign: string): Promise<
   const rows = await getAll<{ status: keyof CampaignCounts; n: number }>(
     db, `SELECT status, COUNT(*) AS n FROM campaign_recipients WHERE campaign = ? GROUP BY status`, campaign,
   );
-  const counts: CampaignCounts = { pending: 0, sending: 0, sent: 0, failed: 0, skipped: 0, total: 0 };
+  const counts: CampaignCounts = { pending: 0, sending: 0, sent: 0, failed: 0, skipped: 0, total: 0, bounced: 0, complained: 0 };
   for (const r of rows) {
+    if (!(r.status in counts)) continue;
     counts[r.status] = r.n;
     counts.total += r.n;
   }
+  const events = await getOne<{ bounced: number; complained: number }>(
+    db,
+    `SELECT COUNT(bounced_at) AS bounced, COUNT(complained_at) AS complained FROM campaign_recipients WHERE campaign = ?`,
+    campaign,
+  );
+  counts.bounced = events?.bounced ?? 0;
+  counts.complained = events?.complained ?? 0;
   return counts;
 }
 
@@ -127,7 +138,7 @@ export async function invitationCourses(db: D1Database): Promise<InvitationCours
   return getAll<InvitationCourse>(
     db,
     // Stejný počet lekcí jako v katalogu (courses.lesson_count).
-    `SELECT slug, title, lesson_count FROM courses WHERE status = 'published' ORDER BY sort_order, title`,
+    `SELECT slug, title, lesson_count, requirements FROM courses WHERE status = 'published' ORDER BY sort_order, title`,
   );
 }
 

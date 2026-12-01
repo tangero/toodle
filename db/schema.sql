@@ -227,6 +227,9 @@ CREATE TABLE IF NOT EXISTS campaign_recipients (
   sent_at TEXT,
   resend_id TEXT,
   error TEXT,
+  -- Nedoručení a stížnost na spam z webhooku Resendu (migrace 0012).
+  bounced_at TEXT,
+  complained_at TEXT,
   created_at TEXT NOT NULL DEFAULT (datetime('now')),
   PRIMARY KEY (campaign, user_id)
 );

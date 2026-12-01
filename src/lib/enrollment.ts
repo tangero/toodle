@@ -11,7 +11,7 @@ import { sendEmail, logEmail, listUnsubscribeHeaders, isAlreadySentConflict } fr
 import { lessonEmail } from './email-templates/lesson';
 import { completionEmail } from './email-templates/completion';
 import { welcomeEmail } from './email-templates/welcome';
-import { createFeedbackToken, createPromoOptOutToken, createUnsubscribeToken } from './unsubscribe';
+import { createFeedbackToken, createNextLessonToken, createPromoOptOutToken, createUnsubscribeToken } from './unsubscribe';
 import { loadEventTips, type EventTip } from './events';
 import type { PromoData } from './email-templates/base';
 import { nextDeliverySlot, toSqlDateTime, formatPragueDateTime } from './time';
@@ -179,6 +179,10 @@ export async function deliverNextLesson(
     const feedbackUrl = row.delivery_mode === 'next_workday'
       ? `${env.APP_URL}/srozumitelnost/${await createFeedbackToken(row.id, lesson.id, env.JWT_SECRET)}`
       : undefined;
+    // U kurzů na potvrzení pošle další lekci odkaz s tokenem, bez přihlášení.
+    const nextLessonUrl = row.delivery_mode === 'on_click' && !isLast
+      ? `${env.APP_URL}/dalsi-lekce/${await createNextLessonToken(row.id, lesson.id, env.JWT_SECRET)}`
+      : undefined;
     const result = await sendEmail(env, {
       to: row.user_email,
       subject: `Lekce ${lesson.position}: ${lesson.title} — ${row.course_title}`,
@@ -194,6 +198,7 @@ export async function deliverNextLesson(
         appUrl: env.APP_URL,
         unsubscribeToken: unsubToken,
         feedbackUrl,
+        nextLessonUrl,
         promo,
       }),
       tags: [{ name: 'type', value: 'lesson' }],

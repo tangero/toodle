@@ -9,7 +9,7 @@
 - Preheader: Rešerše z webu do reportu, koncept e-mailu, který neodejde, a prompt injection v praxi.
 - Délka čtení: 7 minut + asi 25 minut práce
 - Režim doručení: on_click
-- Fakta o funkcích ověřena: 12. 11. 2026 (academy.claude.com „Navigating the Claude desktop app“ – vestavěný prohlížeč; support.claude.com „Use Claude Cowork safely“, „Use connectors…“, „Claude Cowork and chat are one Claude“)
+- Fakta o funkcích ověřena: 12. 11. 2026, konektory (umístění, platnost pro účet) 1. 12. 2026 po připomínce čtenáře (academy.claude.com „Navigating the Claude desktop app“ – vestavěný prohlížeč; support.claude.com „Use Claude Cowork safely“, „Use connectors…“, „Claude Cowork and chat are one Claude“)
 
 ## Tělo e-mailu
 
@@ -38,7 +38,7 @@
 <ul>
   <li><p><strong>Vyhledávání na webu.</strong> Agent hledá a čte stránky. Nejbezpečnější, jen čte.</p></li>
   <li><p><strong>Prohlížeč.</strong> V Claude Desktop je vestavěný prohlížeč: Claude v něm otevírá stránky, kliká a vyplňuje formuláře a vy vidíte každý krok. Když má na webu poprvé něco udělat, zeptá se, jestli to povolíte jednou, vždy, nebo vůbec. Existuje i rozšíření Claude do Chromu. Tohle dnes nepotřebujeme.</p></li>
-  <li><p><strong>Konektory.</strong> Propojení s poštou, diskem nebo kalendářem. Agent má vaše oprávnění. Najdete je v <em>Customize → Connectors</em>.</p></li>
+  <li><p><strong>Konektory.</strong> Propojení s poštou, diskem nebo kalendářem. Agent má vaše oprávnění. V Claude je najdete v nabídce <em>Customize → Connectors</em>, v aplikaci pro počítač i na webu claude.ai stejně. Připojení platí pro celý váš účet Claude, v konkrétní konverzaci ho zapnete nebo vypnete přes <em>+</em> pod polem pro zprávu. <a target="_blank" rel="noopener noreferrer nofollow" href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">Nápověda Claude ke konektorům</a>.</p></li>
 </ul>
 
 <h3><strong>Dnešní úkol, krok 1: doplňte report z webu</strong></h3>
@@ -56,7 +56,7 @@ Nejdřív mi napiš plán a počkej na souhlas.“</strong></p>
 
 <h3><strong>Krok 2: koncept e-mailu, který neodejde</strong></h3>
 
-<p>Tenhle krok je pro ty, kdo mají v Claude připojenou poštu (Gmail nebo Microsoft 365) a smějí ji připojit. Pokud ne, nahraďte slova „v mé poště“ slovy „jako textový soubor ve složce Kurz AI“.</p>
+<p>Tenhle krok je pro ty, kdo mají v Claude připojenou poštu přes konektor (Gmail nebo Microsoft 365, viz výše) a smějí ji připojit. Pokud ne, nahraďte slova „v mé poště“ slovy „jako textový soubor ve složce Kurz AI“.</p>
 
 <p><strong>„Připrav v mé poště koncept e-mailu pro kolegu: posílám mu report o hospodaření Prahy a prosím o připomínky do pátku. Do 100 slov, věcně. Shrň tři hlavní zjištění z reportu. E-mail neodesílej, jen ulož jako koncept. Příjemce nevyplňuj, toho doplním já.“</strong></p>
 

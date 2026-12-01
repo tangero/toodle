@@ -8,7 +8,7 @@ import {
   validateInvitationTemplateInput,
 } from '@lib/email-templates/invitation';
 import { feedbackReplyEmail, plainTextToParagraphs } from '@lib/email-templates/feedback-reply';
-import { buildReplyPayload, cleanReplyDraft, REPLY_MAX_LENGTH, stripEmoji, type FeedbackReplyContext } from '@lib/feedback-reply';
+import { buildReplyPayload, cleanReplyDraft, redactContacts, REPLY_MAX_LENGTH, stripEmoji, type FeedbackReplyContext } from '@lib/feedback-reply';
 
 const APP = 'https://skola.example';
 
@@ -177,6 +177,39 @@ describe('podklady pro model', () => {
     expect(payload.oznacene_casti).toEqual([{ nazev: 'Kontext', text: 'Text o kontextu.' }]);
     expect(payload.odpoved_ctenare).toBe('nerozuměl jsem');
     expect(payload.text_lekce).toContain('Jiný text.');
+  });
+});
+
+describe('podklady pro model: úprava lekce a pokyn admina', () => {
+  const base = {
+    answer: 2, comment: 'Chyba v textu', sections_json: '[]', course_title: 'Kurz', lesson_title: 'Lekce',
+    lesson_body: '<p>Text.</p>', lesson_version: 1, current_version: 2,
+  } as FeedbackReplyContext;
+
+  it('řekne modelu, že čtenář četl starší verzi lekce', () => {
+    expect(buildReplyPayload(base).lekce_upravena_od_verze_ctenare).toBe(true);
+    expect(buildReplyPayload({ ...base, current_version: 1 }).lekce_upravena_od_verze_ctenare).toBe(false);
+  });
+
+  it('pokyn admina přidá jen neprázdný a zkrácený', () => {
+    expect(buildReplyPayload(base)).not.toHaveProperty('pokyn_autora_kurzu');
+    expect(buildReplyPayload(base, '   ')).not.toHaveProperty('pokyn_autora_kurzu');
+    expect(buildReplyPayload(base, ' Lekci jsme opravili. ').pokyn_autora_kurzu).toBe('Lekci jsme opravili.');
+    expect(buildReplyPayload(base, 'x'.repeat(5000)).pokyn_autora_kurzu?.length).toBe(1000);
+  });
+});
+
+describe('kontakty z připomínky se modelu neposílají', () => {
+  it('nahradí e-mail a telefon, čísla lekcí a data nechá', () => {
+    expect(redactContacts('Lekce nepřišla na jana.novakova@seznam.cz, volejte 601 234 567.'))
+      .toBe('Lekce nepřišla na [e-mail], volejte [telefon].');
+    expect(redactContacts('+420 601234567')).toBe('[telefon]');
+    expect(redactContacts('V lekci 3 je rok 2026 a 15 % slevy, krok 2.')).toBe('V lekci 3 je rok 2026 a 15 % slevy, krok 2.');
+  });
+
+  it('podklady pro model nesou připomínku bez kontaktu', () => {
+    const ctx = { answer: 2, comment: 'Pište na a@b.cz', sections_json: '[]', course_title: 'K', lesson_title: 'L', lesson_body: '<p>x</p>', lesson_version: 1, current_version: 1 } as FeedbackReplyContext;
+    expect(buildReplyPayload(ctx).pripominka_ctenare).toBe('Pište na [e-mail]');
   });
 });
 

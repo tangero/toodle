@@ -1,0 +1,126 @@
+---
+/**
+ * „Mám přečteno, pošlete další lekci“ u kurzů na potvrzení, bez přihlášení. Odkaz s podepsaným
+ * tokenem (zápis + id lekce) je v e-mailu s lekcí a v připomínce.
+ *
+ * GET nic neodesílá (odkazy z e-mailů otevírají i skenery pošty), jen ukáže tlačítko. Lekci
+ * pošle až POST na /api/next-lesson/[token]. Po odeslání stránka nabídne odpověď na
+ * srozumitelnost dočtené lekce; ta je dobrovolná a s odesláním lekce nesouvisí.
+ */
+import SiteLayout from '@layouts/SiteLayout.astro';
+import { loadNextLessonContext } from '@lib/next-lesson';
+import { createFeedbackToken } from '@lib/unsubscribe';
+import { getOne } from '@lib/db';
+import { env } from '@lib/env';
+
+const { token = '' } = Astro.params;
+const stav = Astro.url.searchParams.get('stav') ?? '';
+
+const ctx = await loadNextLessonContext(env, token);
+
+const answered = ctx
+  ? !!(await getOne<{ id: string }>(
+      env.DB,
+      `SELECT f.id FROM lesson_feedback f JOIN lessons l ON l.id = f.lesson_id
+        WHERE f.enrollment_id = ? AND l.course_id = ? AND l.position = ?`,
+      ctx.row.id, ctx.row.course_id, ctx.lessonPosition,
+    ))
+  : false;
+const lessonId = ctx
+  ? (await getOne<{ id: string }>(env.DB, `SELECT id FROM lessons WHERE course_id = ? AND position = ?`, ctx.row.course_id, ctx.lessonPosition))?.id
+  : undefined;
+const feedbackUrl = ctx && lessonId && !answered
+  ? `/srozumitelnost/${await createFeedbackToken(ctx.row.id, lessonId, env.JWT_SECRET)}`
+  : null;
+
+const errors: Record<string, string> = {
+  limit: 'Odeslali jste příliš mnoho požadavků za sebou. Zkuste to prosím za minutu.',
+  chyba: 'Lekci se nepodařilo odeslat. Zkuste to prosím za chvíli znovu.',
+  'odesila-se': 'Lekce se právě odesílá. Za chvíli ji najdete ve schránce.',
+};
+const error = errors[stav];
+const sentNow = stav === 'odeslano';
+
+if (!ctx) Astro.response.status = 404;
+// Adresa obsahuje osobní token, do vyhledávačů nepatří.
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+---
+
+<SiteLayout title="Další lekce">
+  <div class="wrap">
+    {!ctx && (
+      <>
+        <header class="page-head">
+          <h1>Odkaz není platný</h1>
+          <p class="lead">
+            Odkaz se nepodařilo ověřit. Otevřete ho prosím znovu přímo z e-mailu s lekcí, nebo
+            pokračujte na stránce kurzu v profilu. Pokud to nepomůže, napište nám na
+            <a href="mailto:patrick@zandl.cz">patrick@zandl.cz</a>.
+          </p>
+        </header>
+        <div class="page-body narrow">
+          <p class="actions"><a class="btn" href="/profil">Moje kurzy</a></p>
+        </div>
+      </>
+    )}
+
+    {ctx && (
+      <>
+        <header class="page-head">
+          <h1>{sentNow ? 'Další lekce je na cestě' : 'Další lekce'}</h1>
+          <p class="lead">Kurz {ctx.row.course_title}. Dočtená lekce {ctx.lessonPosition}: {ctx.lessonTitle}.</p>
+        </header>
+        <div class="page-body narrow">
+          <div class="stack">
+            {error && (
+              <div class="note err" role="alert"><strong>{error}</strong></div>
+            )}
+
+            {sentNow && (
+              <div class="note ok" role="status">
+                <strong>Lekce {ctx.lessonPosition + 1} vám právě odešla e-mailem.</strong>
+                <p>Když ji do pár minut nenajdete, podívejte se do složky s hromadnou poštou nebo spamem.</p>
+              </div>
+            )}
+
+            {!sentNow && ctx.state === 'ready' && (
+              <form method="post" action={`/api/next-lesson/${token}`} class="form">
+                <p>Až budete mít lekci {ctx.lessonPosition} přečtenou a vyzkoušenou, pošleme vám e-mailem lekci {ctx.lessonPosition + 1}.</p>
+                <p class="actions">
+                  <button type="submit" class="btn">Mám přečteno, pošlete další lekci</button>
+                </p>
+              </form>
+            )}
+
+            {!sentNow && ctx.state === 'already-sent' && (
+              <div class="note" role="status">
+                <p>Lekce, která po této následuje, vám už odešla. Najdete ji ve schránce, nebo pokračujte odkazem v posledním e-mailu s lekcí.</p>
+              </div>
+            )}
+
+            {!sentNow && ctx.state === 'completed' && (
+              <div class="note" role="status">
+                <p>Kurz máte dočtený, další lekce už není. Závěrečný test najdete na stránce kurzu.</p>
+              </div>
+            )}
+
+            {!sentNow && ctx.state === 'inactive' && (
+              <div class="note" role="status">
+                <p>Kurz máte pozastavený nebo jste se z něj odhlásili, proto další lekci neposíláme. Obnovit ho můžete na stránce kurzu v profilu.</p>
+              </div>
+            )}
+
+            {feedbackUrl && (sentNow || ctx.state === 'ready') && (
+              <div class="box">
+                <p>Jak srozumitelná pro vás byla lekce {ctx.lessonPosition}? Odpověď je dobrovolná a s posláním další lekce nesouvisí.</p>
+                <p><a href={feedbackUrl}>Odpovědět na otázku o srozumitelnosti</a></p>
+              </div>
+            )}
+
+            <p><a href={`/profil/kurz/${ctx.row.id}`}>Stránka kurzu a odeslané lekce</a> (vyžaduje přihlášení)</p>
+          </div>
+        </div>
+      </>
+    )}
+  </div>
+</SiteLayout>

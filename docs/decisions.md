@@ -2,6 +2,13 @@
 
 Rozhodnutí s důvodem. Novější nahoře. Pravidla, která z nich plynou pro kód, jsou v `CLAUDE.md`.
 
+## 2026-12-01 · Po vyhodnocení pilotu: další lekce bez přihlášení, druhá připomínka, návrhy odpovědí samy
+
+- **Co:** u kurzů na potvrzení pošle další lekci odkaz z e-mailu (`/dalsi-lekce/[token]`) bez přihlášení; připomínky jsou dvě (po 3 dnech a o týden později) a obě nesou ten odkaz; návrhy odpovědí na připomínky čtenářů připravuje model sám a admin je v `/admin/odpovedi` jen upraví a odešle; webhook zapisuje nedoručené pozvánky.
+- **Proč:** v pilotu 33 z 52 zápisů kurzu Claude stálo po první lekci a jediná připomínka je nechávala ve slepé uličce. Přihlášení podle dat hlavní brzdou není (potvrzení zápisu zakládá session), ale odkaz z pošty v mobilu je tření, které jde odstranit bez rizika. Na sedm připomínek nikdo neodpověděl, protože návrh se dělal ručně po jednom. Bounce pozvánek se nikam nezapisovaly, což je před další vlnou na staré adresy riziko pro doručitelnost.
+- **Token další lekce platí jen pro naposledy odeslanou lekci**, takže přeposlaný e-mail neproklikne celý kurz; GET nic neposílá kvůli skenerům pošty.
+- **Zamítnuto:** přepnout kurz Claude na doručování každý pracovní den (lekce stojí na práci se soubory, kterou si čtenář musí stihnout); připomínat nepotvrzené zápisy (11 lidí, double opt-in); odpovědi posílat bez schválení člověkem.
+
 ## 2026-11-24 · Odpověď na srozumitelnost odděleně od další lekce (kurzy na potvrzení)
 
 - **Co:** u kurzů na potvrzení tři odpovědi jen ukládají hodnocení; další lekci pošle samostatné tlačítko „Mám přečteno, pošlete další lekci“. Seznam lekcí ukazuje poslední odeslanou jako „čtete teď“ a odeslané lekce jdou číst na webu.

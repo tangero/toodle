@@ -6,7 +6,7 @@
 import AdminLayout from '@layouts/AdminLayout.astro';
 import { env } from '@lib/env';
 import { FEEDBACK_LABELS, parseSectionsJson, type FeedbackAnswer } from '@lib/feedback';
-import { loadReplyContext, REPLY_MAX_LENGTH, REPLY_MODEL } from '@lib/feedback-reply';
+import { ADMIN_NOTE_MAX, loadReplyContext, REPLY_MAX_LENGTH, REPLY_MODEL } from '@lib/feedback-reply';
 
 const { id = '' } = Astro.params;
 const ctx = await loadReplyContext(env.DB, id);
@@ -17,10 +17,10 @@ const sent = ctx.reply_status === 'sent';
 const notices: Record<string, [string, string]> = {
   navrh: ['ok', 'Návrh je připravený. Přečtěte ho a upravte, než ho odešlete.'],
   ulozeno: ['ok', 'Koncept je uložený.'],
-  odeslano: ['ok', 'Vysvětlení odešlo čtenáři.'],
-  'chyba-modelu': ['err', 'Model návrh nepřipravil. Zkuste to znovu, nebo napište vysvětlení sami.'],
+  odeslano: ['ok', 'Odpověď odešla čtenáři.'],
+  'chyba-modelu': ['err', 'Model návrh nepřipravil. Zkuste to znovu, nebo napište odpověď sami.'],
   'chyba-odeslani': ['err', 'E-mail se nepodařilo odeslat, koncept zůstal uložený. Zkuste to znovu.'],
-  prazdne: ['err', 'Text vysvětlení je prázdný.'],
+  prazdne: ['err', 'Text odpovědi je prázdný.'],
   'odesila-se': ['err', 'Vysvětlení se právě odesílá, nebo se odeslání přerušilo. Za 10 minut můžete znovu kliknout na Odeslat čtenáři. Resend stejný e-mail během 24 hodin podruhé neodešle.'],
 };
 const notice = notices[Astro.url.searchParams.get('stav') ?? ''];
@@ -49,28 +49,32 @@ const btn = 'inline-flex min-h-11 items-center rounded-lg px-4 text-sm font-medi
 
   {sent ? (
     <section class="max-w-3xl rounded-xl border border-gray-200 bg-white p-4">
-      <h2 class="mb-2 font-bold text-gray-900">Odeslané vysvětlení</h2>
+      <h2 class="mb-2 font-bold text-gray-900">Odeslaná odpověď</h2>
       <p class="mb-3 text-xs text-gray-500">Odesláno {ctx.reply_sent_at && formatDate(ctx.reply_sent_at)}{ctx.reply_model && `, návrh: ${ctx.reply_model}`}.</p>
       <p class="break-words whitespace-pre-wrap text-gray-900">{ctx.reply_body}</p>
     </section>
   ) : (
     <section class="max-w-3xl">
-      <form method="post" action={`/api/admin/feedback-replies/${ctx.feedback_id}`} class="mb-4">
+      <form method="post" action={`/api/admin/feedback-replies/${ctx.feedback_id}`} class="mb-6 space-y-2 rounded-xl border border-gray-200 bg-white p-4">
         <input type="hidden" name="action" value="draft" />
+        <label for="pokyn" class="block text-sm font-medium text-gray-900">Pokyn pro návrh (nepovinné)</label>
+        <p id="pokyn-hint" class="text-xs text-gray-500">Např. „lekci jsme 24. 11. opravili, poděkuj“ nebo „do lekce doplníme odstavec o zdraví“. Model se pokynem řídí a fakta bere jen z lekce a z pokynu.</p>
+        <textarea id="pokyn" name="pokyn" rows="3" maxlength={ADMIN_NOTE_MAX} aria-describedby="pokyn-hint"
+          class="w-full rounded-lg border border-gray-300 p-3 text-sm"></textarea>
         <button type="submit" class={`${btn} border border-gray-300 bg-white text-gray-900`}>
-          {ctx.reply_body ? 'Navrhnout znovu' : 'Navrhnout vysvětlení'}
+          {ctx.reply_body ? 'Navrhnout znovu' : 'Navrhnout odpověď'}
         </button>
         <span class="ml-2 text-xs text-gray-500">Model {REPLY_MODEL}, placené volání, trvá desítky sekund. Přepíše koncept.</span>
       </form>
 
       <form method="post" action={`/api/admin/feedback-replies/${ctx.feedback_id}`} class="space-y-3">
-        <label for="body" class="block text-sm font-medium text-gray-900">Vysvětlení pro čtenáře</label>
-        <p id="body-hint" class="text-xs text-gray-500">Prostý text, odstavce oddělte prázdným řádkem. Oslovení a podpis doplní e-mail sám.</p>
+        <label for="body" class="block text-sm font-medium text-gray-900">Odpověď čtenáři</label>
+        <p id="body-hint" class="text-xs text-gray-500">Prostý text, odstavce oddělte prázdným řádkem. Oslovení, poděkování a podpis doplní e-mail sám.</p>
         <textarea id="body" name="body" rows="14" maxlength={REPLY_MAX_LENGTH} aria-describedby="body-hint"
           class="w-full rounded-lg border border-gray-300 p-3 text-sm">{ctx.reply_body ?? ''}</textarea>
         <div class="flex flex-wrap gap-3">
           <button type="submit" name="action" value="save" class={`${btn} border border-gray-300 bg-white text-gray-900`}>Uložit koncept</button>
-          <button type="submit" name="action" value="send" class={`${btn} bg-gray-900 text-white`}>Odeslat čtenáři</button>
+          <button type="submit" name="action" value="send" class={`${btn} bg-gray-900 text-white`}>Schválit a odeslat</button>
         </div>
       </form>
     </section>

@@ -70,7 +70,11 @@ const btn = 'inline-flex min-h-11 items-center rounded-lg px-4 text-sm font-medi
     <div class="rounded-xl border border-gray-200 bg-white p-3"><dt class="text-xs text-gray-500">Chyba / vynecháno</dt><dd class="text-xl font-bold" data-count="failed">{counts.failed} / {counts.skipped}</dd></div>
   </dl>
   {counts.sent > 0 && (
-    <p class="mb-6 text-sm text-gray-700">Po pozvánce se z odeslaných zapsalo do kurzu {enrolledCount}, na srozumitelnost odpovědělo {answeredCount}.</p>
+    <p class="mb-6 text-sm text-gray-700">
+      Po pozvánce se z odeslaných zapsalo do kurzu {enrolledCount}, na srozumitelnost odpovědělo {answeredCount}.
+      Nedoručeno {counts.bounced} ({Math.round((counts.bounced / counts.sent) * 1000) / 10} %), označeno jako spam {counts.complained}.
+      Údaje o nedoručení chodí z webhooku Resendu až od jeho rozšíření (migrace 0012); u starších vln je ověřte v přehledu Resendu.
+    </p>
   )}
 
   {counts.total === 0 ? (
