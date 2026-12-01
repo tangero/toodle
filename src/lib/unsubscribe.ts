@@ -8,9 +8,10 @@
  * - `promo`:  odhlášení nabídek dalšího vzdělávání, id = uživatel. Zpráva `promo:<id>`.
  * - `rating`: hodnocení kurzu, id = zápis. Zpráva `rating:<id>`.
  *
- * Čtvrtý účel, zpětná vazba na srozumitelnost lekce, nese vedle zápisu i id lekce.
- * Token má proto tvar `<id zápisu>.<id lekce>.<podpis hex>` a podepisuje se zpráva
- * `feedback:<id zápisu>:<id lekce>` (viz createFeedbackToken níže).
+ * Dva účely nesou vedle zápisu i id lekce, token má tvar `<id zápisu>.<id lekce>.<podpis hex>`:
+ * - `feedback`: zpětná vazba na srozumitelnost lekce, zpráva `feedback:<id zápisu>:<id lekce>`,
+ * - `next`: „Mám přečteno, pošlete další lekci“ u kurzů na potvrzení, zpráva `next:<id zápisu>:<id lekce>`.
+ *   Platí jen pro lekci, kterou čtenář dostal naposledy, takže jedním odkazem nejde proklikat celý kurz.
  */
 export type TokenPurpose = 'course' | 'promo' | 'rating';
 
@@ -81,22 +82,18 @@ async function hmacHex(message: string, secret: string): Promise<string> {
   return Array.from(new Uint8Array(sig)).map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-/**
- * Odkaz na zpětnou vazbu ke srozumitelnosti jedné lekce (id zápisu + id lekce).
- * Podepisuje se stálé id lekce, ne její pozice: mazání v adminu lekce přečísluje
- * a už odeslaný odkaz by pak hodnotil jinou lekci.
- * Tečka mezi oběma id zaručuje, že token neprojde ověřením ostatních účelů:
- * ty berou jako id vše před poslední tečkou a tečku v id nepovolují.
- */
-export async function createFeedbackToken(enrollmentId: string, lessonId: string, jwtSecret: string): Promise<string> {
+type PairPurpose = 'feedback' | 'next';
+
+async function createPairToken(purpose: PairPurpose, enrollmentId: string, lessonId: string, jwtSecret: string): Promise<string> {
   if (!ID_RE.test(enrollmentId) || typeof lessonId !== 'string' || !ID_RE.test(lessonId)) {
-    throw new Error('Neplatné id zápisu nebo lekce pro token zpětné vazby.');
+    throw new Error('Neplatné id zápisu nebo lekce pro token.');
   }
-  const sig = await hmacHex(`feedback:${enrollmentId}:${lessonId}`, jwtSecret);
+  const sig = await hmacHex(`${purpose}:${enrollmentId}:${lessonId}`, jwtSecret);
   return `${enrollmentId}.${lessonId}.${sig}`;
 }
 
-export async function verifyFeedbackToken(
+async function verifyPairToken(
+  purpose: PairPurpose,
   token: string,
   jwtSecret: string,
 ): Promise<{ enrollmentId: string; lessonId: string } | null> {
@@ -105,8 +102,32 @@ export async function verifyFeedbackToken(
   if (parts.length !== 3) return null;
   const [enrollmentId, lessonId] = parts;
   if (!ID_RE.test(enrollmentId) || !ID_RE.test(lessonId)) return null;
-  const expected = await createFeedbackToken(enrollmentId, lessonId, jwtSecret);
+  const expected = await createPairToken(purpose, enrollmentId, lessonId, jwtSecret);
   return timingSafeEqual(expected, token) ? { enrollmentId, lessonId } : null;
+}
+
+/**
+ * Odkaz na zpětnou vazbu ke srozumitelnosti jedné lekce (id zápisu + id lekce).
+ * Podepisuje se stálé id lekce, ne její pozice: mazání v adminu lekce přečísluje
+ * a už odeslaný odkaz by pak hodnotil jinou lekci.
+ * Tečka mezi oběma id zaručuje, že token neprojde ověřením jednoduchých účelů:
+ * ty berou jako id vše před poslední tečkou a tečku v id nepovolují.
+ */
+export function createFeedbackToken(enrollmentId: string, lessonId: string, jwtSecret: string): Promise<string> {
+  return createPairToken('feedback', enrollmentId, lessonId, jwtSecret);
+}
+
+export function verifyFeedbackToken(token: string, jwtSecret: string): Promise<{ enrollmentId: string; lessonId: string } | null> {
+  return verifyPairToken('feedback', token, jwtSecret);
+}
+
+/** Odkaz „pošlete další lekci“ z e-mailu lekce a z připomínky (id zápisu + id dočtené lekce). */
+export function createNextLessonToken(enrollmentId: string, lessonId: string, jwtSecret: string): Promise<string> {
+  return createPairToken('next', enrollmentId, lessonId, jwtSecret);
+}
+
+export function verifyNextLessonToken(token: string, jwtSecret: string): Promise<{ enrollmentId: string; lessonId: string } | null> {
+  return verifyPairToken('next', token, jwtSecret);
 }
 
 function timingSafeEqual(a: string, b: string): boolean {

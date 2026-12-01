@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  createFeedbackToken, createPromoOptOutToken, createRatingToken, createUnsubscribeToken,
-  verifyFeedbackToken, verifyPromoOptOutToken, verifyRatingToken, verifyUnsubscribeToken,
+  createFeedbackToken, createNextLessonToken, createPromoOptOutToken, createRatingToken, createUnsubscribeToken,
+  verifyFeedbackToken, verifyNextLessonToken, verifyPromoOptOutToken, verifyRatingToken, verifyUnsubscribeToken,
 } from '@lib/unsubscribe';
 
 const SECRET = 'test-secret';
@@ -134,6 +134,31 @@ describe('podepsané tokeny z e-mailů', () => {
       await expect(createFeedbackToken(ID, '', SECRET)).rejects.toThrow();
       await expect(createFeedbackToken(ID, 'a:b', SECRET)).rejects.toThrow();
       await expect(createFeedbackToken(ID, 3 as unknown as string, SECRET)).rejects.toThrow();
+    });
+  });
+
+  describe('další lekce bez přihlášení', () => {
+    const LESSON = 'lekce-1';
+
+    it('ověří svůj token', async () => {
+      const token = await createNextLessonToken(ID, LESSON, SECRET);
+      expect(await verifyNextLessonToken(token, SECRET)).toEqual({ enrollmentId: ID, lessonId: LESSON });
+    });
+
+    it('nejde zaměnit se zpětnou vazbou ani s ostatními účely', async () => {
+      const next = await createNextLessonToken(ID, LESSON, SECRET);
+      const feedback = await createFeedbackToken(ID, LESSON, SECRET);
+      expect(await verifyFeedbackToken(next, SECRET)).toBeNull();
+      expect(await verifyNextLessonToken(feedback, SECRET)).toBeNull();
+      expect(await verifyUnsubscribeToken(next, SECRET)).toBeNull();
+      expect(await verifyRatingToken(next, SECRET)).toBeNull();
+      expect(await verifyNextLessonToken(await createUnsubscribeToken(ID, SECRET), SECRET)).toBeNull();
+    });
+
+    it('podvržená lekce se stejným podpisem neprojde', async () => {
+      const token = await createNextLessonToken(ID, LESSON, SECRET);
+      const forged = token.replace(`.${LESSON}.`, '.lekce-9.');
+      expect(await verifyNextLessonToken(forged, SECRET)).toBeNull();
     });
   });
 });

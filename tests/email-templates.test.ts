@@ -129,7 +129,7 @@ describe('šablony e-mailů', () => {
     const others = [
       magicLinkEmail(`${APP}/prihlaseni/potvrzeni?token=t`, APP),
       verificationEmail(`${APP}/prihlaseni/potvrzeni?token=t`, 'Kurz', APP),
-      reminderEmail('Kurz', 3, 'E1', APP, 'E1.sig'),
+      reminderEmail({ courseTitle: 'Kurz', lastLessonPosition: 3, nextLessonUrl: `${APP}/dalsi-lekce/E1.L3.sig`, enrollmentId: 'E1', appUrl: APP, unsubscribeToken: 'E1.sig' }),
       certificateEmail('Kurz', 90, `${APP}/certifikat/abc`, APP),
       ratingRequestEmail({ courseTitle: 'Kurz', ratingUrl: `${APP}/hodnoceni/E1.sig`, appUrl: APP }),
     ];
@@ -138,21 +138,37 @@ describe('šablony e-mailů', () => {
 
   it('tlačítka lekce se řídí režimem doručování a poslední lekcí', () => {
     const onClick = lessonEmail({ ...lessonBase, deliveryMode: 'on_click' });
-    expect(onClick).toContain('Hotovo, chci další lekci');
+    expect(onClick).toContain('Mám přečteno, pošlete další lekci');
     expect(onClick).not.toContain('příští pracovní den');
 
     const workday = lessonEmail({ ...lessonBase, deliveryMode: 'next_workday' });
     expect(workday).toContain('příští pracovní den');
-    expect(workday).not.toContain('Hotovo, chci další lekci');
+    expect(workday).not.toContain('Mám přečteno, pošlete další lekci');
 
     for (const deliveryMode of ['on_click', 'next_workday'] as const) {
       const last = lessonEmail({ ...lessonBase, lessonPosition: 5, deliveryMode });
       expect(last).toContain('Přejít na závěrečný test');
-      expect(last).not.toContain('Hotovo, chci další lekci');
+      expect(last).not.toContain('Mám přečteno, pošlete další lekci');
       expect(last).not.toContain('příští pracovní den');
     }
     expect(workday).toContain(`${APP}/odhlaseni/E1.sig`);
     expect(workday).toContain('Kurz &lt;b&gt;X&lt;/b&gt;');
+  });
+
+  it('kurz na potvrzení: tlačítko další lekce vede na odkaz bez přihlášení', () => {
+    const next = `${APP}/dalsi-lekce/E1.L1.sig`;
+    expect(lessonEmail({ ...lessonBase, deliveryMode: 'on_click', nextLessonUrl: next })).toContain(`href="${next}"`);
+    // Bez odkazu (starší volání) vede tlačítko na stránku kurzu.
+    expect(lessonEmail({ ...lessonBase, deliveryMode: 'on_click' })).toContain(`${APP}/profil/kurz/E1`);
+  });
+
+  it('připomínka jmenuje naposledy odeslanou lekci a nese odkaz na další', () => {
+    const html = reminderEmail({ courseTitle: 'Kurz', lastLessonPosition: 3, nextLessonUrl: `${APP}/dalsi-lekce/E1.L3.sig`, enrollmentId: 'E1', appUrl: APP, unsubscribeToken: 'E1.sig' });
+    expect(html).toContain('naposledy dostali lekci 3');
+    expect(html).toContain(`${APP}/dalsi-lekce/E1.L3.sig`);
+    expect(html).not.toContain('poslední připomínka');
+    const final = reminderEmail({ courseTitle: 'Kurz', lastLessonPosition: 1, nextLessonUrl: `${APP}/x`, enrollmentId: 'E1', appUrl: APP, unsubscribeToken: 'E1.sig', final: true });
+    expect(final).toContain('poslední připomínka');
   });
 
   it('texty šablon jsou bez emoji, vykřičníků, tykání a staré značky', () => {
@@ -163,7 +179,7 @@ describe('šablony e-mailů', () => {
       completionEmail({ courseTitle: 'Kurz', completionMd: '', enrollmentId: 'E1', appUrl: APP, promo }),
       magicLinkEmail(`${APP}/x`, APP),
       verificationEmail(`${APP}/x`, 'Kurz', APP),
-      reminderEmail('Kurz', 3, 'E1', APP, 'E1.sig'),
+      reminderEmail({ courseTitle: 'Kurz', lastLessonPosition: 3, nextLessonUrl: `${APP}/dalsi-lekce/E1.L3.sig`, enrollmentId: 'E1', appUrl: APP, unsubscribeToken: 'E1.sig' }),
       certificateEmail('Kurz', 90, `${APP}/certifikat/abc`, APP),
       ratingRequestEmail({ courseTitle: 'Kurz', ratingUrl: `${APP}/hodnoceni/E1.sig`, appUrl: APP }),
       adminDigestEmail({

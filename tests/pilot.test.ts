@@ -180,3 +180,22 @@ describe('podklady pro model', () => {
   });
 });
 
+describe('podklady pro model: úprava lekce a pokyn admina', () => {
+  const base = {
+    answer: 2, comment: 'Chyba v textu', sections_json: '[]', course_title: 'Kurz', lesson_title: 'Lekce',
+    lesson_body: '<p>Text.</p>', lesson_version: 1, current_version: 2,
+  } as FeedbackReplyContext;
+
+  it('řekne modelu, že lekce je od připomínky upravená', () => {
+    expect(buildReplyPayload(base).lekce_od_pripominky_upravena).toBe(true);
+    expect(buildReplyPayload({ ...base, current_version: 1 }).lekce_od_pripominky_upravena).toBe(false);
+  });
+
+  it('pokyn admina přidá jen neprázdný a zkrácený', () => {
+    expect(buildReplyPayload(base)).not.toHaveProperty('pokyn_autora_kurzu');
+    expect(buildReplyPayload(base, '   ')).not.toHaveProperty('pokyn_autora_kurzu');
+    expect(buildReplyPayload(base, ' Lekci jsme opravili. ').pokyn_autora_kurzu).toBe('Lekci jsme opravili.');
+    expect(buildReplyPayload(base, 'x'.repeat(5000)).pokyn_autora_kurzu?.length).toBe(1000);
+  });
+});
+

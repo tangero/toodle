@@ -7,6 +7,9 @@ interface DigestData {
   revenue: number;
   unmatchedPayments: number;
   bouncedEmails: number;
+  /** Připomínky čtenářů bez odeslané odpovědi a kolik z nich má připravený návrh. */
+  repliesWaiting?: number;
+  repliesDrafted?: number;
   date: string;
   appUrl: string;
 }
@@ -29,6 +32,10 @@ export function adminDigestEmail(data: DigestData): string {
       : ''}
     ${data.bouncedEmails > 0
       ? infoBox(`<strong>Vrácené e-maily: ${data.bouncedEmails}.</strong>`)
+      : ''}
+
+    ${data.repliesWaiting
+      ? infoBox(`<strong>Připomínky čtenářů čekají na odpověď: ${data.repliesWaiting}</strong>, návrh je připravený u ${data.repliesDrafted ?? 0}. <a href="${data.appUrl}/admin/odpovedi">Schválit odpovědi</a>`)
       : ''}
 
     ${button(`${data.appUrl}/admin`, 'Otevřít administraci')}

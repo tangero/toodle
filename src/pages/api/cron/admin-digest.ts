@@ -5,12 +5,25 @@ import { adminDigestEmail } from '@lib/email-templates/admin-digest';
 
 import { env } from '@lib/env';
 import { isCronAuthorized } from '@lib/cron';
+import { draftPendingReplies, replyQueueCounts } from '@lib/feedback-reply';
+
+/** Kolik návrhů odpovědí na připomínky připraví jeden běh (placená volání modelu). */
+const DIGEST_DRAFT_LIMIT = 10;
 
 export const POST: APIRoute = async ({ request }) => {
 
   if (!isCronAuthorized(request)) {
     return new Response('Unauthorized', { status: 401 });
   }
+
+  // Návrhy odpovědí na nové připomínky, aby je admin v přehledu jen schválil. Chyba přehled nezastaví.
+  let drafts = { drafted: 0, failed: 0 };
+  try {
+    drafts = await draftPendingReplies(env, DIGEST_DRAFT_LIMIT);
+  } catch (err) {
+    console.error('admin-digest: návrhy odpovědí selhaly:', err);
+  }
+  const replyQueue = await replyQueueCounts(env.DB).catch(() => ({ waiting: 0, drafted: 0 }));
 
   // Posledních 24 hodin (dříve od půlnoci UTC – události po 16:00 UTC se nedostaly do žádného přehledu).
   const since = `datetime('now', '-1 day')`;
@@ -32,6 +45,8 @@ export const POST: APIRoute = async ({ request }) => {
     revenue: revenue?.total ?? 0,
     unmatchedPayments: unmatchedPayments?.count ?? 0,
     bouncedEmails: bouncedEmails?.count ?? 0,
+    repliesWaiting: replyQueue.waiting,
+    repliesDrafted: replyQueue.drafted,
     date: new Date().toLocaleDateString('cs-CZ'),
     appUrl: env.APP_URL,
   });
@@ -43,7 +58,7 @@ export const POST: APIRoute = async ({ request }) => {
     tags: [{ name: 'type', value: 'admin-digest' }],
   });
 
-  return new Response(JSON.stringify({ ok: true }), {
+  return new Response(JSON.stringify({ ok: true, drafts }), {
     headers: { 'Content-Type': 'application/json' },
   });
 };

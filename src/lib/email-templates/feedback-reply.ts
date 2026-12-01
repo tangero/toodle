@@ -8,7 +8,7 @@ interface FeedbackReplyParams {
   comment: string;
   /** Názvy částí lekce, které čtenář označil. */
   sections: string[];
-  /** Schválené vysvětlení (prostý text, odstavce oddělené prázdným řádkem). */
+  /** Schválená odpověď (prostý text, odstavce oddělené prázdným řádkem). */
   body: string;
   appUrl: string;
 }
@@ -25,7 +25,7 @@ export function plainTextToParagraphs(text: string): string {
 }
 
 export function feedbackReplySubject(lessonTitle: string): string {
-  return `Vysvětlení k lekci ${lessonTitle}`;
+  return `Odpověď k lekci ${lessonTitle}`;
 }
 
 /** Vysvětlení na připomínku čtenáře k lekci. Text schvaluje člověk, bez bloku nabídek. */
@@ -41,9 +41,9 @@ export function feedbackReplyEmail(p: FeedbackReplyParams): string {
     `
     <p style="${P}">Dobrý den,</p>
     ${what}
-    <p style="${P}">Děkujeme, přesně tohle potřebujeme vědět. Zkusíme to vysvětlit jinak:</p>
+    <p style="${P}">Děkujeme, přesně tohle potřebujeme vědět.</p>
     ${plainTextToParagraphs(p.body)}
-    <p style="${SMALL}">Pořád to nesedí? Odpovězte na tento e-mail, čteme to. Podle vašich připomínek lekci upravíme.</p>
+    <p style="${SMALL}">Pořád to nesedí? Odpovězte na tento e-mail, čteme to.</p>
     ${SIGNATURE}
     `,
     { appUrl: p.appUrl },

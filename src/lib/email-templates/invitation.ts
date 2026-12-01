@@ -7,6 +7,8 @@ export interface InvitationCourse {
   slug: string;
   title: string;
   lesson_count: number;
+  /** „Co potřebujete“ z karty kurzu (např. placený tarif). Prázdné = řádek se nevypíše. */
+  requirements?: string;
 }
 
 export interface InvitationParams {
@@ -88,7 +90,9 @@ function renderCourseList(courses: InvitationCourse[], appUrl: string): string {
   const items = courses
     .map(
       (c) =>
-        `<li style="margin:0 0 6px;"><a href="${escapeHtml(`${appUrl}/kurz/${c.slug}`)}" style="${LINK}">${escapeHtml(c.title)}</a> (${escapeHtml(lessonCountLabel(c.lesson_count))})</li>`,
+        `<li style="margin:0 0 6px;"><a href="${escapeHtml(`${appUrl}/kurz/${c.slug}`)}" style="${LINK}">${escapeHtml(c.title)}</a> (${escapeHtml(lessonCountLabel(c.lesson_count))})${
+          c.requirements?.trim() ? `<br><span style="font-size:14px;color:#555;">Co potřebujete: ${escapeHtml(c.requirements.trim())}</span>` : ''
+        }</li>`,
     )
     .join('');
   return `<ul style="margin:0 0 16px;padding-left:22px;font-size:16px;line-height:1.6;">${items}</ul>`;

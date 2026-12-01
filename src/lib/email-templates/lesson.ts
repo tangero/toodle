@@ -23,6 +23,11 @@ interface LessonEmailParams {
    * tlačítky na stránce kurzu.
    */
   feedbackUrl?: string;
+  /**
+   * Adresa stránky /dalsi-lekce/[token] (u kurzů na potvrzení). Pošle další lekci bez
+   * přihlášení. Bez ní tlačítko vede na stránku kurzu v profilu.
+   */
+  nextLessonUrl?: string;
   /** Nabídka dalšího vzdělávání. Chybí u příjemců, kteří ji odhlásili, a když není co nabídnout. */
   promo?: PromoData;
 }
@@ -59,7 +64,7 @@ export function lessonEmail(p: LessonEmailParams): string {
   const courseUrl = `${p.appUrl}/profil/kurz/${p.enrollmentId}`;
 
   const doneButton = p.deliveryMode === 'on_click' && !isLast
-    ? button(courseUrl, 'Hotovo, chci další lekci')
+    ? button(p.nextLessonUrl ?? courseUrl, 'Mám přečteno, pošlete další lekci')
     : '';
 
   const nextInfo = p.deliveryMode === 'next_workday' && !isLast
