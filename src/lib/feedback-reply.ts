@@ -85,6 +85,16 @@ export function cleanReplyDraft(raw: string): string {
   return text.length > REPLY_MAX_LENGTH ? `${text.slice(0, REPLY_MAX_LENGTH).trimEnd()}…` : text;
 }
 
+/**
+ * Kontakty z textu čtenáře nahradí značkou, než text odejde modelu: zásady slibují, že model
+ * nedostane e-mail ani telefon. Jména v textu nepoznáme, ta odstranit nejde.
+ */
+export function redactContacts(text: string): string {
+  return text
+    .replace(/[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+\.[\p{L}]{2,}/gu, '[e-mail]')
+    .replace(/(?<![\p{L}\p{N}])\+?\d[\d \u00a0-]{7,}\d(?![\p{L}\p{N}])/gu, '[telefon]');
+}
+
 /** Vstup pro model: data načtená na serveru a volitelný pokyn admina. */
 export function buildReplyPayload(ctx: FeedbackReplyContext, adminNote = '') {
   const html = lessonHtml(ctx.lesson_body);
@@ -98,7 +108,7 @@ export function buildReplyPayload(ctx: FeedbackReplyContext, adminNote = '') {
     kurz: ctx.course_title,
     lekce: ctx.lesson_title,
     odpoved_ctenare: ctx.answer === 3 ? 'nerozuměl jsem' : 'něco mi nesedělo',
-    pripominka_ctenare: ctx.comment,
+    pripominka_ctenare: redactContacts(ctx.comment),
     oznacene_casti: picked,
     lekce_od_pripominky_upravena: ctx.current_version > ctx.lesson_version,
     text_lekce: htmlToText(html).slice(0, LESSON_TEXT_MAX),
