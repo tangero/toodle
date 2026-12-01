@@ -16,15 +16,6 @@ export const POST: APIRoute = async ({ request }) => {
     return new Response('Unauthorized', { status: 401 });
   }
 
-  // Návrhy odpovědí na nové připomínky, aby je admin v přehledu jen schválil. Chyba přehled nezastaví.
-  let drafts = { drafted: 0, failed: 0 };
-  try {
-    drafts = await draftPendingReplies(env, DIGEST_DRAFT_LIMIT);
-  } catch (err) {
-    console.error('admin-digest: návrhy odpovědí selhaly:', err);
-  }
-  const replyQueue = await replyQueueCounts(env.DB).catch(() => ({ waiting: 0, drafted: 0 }));
-
   // Posledních 24 hodin (dříve od půlnoci UTC – události po 16:00 UTC se nedostaly do žádného přehledu).
   const since = `datetime('now', '-1 day')`;
 
@@ -37,6 +28,16 @@ export const POST: APIRoute = async ({ request }) => {
       getOne<{ count: number }>(env.DB, `SELECT COUNT(*) as count FROM payments WHERE matched_order_id IS NULL`),
       getOne<{ count: number }>(env.DB, `SELECT COUNT(*) as count FROM email_log WHERE datetime(bounced_at) >= ${since}`),
     ]);
+
+  // Návrhy odpovědí na nové připomínky, aby je admin v přehledu jen schválil. Až po počtech za 24 hodin:
+  // volání modelu trvají minuty a posunula by okno přehledu. Chyba přehled nezastaví.
+  let drafts = { drafted: 0, failed: 0 };
+  try {
+    drafts = await draftPendingReplies(env, DIGEST_DRAFT_LIMIT);
+  } catch (err) {
+    console.error('admin-digest: návrhy odpovědí selhaly:', err);
+  }
+  const replyQueue = await replyQueueCounts(env.DB).catch(() => ({ waiting: 0, drafted: 0 }));
 
   const html = adminDigestEmail({
     newEnrollments: newEnrollments?.count ?? 0,
