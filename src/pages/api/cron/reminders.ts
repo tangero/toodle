@@ -96,6 +96,8 @@ async function sendStalledReminders(): Promise<number> {
                      AND datetime(r.sent_at) > ${LAST_LESSON_AT})
        AND (SELECT MAX(datetime(r.sent_at)) FROM email_log r WHERE r.enrollment_id = e.id AND r.template = 'reminder')
            < datetime('now', '-7 days')
+       -- Na adresu, kam se e-mail vrátil (i první připomínka), už nepíšeme.
+       AND NOT EXISTS (SELECT 1 FROM email_log b WHERE b.enrollment_id = e.id AND b.bounced_at IS NOT NULL)
      LIMIT 200`,
   );
 

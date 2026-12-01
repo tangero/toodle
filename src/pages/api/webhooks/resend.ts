@@ -63,7 +63,9 @@ export const POST: APIRoute = async ({ request }) => {
       await run(env.DB, `UPDATE email_log SET clicked_at = ? WHERE id = ? AND clicked_at IS NULL`, now, logRow.id);
       break;
 
+    // Potlačený e-mail (adresa je v Resendu na seznamu potlačených po dřívějším vrácení) vůbec neodešel.
     case 'email.bounced':
+    case 'email.suppressed':
       await run(env.DB, `UPDATE email_log SET bounced_at = ? WHERE id = ?`, now, logRow.id);
       // Pause enrollment on hard bounce
       if (logRow.enrollment_id) {
@@ -96,7 +98,7 @@ export const POST: APIRoute = async ({ request }) => {
  * nabídky už nedostane (promo_opt_out_at), stejně jako po odhlášení odkazem.
  */
 async function recordCampaignEvent(type: string, resendId: string, now: string): Promise<void> {
-  if (type === 'email.bounced') {
+  if (type === 'email.bounced' || type === 'email.suppressed') {
     await run(env.DB, `UPDATE campaign_recipients SET bounced_at = COALESCE(bounced_at, ?) WHERE resend_id = ?`, now, resendId);
   } else if (type === 'email.complained') {
     await run(env.DB, `UPDATE campaign_recipients SET complained_at = COALESCE(complained_at, ?) WHERE resend_id = ?`, now, resendId);
