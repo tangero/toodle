@@ -96,10 +96,10 @@ export function lessonEmail(p: LessonEmailParams): string {
 
     ${contentHtml}
 
-    ${quiz}
     ${feedback}
     ${doneButton}
     ${nextInfo}
+    ${quiz}
     ${finishInfo}
     ${promoSection(p.promo)}
     ${courseUnsubscribeLine(p.appUrl, p.unsubscribeToken)}

@@ -37,9 +37,9 @@ export function parseLessonQuiz(raw: string | null | undefined): LessonQuiz | nu
   }
   if (!data || typeof data !== 'object' || Array.isArray(data)) return null;
   const obj = data as Record<string, unknown>;
-  if (typeof obj.id !== 'string' || !obj.id.trim()) return null;
+  if (typeof obj.id !== 'string' || !obj.id.trim() || obj.id !== obj.id.trim()) return null;
   if (typeof obj.question !== 'string' || !obj.question.trim()) return null;
-  if (typeof obj.correct_option_id !== 'string' || !obj.correct_option_id.trim()) return null;
+  if (typeof obj.correct_option_id !== 'string' || !obj.correct_option_id.trim() || obj.correct_option_id !== obj.correct_option_id.trim()) return null;
   if (typeof obj.explanation !== 'string' || !obj.explanation.trim()) return null;
   if (!Array.isArray(obj.options) || obj.options.length < 2) return null;
 
@@ -48,18 +48,18 @@ export function parseLessonQuiz(raw: string | null | undefined): LessonQuiz | nu
   for (const item of obj.options) {
     if (!item || typeof item !== 'object') return null;
     const o = item as Record<string, unknown>;
-    if (typeof o.id !== 'string' || !o.id.trim() || seenIds.has(o.id)) return null;
+    if (typeof o.id !== 'string' || !o.id.trim() || o.id !== o.id.trim() || seenIds.has(o.id)) return null;
     if (typeof o.text !== 'string' || !o.text.trim()) return null;
     seenIds.add(o.id);
-    options.push({ id: o.id.trim(), text: o.text.trim() });
+    options.push({ id: o.id, text: o.text.trim() });
   }
-  if (!seenIds.has(obj.correct_option_id.trim())) return null;
+  if (!seenIds.has(obj.correct_option_id)) return null;
 
   return {
-    id: obj.id.trim(),
+    id: obj.id,
     question: obj.question.trim(),
     options,
-    correct_option_id: obj.correct_option_id.trim(),
+    correct_option_id: obj.correct_option_id,
     explanation: obj.explanation.trim(),
   };
 }

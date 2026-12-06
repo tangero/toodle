@@ -164,17 +164,17 @@ function parseLessonQuizSection(text, file) {
     fail(`${file}: neplatný JSON v kontrolní otázce (${err.message}).`);
   }
   if (!quiz || typeof quiz !== 'object' || Array.isArray(quiz)) fail(`${file}: kontrolní otázka musí být objekt.`);
-  if (typeof quiz.id !== 'string' || !quiz.id.trim()) fail(`${file}: kontrolní otázce chybí id.`);
+  if (typeof quiz.id !== 'string' || !quiz.id.trim() || quiz.id !== quiz.id.trim()) fail(`${file}: kontrolní otázce chybí nebo má neplatné id.`);
   if (typeof quiz.question !== 'string' || !quiz.question.trim()) fail(`${file}: kontrolní otázce chybí text otázky.`);
   if (typeof quiz.explanation !== 'string' || !quiz.explanation.trim()) fail(`${file}: kontrolní otázce chybí explanation.`);
   const optionIds = (quiz.options ?? []).map((o) => o?.id);
-  if (optionIds.length < 2 || optionIds.some((id) => typeof id !== 'string' || !id.trim()) || new Set(optionIds).size !== optionIds.length) {
+  if (optionIds.length < 2 || optionIds.some((id) => typeof id !== 'string' || !id.trim() || id !== id.trim()) || new Set(optionIds).size !== optionIds.length) {
     fail(`${file}: kontrolní otázka má neplatné možnosti.`);
   }
   if ((quiz.options ?? []).some((o) => typeof o?.text !== 'string' || !o.text.trim())) {
     fail(`${file}: kontrolní otázka má prázdný text možnosti.`);
   }
-  if (!optionIds.includes(quiz.correct_option_id)) {
+  if (typeof quiz.correct_option_id !== 'string' || quiz.correct_option_id !== quiz.correct_option_id.trim() || !optionIds.includes(quiz.correct_option_id)) {
     fail(`${file}: correct_option_id kontrolní otázky není mezi možnostmi.`);
   }
   return quiz;

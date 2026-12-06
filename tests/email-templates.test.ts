@@ -162,13 +162,15 @@ describe('šablony e-mailů', () => {
     expect(lessonEmail({ ...lessonBase, deliveryMode: 'on_click' })).toContain(`${APP}/profil/kurz/E1`);
   });
 
-  it('odkaz na kontrolní otázku se zobrazí jen když je quizUrl předaný', () => {
+  it('odkaz na kontrolní otázku se zobrazí jen když je quizUrl předaný, a vždy až pod hodnocením srozumitelnosti', () => {
     const quiz = `${APP}/kviz/E1.L1.sig`;
-    const withQuiz = lessonEmail({ ...lessonBase, deliveryMode: 'next_workday', quizUrl: quiz });
+    const fb = `${APP}/srozumitelnost/E1.L1.sig`;
+    const withQuiz = lessonEmail({ ...lessonBase, deliveryMode: 'next_workday', feedbackUrl: fb, quizUrl: quiz });
     expect(withQuiz).toContain(`href="${quiz}"`);
     expect(withQuiz).toContain('Krátké ověření k lekci');
+    expect(withQuiz.indexOf('Jak srozumitelná byla dnešní lekce?')).toBeLessThan(withQuiz.indexOf('Krátké ověření k lekci'));
 
-    const withoutQuiz = lessonEmail({ ...lessonBase, deliveryMode: 'next_workday' });
+    const withoutQuiz = lessonEmail({ ...lessonBase, deliveryMode: 'next_workday', feedbackUrl: fb });
     expect(withoutQuiz).not.toContain('Krátké ověření k lekci');
   });
 
