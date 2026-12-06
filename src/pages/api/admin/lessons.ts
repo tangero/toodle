@@ -107,6 +107,7 @@ export const DELETE: APIRoute = async ({ request, locals }) => {
     // Nejdřív odpovědi na připomínky, které na ni odkazují (feedback_replies.feedback_id).
     db.prepare(`DELETE FROM feedback_replies WHERE feedback_id IN (SELECT id FROM lesson_feedback WHERE lesson_id = ?)`).bind(id),
     db.prepare(`DELETE FROM lesson_feedback WHERE lesson_id = ?`).bind(id),
+    db.prepare(`DELETE FROM lesson_quiz_answers WHERE lesson_id = ?`).bind(id),
     db.prepare(`DELETE FROM lessons WHERE id = ?`).bind(id),
     // Přečíslování ve dvou krocích, aby UPDATE nenarazil na UNIQUE(course_id, position).
     db.prepare(`UPDATE lessons SET position = -position WHERE course_id = ? AND position > ?`).bind(lesson.course_id, lesson.position),

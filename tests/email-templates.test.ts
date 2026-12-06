@@ -162,6 +162,16 @@ describe('šablony e-mailů', () => {
     expect(lessonEmail({ ...lessonBase, deliveryMode: 'on_click' })).toContain(`${APP}/profil/kurz/E1`);
   });
 
+  it('odkaz na kontrolní otázku se zobrazí jen když je quizUrl předaný', () => {
+    const quiz = `${APP}/kviz/E1.L1.sig`;
+    const withQuiz = lessonEmail({ ...lessonBase, deliveryMode: 'next_workday', quizUrl: quiz });
+    expect(withQuiz).toContain(`href="${quiz}"`);
+    expect(withQuiz).toContain('Krátké ověření k lekci');
+
+    const withoutQuiz = lessonEmail({ ...lessonBase, deliveryMode: 'next_workday' });
+    expect(withoutQuiz).not.toContain('Krátké ověření k lekci');
+  });
+
   it('připomínka jmenuje naposledy odeslanou lekci a nese odkaz na další', () => {
     const html = reminderEmail({ courseTitle: 'Kurz', lastLessonPosition: 3, nextLessonUrl: `${APP}/dalsi-lekce/E1.L3.sig`, enrollmentId: 'E1', appUrl: APP, unsubscribeToken: 'E1.sig' });
     expect(html).toContain('naposledy dostali lekci 3');

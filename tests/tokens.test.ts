@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  createFeedbackToken, createNextLessonToken, createPromoOptOutToken, createRatingToken, createUnsubscribeToken,
-  verifyFeedbackToken, verifyNextLessonToken, verifyPromoOptOutToken, verifyRatingToken, verifyUnsubscribeToken,
+  createFeedbackToken, createNextLessonToken, createPromoOptOutToken, createQuizToken, createRatingToken, createUnsubscribeToken,
+  verifyFeedbackToken, verifyNextLessonToken, verifyPromoOptOutToken, verifyQuizToken, verifyRatingToken, verifyUnsubscribeToken,
 } from '@lib/unsubscribe';
 
 const SECRET = 'test-secret';
@@ -159,6 +159,20 @@ describe('podepsané tokeny z e-mailů', () => {
       const token = await createNextLessonToken(ID, LESSON, SECRET);
       const forged = token.replace(`.${LESSON}.`, '.lekce-9.');
       expect(await verifyNextLessonToken(forged, SECRET)).toBeNull();
+    });
+  });
+
+  describe('kontrolní otázka k lekci', () => {
+    const LESSON = 'lekce-1';
+
+    it('ověří svůj token a nejde zaměnit s ostatními účely', async () => {
+      const quiz = await createQuizToken(ID, LESSON, SECRET);
+      expect(await verifyQuizToken(quiz, SECRET)).toEqual({ enrollmentId: ID, lessonId: LESSON });
+      expect(await verifyFeedbackToken(quiz, SECRET)).toBeNull();
+      expect(await verifyNextLessonToken(quiz, SECRET)).toBeNull();
+      expect(await verifyUnsubscribeToken(quiz, SECRET)).toBeNull();
+      expect(await verifyQuizToken(await createFeedbackToken(ID, LESSON, SECRET), SECRET)).toBeNull();
+      expect(await verifyQuizToken(await createNextLessonToken(ID, LESSON, SECRET), SECRET)).toBeNull();
     });
   });
 });

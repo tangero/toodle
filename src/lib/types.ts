@@ -37,6 +37,29 @@ export interface Course {
   created_at: string;
 }
 
+export interface LessonQuizOption {
+  id: string;
+  text: string;
+}
+
+export interface LessonQuiz {
+  id: string;
+  question: string;
+  options: LessonQuizOption[];
+  correct_option_id: string;
+  explanation: string;
+}
+
+export interface LessonQuizAnswer {
+  id: string;
+  enrollment_id: string;
+  lesson_id: string;
+  question_id: string;
+  selected_option_id: string;
+  is_correct: number;
+  answered_at: string;
+}
+
 export interface Lesson {
   id: string;
   course_id: string;
@@ -46,6 +69,8 @@ export interface Lesson {
   reading_minutes: number;
   /** Verze těla lekce, roste při změně content_md. */
   version: number;
+  /** Volitelná kontrolní mikro-otázka (JSON), oddělená od content_md. */
+  quiz_json: string | null;
 }
 
 export interface Enrollment {

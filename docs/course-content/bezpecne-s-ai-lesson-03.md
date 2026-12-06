@@ -110,3 +110,20 @@
 
 <p>— <strong>Tým Školy AI</strong><br>Patrick a Andrea</p>
 ```
+
+
+## Kontrolní otázka
+
+```json
+{
+  "id": "b3-q1",
+  "question": "AI vám napsala přehled s čísly a odkazy na zákony. Jak nejrychleji poznáte, jestli si něco nevymyslela?",
+  "options": [
+    { "id": "a", "text": "Zeptám se jí v téže konverzaci: ‚Jsi si těmi čísly opravdu jistá?‘" },
+    { "id": "b", "text": "Zkontroluji, jestli text zní sebevědomě a bez překlepů." },
+    { "id": "c", "text": "Ověřím klíčová čísla a citace v nezávislém zdroji, který AI nevytvořila (např. v původním podkladu nebo e-Sbírce)." }
+  ],
+  "correct_option_id": "c",
+  "explanation": "Jazykový model skládá pravděpodobný text a chyby zní stejně sebevědomě jako fakta. Ptejte se vždy proti zdroji mimo AI – za odeslaný text odpovídáte vy."
+}
+```

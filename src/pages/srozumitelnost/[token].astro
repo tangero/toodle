@@ -10,7 +10,9 @@
  * pro ChatGPT nebo Claude. Formuláře fungují bez JavaScriptu, skript jen kopíruje do schránky.
  */
 import SiteLayout from '@layouts/SiteLayout.astro';
-import { verifyFeedbackToken } from '@lib/unsubscribe';
+import { createQuizToken, verifyFeedbackToken } from '@lib/unsubscribe';
+import { getOne } from '@lib/db';
+import { parseLessonQuiz } from '@lib/quiz';
 import {
   FEEDBACK_ANSWERS, FEEDBACK_COMMENT_MAX, FEEDBACK_LABELS,
   buildHelpPrompt, parseFeedbackAnswer, parseSectionsJson,
@@ -53,6 +55,26 @@ const prompts = answered && ctx && ctx.answer === 3
   : [];
 
 const pagePath = `/srozumitelnost/${token}`;
+
+// Volitelný odkaz na kontrolní mikro-otázku nabízíme výhradně po uložení odpovědi 1 („Rozuměl jsem“),
+// nikdy před potvrzením a nikdy u odpovědí 2 nebo 3 (nesmí zkreslovat zpětnou vazbu).
+let quizUrl: string | null = null;
+if (ctx && answered && ctx.answer === 1) {
+  const lessonQuizRow = await getOne<{ quiz_json: string | null }>(
+    env.DB, `SELECT quiz_json FROM lessons WHERE id = ?`, ctx.lessonId,
+  );
+  const quiz = parseLessonQuiz(lessonQuizRow?.quiz_json);
+  if (quiz) {
+    const alreadyAnswered = await getOne<{ id: string }>(
+      env.DB,
+      `SELECT id FROM lesson_quiz_answers WHERE enrollment_id = ? AND lesson_id = ? AND question_id = ?`,
+      ctx.enrollmentId, ctx.lessonId, quiz.id,
+    );
+    if (!alreadyAnswered) {
+      quizUrl = `/kviz/${await createQuizToken(ctx.enrollmentId, ctx.lessonId, env.JWT_SECRET)}`;
+    }
+  }
+}
 const coursePath = ctx ? `/profil/kurz/${ctx.enrollmentId}` : '/profil';
 
 if (!ctx) Astro.response.status = 404;
@@ -132,6 +154,12 @@ Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
             {error && (
               <div class="note err" role="alert">
                 <strong>{error}</strong>
+              </div>
+            )}
+            {quizUrl && (
+              <div class="box">
+                <p>Chcete si ověřit, že lekce sedla? Máme k ní jednu krátkou kontrolní otázku.</p>
+                <p><a class="btn" href={quizUrl}>Ověřit v jedné otázce</a></p>
               </div>
             )}
           </div>

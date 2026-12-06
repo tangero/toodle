@@ -82,7 +82,7 @@ async function hmacHex(message: string, secret: string): Promise<string> {
   return Array.from(new Uint8Array(sig)).map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-type PairPurpose = 'feedback' | 'next';
+type PairPurpose = 'feedback' | 'next' | 'quiz';
 
 async function createPairToken(purpose: PairPurpose, enrollmentId: string, lessonId: string, jwtSecret: string): Promise<string> {
   if (!ID_RE.test(enrollmentId) || typeof lessonId !== 'string' || !ID_RE.test(lessonId)) {
@@ -128,6 +128,15 @@ export function createNextLessonToken(enrollmentId: string, lessonId: string, jw
 
 export function verifyNextLessonToken(token: string, jwtSecret: string): Promise<{ enrollmentId: string; lessonId: string } | null> {
   return verifyPairToken('next', token, jwtSecret);
+}
+
+/** Odkaz na kontrolní mikro-otázku k lekci (id zápisu + id lekce, bez přihlášení). */
+export function createQuizToken(enrollmentId: string, lessonId: string, jwtSecret: string): Promise<string> {
+  return createPairToken('quiz', enrollmentId, lessonId, jwtSecret);
+}
+
+export function verifyQuizToken(token: string, jwtSecret: string): Promise<{ enrollmentId: string; lessonId: string } | null> {
+  return verifyPairToken('quiz', token, jwtSecret);
 }
 
 function timingSafeEqual(a: string, b: string): boolean {

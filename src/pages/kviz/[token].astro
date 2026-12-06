@@ -1,0 +1,120 @@
+---
+/**
+ * Kontrolní mikro-otázka k jedné lekci (bez přihlášení, podepsaný token).
+ * GET stránky nic nezapisuje ani neposílá správnou odpověď před odesláním.
+ * Po odeslání (POST na /api/quiz/[token]) zobrazí vyhodnocení a krátké vysvětlení.
+ */
+import SiteLayout from '@layouts/SiteLayout.astro';
+import { loadQuizContext } from '@lib/quiz';
+import { env } from '@lib/env';
+
+const { token = '' } = Astro.params;
+const stav = Astro.url.searchParams.get('stav') ?? '';
+
+const ctx = await loadQuizContext(env, token);
+
+const errors: Record<string, string> = {
+  limit: 'Odeslali jste příliš mnoho požadavků za sebou. Zkuste to prosím za minutu.',
+  vyberte: 'Vyberte prosím jednu z možností.',
+};
+const error = errors[stav];
+
+if (!ctx) Astro.response.status = 404;
+// Adresa obsahuje osobní token, do vyhledávačů nepatří.
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+
+const answered = ctx?.existingAnswer ?? null;
+const correctOption = ctx && answered
+  ? ctx.quiz.options.find((o) => o.id === ctx.quiz.correct_option_id)
+  : null;
+const selectedOption = ctx && answered
+  ? ctx.quiz.options.find((o) => o.id === answered.selectedOptionId)
+  : null;
+---
+
+<SiteLayout title={ctx ? `Kontrolní otázka · Lekce ${ctx.lessonPosition}` : 'Kontrolní otázka'}>
+  <div class="wrap">
+    {!ctx && (
+      <>
+        <header class="page-head">
+          <h1>Odkaz není platný</h1>
+          <p class="lead">
+            Kontrolní otázku se nepodařilo načíst. Otevřete prosím odkaz znovu přímo z e-mailu s lekcí,
+            nebo pokračujte na stránce kurzu v profilu.
+          </p>
+        </header>
+        <div class="page-body narrow">
+          <p class="actions"><a class="btn" href="/profil">Moje kurzy</a></p>
+        </div>
+      </>
+    )}
+
+    {ctx && !answered && (
+      <>
+        <header class="page-head">
+          <p class="mono">{ctx.courseTitle} · Lekce {ctx.lessonPosition}</p>
+          <h1>Ověřte si lekci v jedné otázce</h1>
+          <p class="lead">{ctx.lessonTitle}</p>
+        </header>
+        <div class="page-body narrow">
+          <div class="stack">
+            {error && (
+              <div class="note err" role="alert"><strong>{error}</strong></div>
+            )}
+
+            <form method="post" action={`/api/quiz/${token}`} class="form">
+              <fieldset class="question">
+                <legend>{ctx.quiz.question}</legend>
+                <div class="choices">
+                  {ctx.quiz.options.map((opt) => (
+                    <label class="choice">
+                      <input type="radio" name="option" value={opt.id} required />
+                      <span>{opt.text}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <p class="actions">
+                <button type="submit" class="btn">Ověřit odpověď</button>
+              </p>
+            </form>
+          </div>
+        </div>
+      </>
+    )}
+
+    {ctx && answered && (
+      <>
+        <header class="page-head">
+          <p class="mono">{ctx.courseTitle} · Lekce {ctx.lessonPosition}</p>
+          <h1>{answered.isCorrect ? 'Správně' : 'Těsně vedle'}</h1>
+          <p class="lead">{ctx.lessonTitle}</p>
+        </header>
+        <div class="page-body narrow">
+          <div class="stack">
+            <div class={answered.isCorrect ? 'note ok' : 'note err'} role="status">
+              <strong>
+                {answered.isCorrect
+                  ? 'Vaše odpověď je správná.'
+                  : 'Tohle nebyla správná volba.'}
+              </strong>
+              {selectedOption && (
+                <p>Vaše odpověď: {selectedOption.text}</p>
+              )}
+              {!answered.isCorrect && correctOption && (
+                <p><strong>Správná odpověď:</strong> {correctOption.text}</p>
+              )}
+            </div>
+
+            <div class="box">
+              <h2>Proč tomu tak je</h2>
+              <p>{ctx.quiz.explanation}</p>
+            </div>
+
+            <p><a href={`/profil/kurz/${ctx.enrollmentId}`}>Stránka kurzu v profilu</a> (vyžaduje přihlášení)</p>
+          </div>
+        </div>
+      </>
+    )}
+  </div>
+</SiteLayout>

@@ -115,3 +115,20 @@
 
 <p>— <strong>Tým Školy AI</strong><br>Patrick a Andrea</p>
 ```
+
+
+## Kontrolní otázka
+
+```json
+{
+  "id": "b6-q1",
+  "question": "Sepsali jste pro svůj tým nebo třídu jednostránková pravidla pro práci s AI. Co z následujícího platí?",
+  "options": [
+    { "id": "a", "text": "Vlastní pravidla stačí, firemní tarif ani právní smlouva s poskytovatelem už nejsou potřeba." },
+    { "id": "b", "text": "Pravidla pomohou lidem v každodenním rozhodování, ale nenahradí vhodný firemní účet ani odpovědnost člověka za výstup." },
+    { "id": "c", "text": "Jakmile jsou pravidla napsaná, není nutné je dál aktualizovat ani s lidmi probírat." }
+  ],
+  "correct_option_id": "b",
+  "explanation": "Jednostránková pravidla dávají lidem jasný rámec (co do AI nedávat, co ověřovat, kdy přiznat AI), ale sama o sobě nenahradí technickou a smluvní ochranu firemního účtu ani lidskou kontrolu výsledku."
+}
+```
