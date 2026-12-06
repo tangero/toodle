@@ -101,6 +101,14 @@ export interface Test {
   questions_json: string;
 }
 
+export interface RubricCriterion {
+  id: string;
+  criterion: string;
+  points: number;
+  partial_points?: number;
+  guidance?: string;
+}
+
 export interface TestQuestion {
   id: string;
   type: 'multiple_choice' | 'open_ended';
@@ -108,6 +116,8 @@ export interface TestQuestion {
   options?: { id: string; text: string }[];
   correct_option_id?: string;
   max_points: number;
+  /** Hodnoticí rubrika pro otevřené otázky (skrytá před studentem). */
+  rubric?: RubricCriterion[];
 }
 
 export interface TestAttempt {

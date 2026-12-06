@@ -85,6 +85,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
           question: q.question,
           answer: answers[q.id] ?? '',
           maxPoints: q.max_points,
+          rubric: q.rubric,
         })),
         env.OPENROUTER_MODEL,
       );

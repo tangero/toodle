@@ -88,12 +88,12 @@ export function baseTemplate(title: string, body: string, opts: BaseOptions): st
 </html>`;
 }
 
-/** Plné tlačítko s ostrými rohy. `label` je prostý text, `url` se escapuje. */
+/** Plné tlačítko s ostrými rohy. `label` je prostý text, `url` se escapuje. Padding na <td> kvůli klasickému Outlooku. */
 export function button(url: string, label: string): string {
   return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:24px 0;">
     <tr>
-      <td bgcolor="${COLOR.ink}" style="background-color:${COLOR.ink};border-radius:0;">
-        <a href="${escapeHtml(url)}" style="display:inline-block;padding:13px 24px;font-family:${FONT};font-size:16px;font-weight:600;line-height:1.3;color:#ffffff;text-decoration:none;border:1px solid ${COLOR.ink};border-radius:0;">${escapeHtml(label)}</a>
+      <td bgcolor="${COLOR.ink}" style="background-color:${COLOR.ink};padding:13px 24px;border-radius:0;">
+        <a href="${escapeHtml(url)}" style="display:inline-block;font-family:${FONT};font-size:16px;font-weight:600;line-height:1.3;color:#ffffff;text-decoration:none;border-radius:0;">${escapeHtml(label)}</a>
       </td>
     </tr>
   </table>`;
