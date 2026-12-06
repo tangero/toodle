@@ -5,6 +5,14 @@ interface MCOption {
   text: string;
 }
 
+interface RubricCriterion {
+  id: string;
+  criterion: string;
+  points: number;
+  partial_points?: number;
+  guidance?: string;
+}
+
 interface Question {
   id: string;
   type: 'multiple_choice' | 'open_ended';
@@ -12,6 +20,7 @@ interface Question {
   options?: MCOption[];
   correct_option_id?: string;
   max_points: number;
+  rubric?: RubricCriterion[];
 }
 
 interface TestEditorProps {
@@ -156,6 +165,30 @@ export default function TestEditor({ courseId, initialQuestions }: TestEditorPro
                   />
                 </div>
               </div>
+
+              {q.type === 'open_ended' && q.rubric && q.rubric.length > 0 && (() => {
+                const rubricSum = q.rubric.reduce((acc, c) => acc + c.points, 0);
+                const mismatch = rubricSum !== q.max_points;
+                return (
+                  <div className={`rounded-lg border p-3 text-xs ${mismatch ? 'border-amber-300 bg-amber-50 text-amber-900' : 'border-gray-200 bg-gray-50 text-gray-700'}`}>
+                    <p className="font-medium">
+                      Hodnoticí rubrika ({q.rubric.length} kritérií, součet {rubricSum} b. – upravuje se v <code>docs/course-content/*-test.md</code>)
+                    </p>
+                    {mismatch && (
+                      <p className="mt-1 font-medium text-amber-800">
+                        Pozor: součet bodů rubriky ({rubricSum}) neodpovídá poli Max bodů ({q.max_points}).
+                      </p>
+                    )}
+                    <ul className="mt-1.5 list-disc space-y-0.5 pl-4">
+                      {q.rubric.map((c) => (
+                        <li key={c.id}>
+                          <strong>{c.points} b.</strong> – {c.criterion}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })()}
             </div>
             <button onClick={() => removeQ(q.id)} className="text-gray-400 hover:text-red-500" title="Smazat otázku">✕</button>
           </div>

@@ -205,13 +205,69 @@ Poznámky k zadání testu v adminu:
     "id": "q8",
     "type": "open_ended",
     "question": "Potřebujete napsat e-mail, ve kterém slušně odmítnete pozvání na akci a navrhnete jiný termín setkání. Napište prompt, který byste zadali ChatGPT, a jeden navazující prompt, kterým byste první návrh upravili. V odpovědi uveďte: prompt, ze kterého je jasné, co má ChatGPT udělat a komu je e-mail určen; požadovaný tón a délku nebo formát; prompt bez skutečných jmen a dalších osobních údajů; jeden navazující prompt, který výsledek smysluplně upraví; a co si v hotovém e-mailu zkontrolujete, než ho odešlete. Rozsah odpovědi do 1 500 znaků.",
-    "max_points": 5
+    "max_points": 5,
+    "rubric": [
+      {
+        "id": "c1",
+        "criterion": "Prompt jasně říká, co má ChatGPT napsat (slušné odmítnutí pozvání + návrh jiného termínu) a komu je e-mail určen.",
+        "points": 1
+      },
+      {
+        "id": "c2",
+        "criterion": "Prompt určuje požadovaný tón (např. zdvořilý, věcný, vykání) a délku nebo formát e-mailu.",
+        "points": 1
+      },
+      {
+        "id": "c3",
+        "criterion": "Prompt neobsahuje skutečná jména, e-mailové adresy ani jiné zbytečné osobní údaje (používá zástupné označení nebo obecný popis).",
+        "points": 1
+      },
+      {
+        "id": "c4",
+        "criterion": "Obsahuje smysluplný navazující prompt, který první návrh konkrétně upraví (např. zkrátí, upraví tón, doplní konkrétní návrh).",
+        "points": 1
+      },
+      {
+        "id": "c5",
+        "criterion": "Uvede konkrétní věci, které si v hotovém e-mailu zkontroluje před odesláním (např. správný termín, oslovení, tón, aby nezůstaly zástupné znaky).",
+        "points": 1,
+        "guidance": "Neuznat jen obecné 'přečtu si to' bez upřesnění co kontroluje."
+      }
+    ]
   },
   {
     "id": "q9",
     "type": "open_ended",
     "question": "Popište svůj vlastní krátký postup pro jeden úkol, se kterým vám může ChatGPT opakovaně pomáhat (například odpovědi na e-maily, shrnutí dlouhých textů nebo plánování). V odpovědi uveďte: o jaký úkol jde; které informace do ChatGPT při tomto úkolu nevložíte; jak zadání stavíte (šablona, navazující prompty nebo uložené instrukce); jak konkrétně výsledek zkontrolujete, než ho použijete; a jeden příklad situace, kdy byste výstup bez dalšího ověření nebo bez porady s odborníkem nepoužili. Rozsah odpovědi do 1 500 znaků.",
-    "max_points": 5
+    "max_points": 5,
+    "rubric": [
+      {
+        "id": "c1",
+        "criterion": "Konkrétně popíše jeden opakovaný úkol, kde mu ChatGPT pomáhá.",
+        "points": 1
+      },
+      {
+        "id": "c2",
+        "criterion": "Jasně jmenuje informace, které při tomto úkolu do ChatGPT nevloží (osobní údaje, hesla, citlivé smlouvy/čísla apod.).",
+        "points": 1
+      },
+      {
+        "id": "c3",
+        "criterion": "Popíše, jak zadání staví pro opakované použití (šablona, navazující prompty, projekt nebo uložené instrukce).",
+        "points": 1
+      },
+      {
+        "id": "c4",
+        "criterion": "Uvede konkrétní způsob kontroly výstupu před použitím (ověření faktů/čísel, kontrola tónu a smyslu).",
+        "points": 1,
+        "guidance": "Neuznat jen obecné 'zkontroluji to'."
+      },
+      {
+        "id": "c5",
+        "criterion": "Uvede konkrétní příklad situace, kdy by výstup bez dalšího ověření nebo odborníka nepoužil (např. právní, daňové, zdravotní či závazné finanční rozhodnutí).",
+        "points": 1
+      }
+    ]
   }
 ]
 ```

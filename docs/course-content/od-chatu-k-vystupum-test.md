@@ -202,13 +202,68 @@ Poznámky k zadání testu v adminu:
     "id": "q8",
     "type": "open_ended",
     "question": "Máte 40stránkovou výroční zprávu v PDF plnou tabulek. Napište zadání (prompt), kterým necháte AI udělat shrnutí tak, aby se dalo ověřit. V odpovědi uveďte: pro jakého čtenáře shrnutí je, jaký má mít rozsah a obsah, jak má AI uvádět zdroje čísel (strany), jedno pravidlo proti typické chybě v číslech (sloupec, jednotka nebo rok) a požadovaný formát. Rozsah odpovědi do 1 500 znaků.",
-    "max_points": 5
+    "max_points": 5,
+    "rubric": [
+      {
+        "id": "c1",
+        "criterion": "Prompt jasně určuje, pro jakého čtenáře je shrnutí určené (např. vedení, zastupitelé, rodiče, kolegové).",
+        "points": 1
+      },
+      {
+        "id": "c2",
+        "criterion": "Prompt určuje požadovaný rozsah a obsah shrnutí (např. max. 1 strana / 5 bodů a na co se zaměřit).",
+        "points": 1
+      },
+      {
+        "id": "c3",
+        "criterion": "Prompt vyžaduje uvádění zdrojů čísel a tvrzení (např. číslo strany nebo tabulky v PDF).",
+        "points": 1
+      },
+      {
+        "id": "c4",
+        "criterion": "Prompt obsahuje alespoň jedno pravidlo proti typické chybě v číslech (uvádět jednotky, správný rok, nezaměnit sloupce, při nejasnosti číslo nevymýšlet).",
+        "points": 1
+      },
+      {
+        "id": "c5",
+        "criterion": "Prompt určuje požadovaný formát výstupu (např. odrážky, tabulka, strukturovaný dokument).",
+        "points": 1
+      }
+    ]
   },
   {
     "id": "q9",
     "type": "open_ended",
     "question": "AI vám z dokumentu připravila prezentaci, kterou máte zítra ukázat vedení nebo rodičům. Popište, co zkontrolujete, než ji ukážete. V odpovědi uveďte aspoň čtyři konkrétní kontroly a u každé napište, jak ji provedete. Měly by mezi nimi být: čísla proti zdroji, zdroje tvrzení, jména nebo citlivé údaje a stažený soubor či tón. Rozsah odpovědi do 1 500 znaků.",
-    "max_points": 5
+    "max_points": 5,
+    "rubric": [
+      {
+        "id": "c1",
+        "criterion": "Kontrola čísel proti původnímu dokumentu (ověření klíčových hodnot a součtů ve zdroji).",
+        "points": 1
+      },
+      {
+        "id": "c2",
+        "criterion": "Kontrola zdrojů tvrzení (zda hlavní body skutečně vycházejí z podkladu a AI si je nevymyslela).",
+        "points": 1
+      },
+      {
+        "id": "c3",
+        "criterion": "Kontrola jmen a citlivých či osobních údajů (zda v prezentaci nezůstalo nic, co nemá být vidět).",
+        "points": 1
+      },
+      {
+        "id": "c4",
+        "criterion": "Kontrola staženého souboru (rozložení, čitelnost, přetékající text) nebo vhodnosti tónu pro dané publikum.",
+        "points": 1
+      },
+      {
+        "id": "c5",
+        "criterion": "U kontrol popisuje konkrétní postup provedení (nejen heslovitý seznam opsaný ze zadání).",
+        "points": 1,
+        "guidance": "Splněno pouze pokud student u většiny kontrol napíše konkrétní krok (otevřu PPTX a projdu slajdy, srovnám čísla s PDF apod.)."
+      }
+    ]
   }
 ]
 ```

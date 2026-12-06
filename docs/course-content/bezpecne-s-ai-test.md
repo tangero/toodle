@@ -176,7 +176,34 @@ Poznámky k zadání testu v adminu:
     "id": "q7",
     "type": "open_ended",
     "question": "Kolega vám řekne, že si chce ušetřit práci: nahraje do svého osobního účtu AI tabulku se jmény zaměstnanců a jejich platy a nechá si z ní udělat přehled pro vedení. Co mu poradíte? V odpovědi uveďte: proč je to problém (osobní údaje a osobní účet), jak by šlo úkol udělat bezpečněji (anonymizace nebo firemní účet), na koho se má obrátit kvůli pravidlům organizace a co má zkontrolovat ve výsledném přehledu, než ho odevzdá. Rozsah odpovědi do 1 500 znaků.",
-    "max_points": 6
+    "max_points": 6,
+    "rubric": [
+      {
+        "id": "c1",
+        "criterion": "Vysvětlí, proč je nahrání tabulky problém: jde o citlivé osobní údaje jiných lidí a navíc na osobním účtu bez firemní ochrany.",
+        "points": 2,
+        "partial_points": 1,
+        "guidance": "Plné 2 body při zmínění obou rozměrů (osobní údaje zaměstnanců i riziko osobního účtu); 1 bod pokud uvede jen jeden z nich."
+      },
+      {
+        "id": "c2",
+        "criterion": "Navrhne bezpečnější postup: anonymizaci (odstranění jmen a identifikátorů před vložením) nebo schválený firemní účet s vypnutým trénováním.",
+        "points": 2,
+        "partial_points": 1,
+        "guidance": "Plné 2 body za konkrétní proveditelný postup; 1 bod za obecnou zmínku bez vysvětlení jak."
+      },
+      {
+        "id": "c3",
+        "criterion": "Uvede, na koho se obrátit ohledně pravidel organizace (např. nadřízený, IT, pověřenec pro ochranu osobních údajů / DPO, HR nebo interní směrnice).",
+        "points": 1
+      },
+      {
+        "id": "c4",
+        "criterion": "Popíše konkrétní kontrolu výsledného přehledu před odevzdáním (např. přepočet nebo ověření čísel proti původní tabulce, kontrola, že ve výstupu nejsou citlivé údaje).",
+        "points": 1,
+        "guidance": "Neuznat jen obecnou frázi 'zkontrolovat výsledek' bez uvedení co konkrétně."
+      }
+    ]
   }
 ]
 ```

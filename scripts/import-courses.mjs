@@ -171,7 +171,38 @@ function parseTest(text, file) {
       const optionIds = (item.options ?? []).map((o) => o.id);
       if (optionIds.length < 2 || new Set(optionIds).size !== optionIds.length) fail(`${where}: neplatné možnosti.`);
       if (!optionIds.includes(item.correct_option_id)) fail(`${where}: correct_option_id není mezi možnostmi.`);
-    } else if (item.type !== 'open_ended') {
+      if (item.rubric !== undefined) fail(`${where}: multiple_choice nesmí mít rubriku.`);
+    } else if (item.type === 'open_ended') {
+      if (item.rubric !== undefined) {
+        if (!Array.isArray(item.rubric) || item.rubric.length === 0) {
+          fail(`${where}: rubric musí být neprázdné pole.`);
+        }
+        const rubricIds = new Set();
+        let sumPoints = 0;
+        for (const c of item.rubric) {
+          if (!c || typeof c.id !== 'string' || !c.id.trim() || rubricIds.has(c.id)) {
+            fail(`${where}: chybějící nebo opakované id kritéria rubriky.`);
+          }
+          rubricIds.add(c.id);
+          if (typeof c.criterion !== 'string' || !c.criterion.trim()) {
+            fail(`${where}, kritérium ${c.id}: chybí text kritéria.`);
+          }
+          if (!Number.isInteger(c.points) || c.points < 1) {
+            fail(`${where}, kritérium ${c.id}: neplatný počet bodů.`);
+          }
+          if (c.partial_points !== undefined && (typeof c.partial_points !== 'number' || c.partial_points <= 0 || c.partial_points >= c.points)) {
+            fail(`${where}, kritérium ${c.id}: partial_points musí být mezi 0 a points.`);
+          }
+          if (c.guidance !== undefined && typeof c.guidance !== 'string') {
+            fail(`${where}, kritérium ${c.id}: guidance musí být text.`);
+          }
+          sumPoints += c.points;
+        }
+        if (sumPoints !== item.max_points) {
+          fail(`${where}: součet bodů rubriky (${sumPoints}) nesedí s max_points (${item.max_points}).`);
+        }
+      }
+    } else {
       fail(`${where}: neznámý typ „${item.type}“.`);
     }
   }

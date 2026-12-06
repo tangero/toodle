@@ -202,13 +202,69 @@ Poznámky k zadání testu v adminu:
     "id": "q8",
     "type": "open_ended",
     "question": "Ve složce máte pět tabulek s rozpočtem obce za pět let (CSV). Napište brief pro agenta, který z nich udělá jednu souhrnnou tabulku v Excelu s grafem. V odpovědi uveďte všech pět částí briefu: cíl, podklady, výstup (formát a kam uložit), kritérium hotovo (které se dá zkontrolovat, například kontrolní součty) a omezení (například neměnit originály, nic nemazat). Rozsah odpovědi do 1 500 znaků.",
-    "max_points": 5
+    "max_points": 5,
+    "rubric": [
+      {
+        "id": "c1",
+        "criterion": "Jasně formulovaný cíl úlohy (sloučit pět ročních rozpočtů obce do jednoho přehledu s grafem).",
+        "points": 1
+      },
+      {
+        "id": "c2",
+        "criterion": "Určení vstupních podkladů (pět CSV tabulek rozpočtu ve složce).",
+        "points": 1
+      },
+      {
+        "id": "c3",
+        "criterion": "Specifikace výstupu: formát Excel (.xlsx) včetně grafu a jasné místo/název souboru k uložení.",
+        "points": 1
+      },
+      {
+        "id": "c4",
+        "criterion": "Ověřitelné kritérium 'hotovo' (např. kontrolní součty sedí se zdrojovými CSV, přehledné popisky grafu).",
+        "points": 1,
+        "guidance": "Neuznat jen obecné 'aby to bylo správně'; musí jít zkontrolovat."
+      },
+      {
+        "id": "c5",
+        "criterion": "Omezení pro agenta (např. neměnit ani nemazat původní soubory, nevymýšlet chybějící data, před nejasností se zeptat).",
+        "points": 1
+      }
+    ]
   },
   {
     "id": "q9",
     "type": "open_ended",
     "question": "Agent vám z podkladů ve složce připravil report pro vedení. Popište, jak ho zkontrolujete, než ho odešlete. V odpovědi uveďte aspoň čtyři konkrétní kontroly a u každé napište, jak ji provedete. Měly by mezi nimi být: ověření čísel proti zdroji, stopa tvrzení ke zdrojům, osobní nebo citlivé údaje a nevyžádané změny souborů ve složce. Rozsah odpovědi do 1 500 znaků.",
-    "max_points": 5
+    "max_points": 5,
+    "rubric": [
+      {
+        "id": "c1",
+        "criterion": "Ověření čísel proti původním podkladům (např. namátkové srovnání klíčových hodnot a součtů se zdrojovými soubory).",
+        "points": 1
+      },
+      {
+        "id": "c2",
+        "criterion": "Kontrola stopy tvrzení ke zdrojům (zda jsou klíčové závěry doložené konkrétním dokumentem/stranou a nejde o vymyšlené tvrzení).",
+        "points": 1
+      },
+      {
+        "id": "c3",
+        "criterion": "Kontrola osobních nebo citlivých údajů (zda report neobsahuje jména, interní údaje nebo data, která nemají jít dál).",
+        "points": 1
+      },
+      {
+        "id": "c4",
+        "criterion": "Kontrola složky na nevyžádané změny souborů (zda agent nezměnil originály, nesmazal soubory nebo nepřidal nechtěné dočasné soubory).",
+        "points": 1
+      },
+      {
+        "id": "c5",
+        "criterion": "U uvedených kontrol popisuje konkrétní postup, jak je provede (nejen zopakování názvů ze zadání).",
+        "points": 1,
+        "guidance": "Splněno pouze pokud student u většiny kontrol vysvětlí konkrétní akci (otevřu zdroj a přepočítám, projdu obsah složky a datum změny apod.)."
+      }
+    ]
   }
 ]
 ```
