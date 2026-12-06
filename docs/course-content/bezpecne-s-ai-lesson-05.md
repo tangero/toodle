@@ -100,3 +100,20 @@ Pravidla, která pro mě platí: [doplňte, nebo „zatím žádná, navrhnu“]
 
 <p>— <strong>Tým Školy AI</strong><br>Patrick a Andrea</p>
 ```
+
+
+## Kontrolní otázka
+
+```json
+{
+  "id": "b5-q1",
+  "question": "Kdy byste měli přiznat, že vám s textem nebo prezentací pomáhala AI?",
+  "options": [
+    { "id": "a", "text": "Nikdy, protože použití AI je stejné jako kontrola pravopisu." },
+    { "id": "b", "text": "Když to vyžaduje pravidlo školy či firmy, když se čeká vaše vlastní tvůrčí práce, nebo když by zatajení narušilo důvěru." },
+    { "id": "c", "text": "Jen tehdy, když používáte bezplatný tarif AI." }
+  ],
+  "correct_option_id": "b",
+  "explanation": "Jednoduché vodítko z lekce: pomoc AI přiznejte vždy, když to chce pravidlo, když druhá strana čeká vlastní práci (např. ve škole), nebo kdyby jí vadilo, kdyby se to dozvěděla později. Odpovědnost za výsledek zůstává vaše."
+}
+```

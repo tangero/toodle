@@ -11,7 +11,8 @@ import { sendEmail, logEmail, listUnsubscribeHeaders, isAlreadySentConflict } fr
 import { lessonEmail } from './email-templates/lesson';
 import { completionEmail } from './email-templates/completion';
 import { welcomeEmail } from './email-templates/welcome';
-import { createFeedbackToken, createNextLessonToken, createPromoOptOutToken, createUnsubscribeToken } from './unsubscribe';
+import { createFeedbackToken, createNextLessonToken, createPromoOptOutToken, createQuizToken, createUnsubscribeToken } from './unsubscribe';
+import { parseLessonQuiz } from './quiz';
 import { loadEventTips, type EventTip } from './events';
 import type { PromoData } from './email-templates/base';
 import { nextDeliverySlot, toSqlDateTime, formatPragueDateTime } from './time';
@@ -81,6 +82,7 @@ interface LessonRow {
   reading_minutes: number;
   position: number;
   version: number;
+  quiz_json: string | null;
 }
 
 export type DeliveryResult =
@@ -122,7 +124,7 @@ export async function deliverNextLesson(
   if (lesson === undefined) {
     lesson = await getOne<LessonRow>(
       env.DB,
-      `SELECT id, title, content_md, reading_minutes, position, version FROM lessons WHERE course_id = ? AND position = ?`,
+      `SELECT id, title, content_md, reading_minutes, position, version, quiz_json FROM lessons WHERE course_id = ? AND position = ?`,
       row.course_id,
       row.current_lesson,
     );
@@ -183,6 +185,10 @@ export async function deliverNextLesson(
     const nextLessonUrl = row.delivery_mode === 'on_click' && !isLast
       ? `${env.APP_URL}/dalsi-lekce/${await createNextLessonToken(row.id, lesson.id, env.JWT_SECRET)}`
       : undefined;
+    // Kontrolní mikro-otázka, pokud ji lekce má definovanou.
+    const quizUrl = parseLessonQuiz(lesson.quiz_json)
+      ? `${env.APP_URL}/kviz/${await createQuizToken(row.id, lesson.id, env.JWT_SECRET)}`
+      : undefined;
     const result = await sendEmail(env, {
       to: row.user_email,
       subject: `Lekce ${lesson.position}: ${lesson.title} — ${row.course_title}`,
@@ -199,6 +205,7 @@ export async function deliverNextLesson(
         unsubscribeToken: unsubToken,
         feedbackUrl,
         nextLessonUrl,
+        quizUrl,
         promo,
       }),
       tags: [{ name: 'type', value: 'lesson' }],

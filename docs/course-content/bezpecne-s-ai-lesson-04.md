@@ -131,3 +131,20 @@ Já: vyberu, objednám, zaplatím.</strong></p>
 
 <p>— <strong>Tým Školy AI</strong><br>Patrick a Andrea</p>
 ```
+
+
+## Kontrolní otázka
+
+```json
+{
+  "id": "b4-q1",
+  "question": "Připojili jste AI přes konektor ke své e-mailové schránce. Které nastavení je bezpečné pro každodenní práci?",
+  "options": [
+    { "id": "a", "text": "AI čte příchozí e-maily a rovnou na ně sama odesílá odpovědi, aby šetřila čas." },
+    { "id": "b", "text": "AI čte vybrané zprávy a připraví koncept odpovědi, ale odeslání vždy potvrdí a provede člověk." },
+    { "id": "c", "text": "AI smí sama mazat staré e-maily i platit faktury, pokud jí v promptu zakážu dělat chyby." }
+  ],
+  "correct_option_id": "b",
+  "explanation": "Riziko vzniká ve chvíli, kdy AI čte cizí obsah (kde mohou být skryté pokyny – prompt injection) a zároveň smí sama jednat. Bezpečné pravidlo zní: AI připravuje, ale odesílá, platí, maže a zveřejňuje člověk."
+}
+```

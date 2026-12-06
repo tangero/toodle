@@ -110,3 +110,20 @@ Pracovní data smím vkládat: [ano, do firemního účtu / ne / nevím, zjistí
 
 <p>— <strong>Tým Školy AI</strong><br>Patrick a Andrea</p>
 ```
+
+
+## Kontrolní otázka
+
+```json
+{
+  "id": "b1-q1",
+  "question": "Zapnete si v ChatGPT nebo Claude dočasný (inkognito) chat a vložíte do něj pracovní dokument. Co přesně tím získáte?",
+  "options": [
+    { "id": "a", "text": "Text zůstane jen v mém prohlížeči a nikdy neodejde na servery výrobce." },
+    { "id": "b", "text": "Konverzace se neuloží do historie a nepoužije se k trénování, ale na servery výrobce pořád odchází." },
+    { "id": "c", "text": "Dočasný chat funguje jako šifrovaný trezor, do kterého smí i přísně tajná firemní data." }
+  ],
+  "correct_option_id": "b",
+  "explanation": "Dočasný nebo inkognito chat nezanechá stopu ve vaší historii a výrobce na něm netrénuje, ale text pořád putuje na servery výrobce (často se krátkodobě uchovává kvůli bezpečnosti). Není to tedy trezor pro citlivá pracovní data."
+}
+```

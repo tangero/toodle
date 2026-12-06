@@ -140,3 +140,20 @@ Jak anonymizuji: nahrazuji kódy před vložením, klíč mám u sebe, do výsle
 
 <p>— <strong>Tým Školy AI</strong><br>Patrick a Andrea</p>
 ```
+
+
+## Kontrolní otázka
+
+```json
+{
+  "id": "b2-q1",
+  "question": "Potřebujete, aby AI přepsala e-mail se jmény a kontakty tří klientů. Kdy je správný čas text anonymizovat?",
+  "options": [
+    { "id": "a", "text": "Vložit e-mail celý a hned v prvním promptu AI požádat, ať jména skryje." },
+    { "id": "b", "text": "Nahradit jména a kontakty kódy (např. Klient A) nebo je vynechat ještě před vložením do AI." },
+    { "id": "c", "text": "Stačí smazat příjmení, e-mailová adresa a název firmy nevadí." }
+  ],
+  "correct_option_id": "b",
+  "explanation": "Jakmile text odešlete do AI, údaje už opustily váš počítač – žádat AI o anonymizaci potom je pozdě. Citlivé údaje nahraďte kódy nebo úplně vynechte ještě před vložením, a klíč si nechte u sebe."
+}
+```

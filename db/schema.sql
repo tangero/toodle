@@ -62,6 +62,8 @@ CREATE TABLE IF NOT EXISTS lessons (
   reading_minutes INTEGER NOT NULL DEFAULT 5,
   -- Verze těla lekce, roste při změně content_md (import i admin).
   version INTEGER NOT NULL DEFAULT 1,
+  -- Volitelná kontrolní mikro-otázka k lekci (JSON); oddělená od content_md.
+  quiz_json TEXT,
   UNIQUE(course_id, position)
 );
 
@@ -203,6 +205,20 @@ CREATE TABLE IF NOT EXISTS lesson_feedback (
 );
 
 CREATE INDEX IF NOT EXISTS idx_lesson_feedback_lesson ON lesson_feedback(lesson_id, lesson_version);
+
+-- Odpovědi na kontrolní mikro-otázky k lekcím (první pokus na zápis, lekci a otázku).
+CREATE TABLE IF NOT EXISTS lesson_quiz_answers (
+  id TEXT PRIMARY KEY,
+  enrollment_id TEXT NOT NULL REFERENCES enrollments(id),
+  lesson_id TEXT NOT NULL REFERENCES lessons(id),
+  question_id TEXT NOT NULL,
+  selected_option_id TEXT NOT NULL,
+  is_correct INTEGER NOT NULL CHECK (is_correct IN (0, 1)),
+  answered_at TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE(enrollment_id, lesson_id, question_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_lesson_quiz_answers_lesson ON lesson_quiz_answers(lesson_id);
 
 -- Vysvětlení na připomínku k lekci; návrh píše model, odeslání schvaluje člověk.
 CREATE TABLE IF NOT EXISTS feedback_replies (

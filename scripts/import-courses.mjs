@@ -72,15 +72,17 @@ for (const prefix of prefixes) {
       `audience = excluded.audience, requirements = excluded.requirements, sort_order = excluded.sort_order;`,
   );
   for (const lesson of lessons) {
+    const quizSql = lesson.quiz ? q(JSON.stringify(lesson.quiz)) : 'NULL';
     sql.push(
-      `INSERT INTO lessons (id, course_id, position, title, content_md, reading_minutes) ` +
-        `VALUES (${q(ulid())}, ${courseId}, ${lesson.position}, ${q(lesson.title)}, ${q(lesson.html)}, ${lesson.minutes}) ` +
+      `INSERT INTO lessons (id, course_id, position, title, content_md, reading_minutes, quiz_json) ` +
+        `VALUES (${q(ulid())}, ${courseId}, ${lesson.position}, ${q(lesson.title)}, ${q(lesson.html)}, ${lesson.minutes}, ${quizSql}) ` +
         // Verze lekce roste jen při změně těla; k verzi se váže zpětná vazba na srozumitelnost.
+        // Úprava kontrolní otázky (quiz_json) verzi lekce nezvedá.
         // Porovnání dává v SQLite 0 nebo 1. Zápis přes CASE … END tu být nesmí: wrangler při dělení
         // souboru na příkazy bere CASE jako začátek bloku a celý soubor spojí (SQLITE_TOOBIG).
         `ON CONFLICT(course_id, position) DO UPDATE SET title = excluded.title, ` +
         `version = lessons.version + (lessons.content_md <> excluded.content_md), ` +
-        `content_md = excluded.content_md, reading_minutes = excluded.reading_minutes;`,
+        `content_md = excluded.content_md, reading_minutes = excluded.reading_minutes, quiz_json = excluded.quiz_json;`,
     );
   }
   if (questions) {
@@ -146,7 +148,36 @@ function parseLesson(text, file) {
   if (!Number.isInteger(position) || position < 1) fail(`${file}: chybí číslo lekce.`);
   if (!Number.isInteger(minutes) || minutes < 1) fail(`${file}: chybí Délka čtení.`);
   if (!body || !body[1].trim()) fail(`${file}: chybí blok \`\`\`html s tělem e-mailu.`);
-  return { position, title: meta['Název'], minutes, html: body[1].trim() };
+  const quiz = parseLessonQuizSection(text, file);
+  return { position, title: meta['Název'], minutes, html: body[1].trim(), quiz };
+}
+
+function parseLessonQuizSection(text, file) {
+  const rawSection = section(text, 'Kontrolní otázka');
+  if (!rawSection) return null;
+  const block = rawSection.match(/```json\n([\s\S]*?)\n```/);
+  if (!block) fail(`${file}: sekce „## Kontrolní otázka“ musí obsahovat blok \`\`\`json.`);
+  let quiz;
+  try {
+    quiz = JSON.parse(block[1]);
+  } catch (err) {
+    fail(`${file}: neplatný JSON v kontrolní otázce (${err.message}).`);
+  }
+  if (!quiz || typeof quiz !== 'object' || Array.isArray(quiz)) fail(`${file}: kontrolní otázka musí být objekt.`);
+  if (typeof quiz.id !== 'string' || !quiz.id.trim() || quiz.id !== quiz.id.trim()) fail(`${file}: kontrolní otázce chybí nebo má neplatné id.`);
+  if (typeof quiz.question !== 'string' || !quiz.question.trim()) fail(`${file}: kontrolní otázce chybí text otázky.`);
+  if (typeof quiz.explanation !== 'string' || !quiz.explanation.trim()) fail(`${file}: kontrolní otázce chybí explanation.`);
+  const optionIds = (quiz.options ?? []).map((o) => o?.id);
+  if (optionIds.length < 2 || optionIds.some((id) => typeof id !== 'string' || !id.trim() || id !== id.trim()) || new Set(optionIds).size !== optionIds.length) {
+    fail(`${file}: kontrolní otázka má neplatné možnosti.`);
+  }
+  if ((quiz.options ?? []).some((o) => typeof o?.text !== 'string' || !o.text.trim())) {
+    fail(`${file}: kontrolní otázka má prázdný text možnosti.`);
+  }
+  if (typeof quiz.correct_option_id !== 'string' || quiz.correct_option_id !== quiz.correct_option_id.trim() || !optionIds.includes(quiz.correct_option_id)) {
+    fail(`${file}: correct_option_id kontrolní otázky není mezi možnostmi.`);
+  }
+  return quiz;
 }
 
 function parseTest(text, file) {

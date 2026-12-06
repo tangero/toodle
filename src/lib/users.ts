@@ -44,6 +44,7 @@ export async function deleteUserData(env: AppEnv, userId: string): Promise<boole
       `DELETE FROM feedback_replies WHERE feedback_id IN (SELECT id FROM lesson_feedback WHERE enrollment_id IN (${userEnrollments}))`,
     ).bind(userId),
     db.prepare(`DELETE FROM lesson_feedback WHERE enrollment_id IN (${userEnrollments})`).bind(userId),
+    db.prepare(`DELETE FROM lesson_quiz_answers WHERE enrollment_id IN (${userEnrollments})`).bind(userId),
     db.prepare(`DELETE FROM campaign_recipients WHERE user_id = ?`).bind(userId),
     db.prepare(`DELETE FROM enrollments WHERE user_id = ?`).bind(userId),
     db.prepare(`DELETE FROM magic_links WHERE user_id = ?`).bind(userId),

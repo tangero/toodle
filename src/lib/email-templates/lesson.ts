@@ -28,6 +28,8 @@ interface LessonEmailParams {
    * přihlášení. Bez ní tlačítko vede na stránku kurzu v profilu.
    */
   nextLessonUrl?: string;
+  /** Adresa stránky /kviz/[token] pro nepovinnou kontrolní mikro-otázku k lekci. */
+  quizUrl?: string;
   /** Nabídka dalšího vzdělávání. Chybí u příjemců, kteří ji odhlásili, a když není co nabídnout. */
   promo?: PromoData;
 }
@@ -71,6 +73,10 @@ export function lessonEmail(p: LessonEmailParams): string {
     ? `<p style="${SMALL}margin-top:24px;">Další lekce vám přijde příští pracovní den.</p>`
     : '';
 
+  const quiz = p.quizUrl
+    ? infoBox(`<strong>Krátké ověření k lekci:</strong> <a href="${escapeHtml(p.quizUrl)}" style="color:${COLOR.ink};font-weight:600;text-decoration:underline;">Vyzkoušejte si jednu kontrolní otázku →</a>`)
+    : '';
+
   const feedback = p.deliveryMode === 'next_workday' && p.feedbackUrl
     ? feedbackBlock(p.feedbackUrl)
     : '';
@@ -93,6 +99,7 @@ export function lessonEmail(p: LessonEmailParams): string {
     ${feedback}
     ${doneButton}
     ${nextInfo}
+    ${quiz}
     ${finishInfo}
     ${promoSection(p.promo)}
     ${courseUnsubscribeLine(p.appUrl, p.unsubscribeToken)}
