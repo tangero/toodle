@@ -47,7 +47,7 @@
   <li><p><strong>Nechte AI vytvořit první graf (čárový graf inflace):</strong></p></li>
 </ol>
 
-<p><strong>Ze souboru inflace-2020-2025-ciste.xlsx vytvoř přehledný čárový graf meziroční inflace (v %) v letech 2020 až 2025. Zobraz celkový úhrn silnější tmavou čarou a k tomu skupinu Potraviny a nealkoholické nápoje a skupinu Bydlení jemnějšími barvami.<br>
+<p><strong>Ze souboru inflace-2020-2025-ciste.xlsx vytvoř přehledný čárový graf meziroční inflace (v %) v letech 2020 až 2025. Zobraz celkový úhrn silnější tmavou čarou a k tomu skupinu Potraviny a nealkoholické nápoje a skupinu Bydlení, voda, energie, paliva jemnějšími barvami.<br>
 Pravidla pro graf:<br>
 - Všechny popisky v češtině s bezchybnou diakritikou, bez překrývání.<br>
 - Výstižný nadpis, který shrne hlavní trend, a podnadpis s obdobím a jednotkou (meziroční změna v %).<br>
@@ -63,7 +63,7 @@ Pravidla pro graf:<br>
 Pravidla pro graf:<br>
 - Hodnotová osa musí začínat přesně na 0 Kč.<br>
 - Na konec každého pruhu napiš přesnou hodnotu v Kč (s mezerou jako oddělovačem tisíců) a barevně zvýrazni celkový průměr ČR.<br>
-- Do patičky napiš: „Zdroj: ČSÚ (Průměrná hrubá měsíční mzda podle odvětví)“.<br>
+- Do patičky napiš: „Zdroj: ČSÚ (Průměrná hrubá měsíční mzda podle odvětví, 2025 předběžné údaje)“.<br>
 - Ulož graf ke stažení jako graf-mzdy-odvetvi.png a vypiš použité hodnoty do krátké tabulky pod graf.</strong></p>
 
 <ol>
@@ -106,11 +106,11 @@ Pravidla pro graf:<br>
   "id": "f7-q1",
   "question": "AI vám vygenerovala sloupcový graf průměrných mezd v pěti odvětvích (od 41 000 Kč do 48 000 Kč), ale svislá osa začíná na 40 000 Kč. Co je na tom špatně?",
   "options": [
-    { "id": "a", "text": "Nic, díky tomu je rozdíl mezi odvětvími lépe vidět." },
-    { "id": "b", "text": "Oříznutá osa opticky dramaticky zveličí poměrně malý rozdíl mezi sloupci – sloupcový graf musí začínat na nule." },
-    { "id": "c", "text": "Mzdy se nikdy nesmějí zobrazovat ve sloupcovém grafu, patří jen do koláčového grafu." }
+    { "id": "a", "text": "Osa od 40 000 Kč je v pořádku, ale čtenář by neměl vidět hodnoty v Kč napsané přímo u pruhů." },
+    { "id": "b", "text": "Mzdy v pěti odvětvích nelze porovnávat sloupci – pro srovnání kategorií patří jen čárový graf." },
+    { "id": "c", "text": "Oříznutá osa opticky zveličí malý rozdíl mezi pruhy – hodnotová osa sloupců má začínat na nule." }
   ],
-  "correct_option_id": "b",
+  "correct_option_id": "c",
   "explanation": "U sloupcového grafu čtenář porovnává délku sloupců. Když osa začíná na 40 000 Kč místo na nule, sloupec 48 000 Kč vypadá osmkrát větší než 41 000 Kč, i když je rozdíl jen asi 17 %."
 }
 ```

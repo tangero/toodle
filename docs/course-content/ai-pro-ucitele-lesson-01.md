@@ -106,11 +106,11 @@
   "id": "e1-q1",
   "question": "Potřebujete rychle upravit text doporučení z pedagogicko-psychologické poradny do přehledných bodů pro svou přípravu. Jak postupovat na svém osobním účtu AI?",
   "options": [
-    { "id": "a", "text": "Nahrát celý dokument do AI a připsat, ať v odpovědi vynechá jméno žáka." },
-    { "id": "b", "text": "Dokument se jménem a údaji žáka do osobního účtu vůbec nevkládat; pracovat jen s obecnými opatřeními bez identifikace konkrétního žáka." },
-    { "id": "c", "text": "Přepnout na dočasný chat a dokument nahrát celý, protože v dočasném chatu se data nikam neodesílají." }
+    { "id": "a", "text": "Nahrát celý dokument do běžného chatu a hned na začátku zadání připsat, ať AI jméno ani příjmení žáka v odpovědi neopakuje." },
+    { "id": "b", "text": "Zapnout v nastavení dočasný chat a doporučení nahrát celé, protože z dočasného chatu se podle vás text neukládá ani neposílá dál." },
+    { "id": "c", "text": "Dokument s údaji žáka do osobního účtu vůbec nevkládat a pracovat jen s obecnými opatřeními bez určení konkrétního žáka." }
   ],
-  "correct_option_id": "b",
+  "correct_option_id": "c",
   "explanation": "Posudky a doporučení z poradny obsahují citlivé osobní údaje žáka, za které odpovídá škola. Do osobního účtu AI nepatří ani v dočasném chatu, protože data pořád odcházejí na servery výrobce."
 }
 ```

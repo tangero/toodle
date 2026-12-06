@@ -25,8 +25,8 @@
 <p>Řešení je jednoduché: vytvořit si sadu <strong>stálých pokynů</strong> pro jeden předmět a ročník.</p>
 
 <ul>
-  <li><p><strong>V Claude (Projects):</strong> na placeném tarifu založte nový <em>Project</em> (např. „Dějepis – 7. třída“), vložte stálé pokyny do <em>Project instructions</em> a přiložte veřejné podklady k učivu (např. výtah ze ŠVP nebo tematický plán bez jmen žáků).</p></li>
-  <li><p><strong>V ChatGPT (Projects nebo Custom Instructions):</strong> na placeném tarifu založte <em>Project</em> se stejnými pokyny. Na bezplatném účtu v obou nástrojích funguje jednoduchá náhrada: uložte si text pokynů do vlastního dokumentu a na začátku každé nové konverzace ho zkopírujte jako první zprávu.</p></li>
+  <li><p><strong>V Claude (Projects):</strong> založte nový <em>Project</em> (např. „Dějepis – 7. třída“ – projekty jsou dostupné i v bezplatném Claude, až 5 projektů), vložte stálé pokyny do <em>Project instructions</em> a přiložte veřejné podklady k učivu (např. výtah ze ŠVP nebo tematický plán bez jmen žáků).</p></li>
+  <li><p><strong>V ChatGPT (Projects nebo Custom Instructions):</strong> založte <em>Project</em> se stejnými pokyny (projekty jsou dostupné i v ChatGPT). Pokud projekty nechcete nebo nemůžete použít, funguje jednoduchá záloha: uložte si text pokynů do vlastního dokumentu a na začátku každé nové konverzace ho zkopírujte jako první zprávu.</p></li>
 </ul>
 
 <h3><strong>2. Co patří do pokynů pro předmět a ročník</strong></h3>
@@ -51,7 +51,7 @@
 <h3><strong>Dnešní úkol</strong></h3>
 
 <ol>
-  <li><p><strong>Založte projekt</strong> pro svůj předmět a ročník (nebo si uložte soubor <em>Pokyny-predmet.txt</em>, pokud používáte bezplatný tarif).</p></li>
+  <li><p><strong>Založte projekt</strong> pro svůj předmět a ročník (nebo si jako zálohu uložte soubor <em>Pokyny-predmet.txt</em>, pokud projekty nechcete nebo nemůžete použít).</p></li>
   <li><p><strong>Vložte upravené stálé pokyny</strong> z bodu 2. Doplňte si do nich jednu věc, která vám na textech z AI nejvíc vadí (např. „nepiš klišé v úvodu“, „nepoužívej anglicismy“).</p></li>
   <li><p><strong>Zapište si téma miniprojektu:</strong> předmět, ročník, název hodiny (45 minut) a 3 až 5 klíčových pojmů, které si žáci mají odnést.</p></li>
   <li><p><strong>Otestujte projekt krátkou zkouškou:</strong> napište do něj zadání:</p></li>
@@ -98,11 +98,11 @@
   "id": "e2-q1",
   "question": "Proč se vyplatí nastavit si pro předmět a ročník projekt se stálými pokyny ještě před tvorbou materiálů?",
   "options": [
-    { "id": "a", "text": "Protože projekt automaticky zaručí, že AI neudělá žádnou faktickou chybu." },
-    { "id": "b", "text": "Protože AI pak od začátku zná věk žáků, jazyk, styl a formát, takže nemusíte kontext psát do každého zadání znovu." },
-    { "id": "c", "text": "Protože do projektu lze bezpečně nahrávat seznamy žáků s jejich osobními údaji." }
+    { "id": "a", "text": "AI pak od začátku zná věk žáků, jazyk i styl výuky, takže kontext nemusíte psát do každého zadání znovu." },
+    { "id": "b", "text": "Projekt automaticky ověří všechna fakta a výpočty v odpovědích, takže hotové materiály nemusíte dál kontrolovat." },
+    { "id": "c", "text": "Stálé pokyny v projektu zajistí bezpečné uložení jmenných seznamů třídy i hodnocení žáků pro další přípravy." }
   ],
-  "correct_option_id": "b",
+  "correct_option_id": "a",
   "explanation": "Stálé pokyny předávají AI kontext vašeho předmětu, ročníku a stylu výuky v každé nové konverzaci. Faktickou kontrolu ale nenahrazují a osobní údaje žáků do projektu nepatří."
 }
 ```

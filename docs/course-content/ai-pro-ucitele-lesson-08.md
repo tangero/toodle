@@ -104,11 +104,11 @@ Nepiš známku ani body, nesrovnávej s ostatními žáky a mluv přirozeným u�
   "id": "e8-q1",
   "question": "Chcete si nechat od AI pomoct se slovní zpětnou vazbou na otevřenou úlohu z písemky. Který postup je správný?",
   "options": [
-    { "id": "a", "text": "Vyfotit podepsaný test mobilem, nahrát ho do osobního účtu AI a požádat ji o návrh známky." },
-    { "id": "b", "text": "Text před vložením zcela anonymizovat (bez jména, třídy i osobních údajů), zadat vlastní kritéria hodnocení a navržený komentář pak zkontrolovat a upravit vlastními slovy." },
-    { "id": "c", "text": "Nechat AI napsat komentář bez kritérií a zkopírovat ho žákovi bez čtení, aby měl zpětnou vazbu co nejrychleji." }
+    { "id": "a", "text": "Text zcela anonymizovat, vložit vlastní kritéria hodnocení a navržený komentář pak upravit vlastními slovy." },
+    { "id": "b", "text": "Vyfotit podepsanou písemku mobilem, nahrát ji do osobního účtu AI a nechat si rovnou navrhnout známku i komentář." },
+    { "id": "c", "text": "Vložit anonymní odpověď bez hodnoticích kritérií a vygenerovaný komentář žákovi bez dalších úprav rovnou předat." }
   ],
-  "correct_option_id": "b",
+  "correct_option_id": "a",
   "explanation": "Žákovské texty nesmí do AI se jmény ani osobními údaji. Bez vašich kritérií a závěrečné kontroly navíc AI snadno udělá věcnou chybu nebo napíše neosobní komentář."
 }
 ```

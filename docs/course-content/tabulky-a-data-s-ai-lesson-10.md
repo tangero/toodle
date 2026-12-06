@@ -39,7 +39,7 @@
 <h3><strong>Dnešní úkol</strong></h3>
 
 <ol>
-  <li><p><strong>Otevřete nový chat</strong> v Claude nebo ChatGPT a nahrajte své připravené soubory z předchozích lekcí: <em>obec-srovnani-s-kontrolou.xlsx</em>, <em>inflace-2020-2025-ciste.xlsx</em>, <em>mzdy-odvetvi-2020-2025-dlouhe.xlsx</em> a oba grafy <em>graf-inflace-2020-2025.png</em> a <em>graf-mzdy-odvetvi.png</em> (Zdroj: ČSÚ).</p></li>
+  <li><p><strong>Otevřete nový chat</strong> v Claude nebo ChatGPT a nahrajte své připravené soubory z předchozích lekcí: <em>obec-srovnani-s-kontrolou.xlsx</em>, <em>inflace-2020-2025-ciste.xlsx</em>, <em>mzdy-odvetvi-2020-2025-dlouhe.xlsx</em> a oba grafy <em>graf-inflace-2020-2025.png</em> a <em>graf-mzdy-odvetvi.png</em> (Zdroj: ČSÚ). <strong>Praktická poznámka:</strong> než <em>obec-srovnani-s-kontrolou.xlsx</em> (nebo jakýkoli XLSX se vzorci z AI) nahrajete zpět do AI, jednou ho otevřete v Excelu a uložte – bez uložených vypočtených hodnot může AI ve vzorcových buňkách číst prázdno.</p></li>
   <li><p><strong>Nechte AI sestavit jednostránkový přehled „Moje obec v číslech“:</strong></p></li>
 </ol>
 
@@ -100,11 +100,11 @@ Zároveň mi vypiš seznam všech čísel použitých v textu přehledu, ať si 
   "id": "f10-q1",
   "question": "AI vám do jednostránkového přehledu vaší obce napsala, že počet obyvatel vyrostl „díky nové developerské výstavbě a dobré dopravní dostupnosti“. V nahrané tabulce ČSÚ jsou ale jen počty obyvatel a průměrný věk. Co uděláte?",
   "options": [
-    { "id": "a", "text": "Necháte větu v přehledu, protože zní logicky a text díky ní působí čtivěji." },
-    { "id": "b", "text": "Větu vyškrtnete nebo upravíte tak, aby popisovala jen to, co je skutečně v datech – příčiny změny tabulka neobsahuje a AI si je domyslela." },
-    { "id": "c", "text": "Připíšete k větě Zdroj: ČSÚ, aby působila důvěryhodně." }
+    { "id": "a", "text": "Větu ponecháte a doplníte k ní poznámku Zdroj: ČSÚ, protože příčina působí v kontextu obce logicky." },
+    { "id": "b", "text": "Větu upravíte tak, že zmíníte jen developerskou výstavbu, která je u rostoucích obcí nejčastější." },
+    { "id": "c", "text": "Větu vyškrtnete nebo upravíte jen na fakta z dat – příčiny v tabulce nejsou a AI si je domyslela." }
   ],
-  "correct_option_id": "b",
+  "correct_option_id": "c",
   "explanation": "AI má tendenci doplňovat pravděpodobná vysvětlení, která v datech vůbec nejsou. Do datového přehledu patří jen zjištění podložená čísly ze zdroje; vymyšlené příčiny nelze vydávat za fakt ani pod hlavičkou ČSÚ."
 }
 ```

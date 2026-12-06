@@ -47,7 +47,7 @@
 <h3><strong>Dnešní úkol</strong></h3>
 
 <ol>
-  <li><p><strong>Nahrajte</strong> do chatu svůj soubor se vzorci z lekce 8 (<em>obec-srovnani-vzorce.xlsx</em>) a k tomu původní spojenou tabulku (<em>obyvatele-obci-2024-2025.xlsx</em>) – obojí ze sady ČSÚ (Zdroj: ČSÚ).</p></li>
+  <li><p><strong>Nahrajte</strong> do chatu svůj soubor se vzorci z lekce 8 (<em>obec-srovnani-vzorce.xlsx</em>) a k tomu původní spojenou tabulku (<em>obyvatele-obci-2024-2025.xlsx</em>) – obojí ze sady ČSÚ (Zdroj: ČSÚ). <strong>Praktická poznámka:</strong> pokud soubor XLSX se vzorci vytvořený AI nahráváte zpět do AI k další kontrole, nejprve ho otevřete v Excelu a uložte – jinak nemusí obsahovat uložené vypočtené hodnoty a AI může číst prázdné buňky.</p></li>
   <li><p><strong>Nechte AI provést kontrolu a doplnit do souboru druhý list Poznámky k datům:</strong></p></li>
 </ol>
 
@@ -102,9 +102,9 @@
   "id": "f9-q1",
   "question": "V tabulce Rozpočtu Prahy jste sečetli celý sloupec rozpocet_schvaleny a vyšlo vám vysoké číslo, ale AI nehlásí žádnou chybu výpočtu. Jakou skrytou past jste mohli přehlédnout?",
   "options": [
-    { "id": "a", "text": "Žádnou, pokud AI spustila kód a nehlásí chybu, je součet vždy správný." },
-    { "id": "b", "text": "V jednom sloupci jsou pohromadě příjmy, výdaje i financování a navíc jsou částky v tisících korun – bez filtrování a kontroly jednotek je součet nesmyslný." },
-    { "id": "c", "text": "Soubor CSV se nesmí sčítat, dokud se ručně nepřepíše do Wordu." }
+    { "id": "a", "text": "Kód v Pythonu při sčítání CSV automaticky zaokrouhluje částky na celé miliony a mění součet." },
+    { "id": "b", "text": "Ve sloupci se míchají příjmy, výdaje i financování a částky jsou v tis. Kč, ne v celých korunách." },
+    { "id": "c", "text": "Středník navíc na konci každého řádku CSV způsobil, že AI sečetla každou rozpočtovou položku dvakrát." }
   ],
   "correct_option_id": "b",
   "explanation": "Matematicky správný součet může být věcně úplně špatně, když smícháte příjmy s výdaji nebo přehlédnete jednotky (tisíce Kč). Právě proto je nutný čtyřbodový audit a list Poznámky k datům."

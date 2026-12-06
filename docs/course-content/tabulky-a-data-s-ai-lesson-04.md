@@ -91,11 +91,11 @@ Uveď přesný výpočet (čitatel i jmenovatel procentní změny), ať si ho m�
   "id": "f4-q1",
   "question": "Obec A vyrostla z 50 na 55 obyvatel (+10 %). Město B vyrostlo z 20 000 na 20 400 obyvatel (+2 %). Jak je nejlépe popsat ve zprávě?",
   "options": [
-    { "id": "a", "text": "Uvést jen procenta, protože procentní změna je vždy nejpřesnější." },
-    { "id": "b", "text": "Uvést u obou jak absolutní změnu v počtu obyvatel, tak procentní změnu." },
-    { "id": "c", "text": "Zprůměrovat obě procenta a napsat, že region rostl o 6 %." }
+    { "id": "a", "text": "Uvést jen procentní změnu, protože na jednom ukazateli snadno porovnáte malé vesnice i velká města." },
+    { "id": "b", "text": "Zprůměrovat obě procentní změny a uvést, že srovnávaný region rostl v průměru o 6 % za jeden rok." },
+    { "id": "c", "text": "Uvést u obou obcí absolutní změnu počtu obyvatel i procentní změnu, aby byl vidět skutečný rozsah." }
   ],
-  "correct_option_id": "b",
+  "correct_option_id": "c",
   "explanation": "Samotná procenta na malém základu (50 lidí) vypadají dramaticky, zatímco velký přírůstek ve městě vypadá v procentech nenápadně. Absolutní i procentní údaj vedle sebe dávají pravdivý obraz."
 }
 ```

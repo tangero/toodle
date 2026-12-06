@@ -101,11 +101,11 @@ Výstup rozděl na dvě samostatné části:<br>
   "id": "e5-q1",
   "question": "Jaký je nejčastější problém otázek s výběrem odpovědi (a–d), když je AI napíše bez podrobnějších pravidel?",
   "options": [
-    { "id": "a", "text": "AI neumí napsat víc než dvě možnosti odpovědi." },
-    { "id": "b", "text": "Správná odpověď bývá nápadně nejdelší a nejodbornější, zatímco nesprávné možnosti jsou snadno vyřaditelné, nebo jsou formulace nejednoznačné." },
-    { "id": "c", "text": "Test nejde zkopírovat do Wordu ani vytisknout." }
+    { "id": "a", "text": "Správná odpověď bývá nápadně nejdelší, zatímco nesprávné možnosti jsou průhledné nebo nejednoznačné." },
+    { "id": "b", "text": "AI obvykle vynechá u některých otázek správnou možnost a nabídne jen čtyři různé žákovské omyly." },
+    { "id": "c", "text": "Vygenerované otázky vždy kopírují doslovné znění učebnice a neumožňují doplnit samostatný klíč pro učitele." }
   ],
-  "correct_option_id": "b",
+  "correct_option_id": "a",
   "explanation": "Bez pokynu k délce možností a k typickým žákovským omylům AI často vyrobí průhledné otázky, které žák uhodne bez znalosti učiva. Proto je nutné pravidla zadat předem a test si jednou projít bez klíče."
 }
 ```

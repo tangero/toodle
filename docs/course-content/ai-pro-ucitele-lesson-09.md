@@ -98,11 +98,11 @@ Piš věcně, kolegiálně, v odrážkách, maximálně na jednu stranu A4.“</
   "id": "e9-q1",
   "question": "Potřebujete napsat citlivý e-mail rodičům konkrétního žáka o zhoršení prospěchu a rodinných potížích, o kterých víte ze schůzky. Jakou roli v tom může mít osobní účet AI?",
   "options": [
-    { "id": "a", "text": "Můžete do něj zkopírovat celou předchozí konverzaci s rodiči včetně jmen a nechat AI napsat odpověď." },
-    { "id": "b", "text": "Osobní údaje ani citlivé detaily do AI nevkládáte; nejvýš si necháte zkontrolovat tón zcela obecného, anonymního návrhu a konkrétní zprávu dopíšete sami." },
-    { "id": "c", "text": "Vložíte jen křestní jméno žáka a název třídy, protože bez příjmení nejde o osobní údaj." }
+    { "id": "a", "text": "Zkopírujete do AI předchozí e-maily s rodiči včetně jejich jmen a necháte si připravit zdvořilou odpověď." },
+    { "id": "b", "text": "Vložíte do zadání jen křestní jméno žáka a označení třídy, protože bez příjmení nejde o rozpoznatelný osobní údaj." },
+    { "id": "c", "text": "Citlivé detaily ani jména do AI nedáte; nejvýš si ověříte tón obecného návrhu a konkrétní zprávu dopíšete sami." }
   ],
-  "correct_option_id": "b",
+  "correct_option_id": "c",
   "explanation": "I kombinace křestního jména, třídy a rodinné situace umožňuje žáka rozpoznat. Citlivou komunikaci s rodiči proto do osobního účtu AI nevkládejte – nanejvýš ověřte věcný tón obecné formulace bez jmen a detailů."
 }
 ```

@@ -61,7 +61,7 @@ Vytvoř soubor obec-srovnani-vzorce.xlsx tak, aby všechny výpočty byly zapsan
   <li><p><strong>Všimněte si jednoho chytrého detailu</strong> v zadání: u souhrnného řádku jsme chtěli procentní změnu celé skupiny ze součtů, ne prostý průměr procent jednotlivých obcí. Průměr z procent totiž téměř nikdy nesedí s celkovou změnou skupiny.</p></li>
 </ol>
 
-<p><strong>Volitelný bonus:</strong> zkuste stejný princip na rozpočtu ze sady <a target="_blank" rel="noopener noreferrer nofollow" href="https://skola.aivefirmach.cz/soubory/rozpocet-praha.zip">Rozpočet Prahy (ZIP)</a> – nechte AI sečíst rozpočet po oblastech a přidat sloupec „Podíl na celku“ a „Rozdíl upravený minus schválený“ pomocí živých vzorců.</p>
+<p><strong>Volitelný bonus:</strong> zkuste stejný princip na rozpočtu ze sady <a target="_blank" rel="noopener noreferrer nofollow" href="https://skola.aivefirmach.cz/soubory/rozpocet-praha.zip">Rozpočet Prahy (ZIP)</a> – nejprve vyfiltrujte jen výdaje (položky <em>5xxx–6xxx</em>), pak nechte AI sečíst výdaje po oblastech (podle kódu <em>oblast</em>) a přidat sloupec „Podíl na celku“ a „Rozdíl upravený minus schválený“ pomocí živých vzorců.</p>
 
 <h3><strong>Pro vaši práci</strong></h3>
 
@@ -99,11 +99,11 @@ Vytvoř soubor obec-srovnani-vzorce.xlsx tak, aby všechny výpočty byly zapsan
   "id": "f8-q1",
   "question": "Stáhli jste z AI soubor XLSX s kalkulací a chcete za pár vteřin ověřit, že v něm jsou skutečné živé vzorce, ne napevno zapsaná čísla. Jak to poznáte?",
   "options": [
-    { "id": "a", "text": "Podle toho, že má soubor příponu .xlsx a ne .csv." },
-    { "id": "b", "text": "Kliknete na vypočtenou buňku (v řádku vzorců musí začínat znakem =) a zkušebně změníte jedno vstupní číslo, jestli se součty samy přepočítají." },
-    { "id": "c", "text": "Podle toho, že jsou čísla v tabulce zarovnaná doprava a mají oddělovač tisíců." }
+    { "id": "a", "text": "Kliknete na výsledek (má začínat znakem =) a zkušebně změníte vstup, zda se tabulka přepočítá." },
+    { "id": "b", "text": "Ověříte v průzkumníku příponu .xlsx a zkontrolujete, že čísla mají správný oddělovač tisíců." },
+    { "id": "c", "text": "Seřadíte řádky podle vypočteného sloupce a zkontrolujete, že žádné číslo nezůstalo zarovnané vlevo." }
   ],
-  "correct_option_id": "b",
+  "correct_option_id": "a",
   "explanation": "Přípona .xlsx ani pěkné formátování nezaručují, že buňky obsahují vzorce. Teprve pohled do řádku vzorců a zkušební úprava vstupní hodnoty spolehlivě ukážou, že tabulka skutečně přepočítává."
 }
 ```

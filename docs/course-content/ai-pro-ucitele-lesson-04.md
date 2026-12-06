@@ -8,7 +8,7 @@
 - Předmět e-mailu: Lekce 4: Jeden pracovní list ve třech úrovních – a připravený k tisku
 - Preheader: Základní verze, verze s oporou a rozšiřující varianta z jednoho zadání.
 - Délka čtení: 7 minut
-- Fakta o tvorbě souborů DOCX v Claude a ChatGPT ověřena 12. 11. 2026 na support.claude.com a help.openai.com; bezplatný postup přes zkopírování do Wordu / Google Dokumentů nevyžaduje placený tarif.
+- Fakta o tvorbě souborů DOCX v Claude a ChatGPT ověřena 12. 11. 2026 na support.claude.com a help.openai.com (Claude vytváří DOCX i v bezplatném tarifu); postup přes zkopírování do Wordu nebo Google Dokumentů funguje v jakémkoli nástroji.
 
 ## Tělo e-mailu
 
@@ -48,8 +48,8 @@ Na úplný konec přidej oddělený stručný klíč správných odpovědí pro 
 <p>Nejdřív si vygenerovaný text vždy přečtěte v chatu a nechte AI opravit cokoli, co nesedí věku nebo obsahu. Teprve ze schváleného textu udělejte dokument:</p>
 
 <ul>
-  <li><p><strong>Na placeném tarifu (Claude nebo ChatGPT):</strong> napište <em>„Vytvoř z těchto tří variant a klíče jeden soubor DOCX připravený k tisku. Každá varianta (A, B, C) a klíč pro učitele ať začínají na nové stránce, použij čitelné písmo a dost místa na psaní odpovědí.“</em> Pak si soubor stáhněte a otevřete ve Wordu nebo LibreOffice.</p></li>
-  <li><p><strong>Na bezplatném účtu:</strong> zkopírujte text do Wordu nebo Google Dokumentů, vložte zalomení stránky mezi jednotlivé varianty a doplňte prázdné řádky tam, kam budou žáci psát.</p></li>
+  <li><p><strong>Pokud váš nástroj umí vytvářet soubory (například Claude i v bezplatném tarifu nebo ChatGPT):</strong> napište <em>„Vytvoř z těchto tří variant a klíče jeden soubor DOCX připravený k tisku. Každá varianta (A, B, C) a klíč pro učitele ať začínají na nové stránce, použij čitelné písmo a dost místa na psaní odpovědí.“</em> Pak si soubor stáhněte a otevřete ve Wordu nebo LibreOffice.</p></li>
+  <li><p><strong>Pokud chcete dokument upravit ručně (nebo váš nástroj soubory nevytváří):</strong> zkopírujte text do Wordu nebo Google Dokumentů, vložte zalomení stránky mezi jednotlivé varianty a doplňte prázdné řádky tam, kam budou žáci psát.</p></li>
 </ul>
 
 <p>U každého staženého souboru <em>docx</em> zkontrolujte náhled tisku: AI občas přetáhne poslední dva řádky na druhou stránku nebo nechá na odpovědi příliš málo místa.</p>
@@ -100,11 +100,11 @@ Na úplný konec přidej oddělený stručný klíč správných odpovědí pro 
   "id": "e4-q1",
   "question": "Jaký je správný postup, když chcete po AI hotový pracovní list ve třech úrovních jako soubor DOCX?",
   "options": [
-    { "id": "a", "text": "Nechat AI rovnou vygenerovat DOCX a poslat ho bez otevírání rovnou na tiskárnu." },
-    { "id": "b", "text": "Nejdřív v chatu zkontrolovat a upravit znění úloh i klíč, teprve pak nechat vytvořit DOCX a před tiskem projít náhled stránky." },
-    { "id": "c", "text": "Vytvořit jen základní verzi a pro rychlejší žáky ji okopírovat dvakrát." }
+    { "id": "a", "text": "Nechat AI rovnou vygenerovat hotový soubor DOCX a případné chyby v úlohách opravit až po jeho vytištění." },
+    { "id": "b", "text": "Vygenerovat nejprve jen základní variantu a pro pokročilejší žáky do ní jednoduše přidat dvojnásobný počet úloh." },
+    { "id": "c", "text": "Nejdřív v chatu upravit znění úloh i klíč, teprve pak nechat vytvořit DOCX a před tiskem projít náhled." }
   ],
-  "correct_option_id": "b",
+  "correct_option_id": "c",
   "explanation": "Úprava obsahu v chatu je mnohem rychlejší než přepisování hotového souboru. Kontrola klíče a náhledu tisku pak zachytí věcné chyby i přetékající řádky."
 }
 ```

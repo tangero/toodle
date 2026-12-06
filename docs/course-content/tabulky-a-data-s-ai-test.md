@@ -12,7 +12,7 @@ Poznámky k zadání testu v adminu:
 ## Otázky a zdůvodnění
 
 1. **Kdy AI nad tabulkou spolehlivě počítá?** Správně b). Lekce 1.
-2. **Úklid tabulky s vícenásobnými hlavičkami a mezisoučty.** Správně c). Lekce 2.
+2. **Úklid tabulky s vícenásobnou hlavičkou a popisnými řádky okresů.** Správně c). Lekce 2.
 3. **České CSV v jednom sloupci.** Správně a). Lekce 3.
 4. **Proč u změny v čase uvádět absolutní rozdíl i procenta.** Správně d). Lekce 4.
 5. **Společný klíč při spojování tabulek.** Správně b). Lekce 5.
@@ -32,19 +32,19 @@ Poznámky k zadání testu v adminu:
     "options": [
       {
         "id": "a",
-        "text": "Když celou tabulku zkopírujete jako prostý text do chatu a požádáte o rychlý součet."
+        "text": "Když celou tabulku zkopírujete jako prostý text do zprávy v chatu a požádáte AI o součet a průměr."
       },
       {
         "id": "b",
-        "text": "Když tabulku nahrajete jako soubor (XLSX nebo CSV), AI spustí výpočetní kód a vy ověříte klíčové číslo v originálu."
+        "text": "Když tabulku nahrajete jako XLSX či CSV, AI spustí kód a klíčové číslo ověříte v originálu."
       },
       {
         "id": "c",
-        "text": "Když AI pošlete snímek obrazovky tabulky a zeptáte se na přibližný průměr."
+        "text": "Když AI pošlete přehledný snímek obrazovky celé tabulky a požádáte ji o přepočet sloupců."
       },
       {
         "id": "d",
-        "text": "Když AI napíše, že si je výpočtem naprosto jistá."
+        "text": "Když AI v odpovědi dvakrát zopakuje stejné číslo a potvrdí, že si je výsledkem jistá."
       }
     ],
     "correct_option_id": "b",
@@ -53,23 +53,23 @@ Poznámky k zadání testu v adminu:
   {
     "id": "q2",
     "type": "multiple_choice",
-    "question": "AI vám vyčistila tabulku počtu obyvatel obcí ČR od třířádkové hlavičky a řádků krajů a okresů. Co nejlépe odhalí, jestli omylem neodstranila obec nebo nenechala mezisoučet?",
+    "question": "AI vám vyčistila tabulku obyvatel obcí ČR od titulku, třířádkové hlavičky, prázdného řádku a 76 popisných řádků okresů. Co nejlépe ověří, že žádnou obec nesmazala?",
     "options": [
       {
         "id": "a",
-        "text": "Zkontrolovat, že má tabulka tučné nadpisy sloupců."
+        "text": "Prohlédnout si prvních deset a posledních deset řádků tabulky a zkontrolovat názvy sloupců."
       },
       {
         "id": "b",
-        "text": "Podívat se na prvních pět řádků tabulky."
+        "text": "Seřadit tabulku podle abecedy od A do Z a ověřit, že v tabulce nejsou žádné tučné nadpisy."
       },
       {
         "id": "c",
-        "text": "Porovnat součet obyvatel všech ponechaných obcí s řádkem za celou ČR v původním souboru a projít seznam odstraněných řádků."
+        "text": "Ověřit, že zbylo 6 258 obcí, součet sedí na údaj ČSÚ a projít přehled odstraněných řádků."
       },
       {
         "id": "d",
-        "text": "Seřadit tabulku podle abecedy od A do Z."
+        "text": "Nahrát vyčištěný soubor do nového chatu a zeptat se AI, jestli je tabulka podle ní úplná."
       }
     ],
     "correct_option_id": "c",
@@ -82,19 +82,19 @@ Poznámky k zadání testu v adminu:
     "options": [
       {
         "id": "a",
-        "text": "Soubor používá jako oddělovač sloupců čárku, zatímco český Excel po dvojkliku očekává středník."
+        "text": "Soubor odděluje sloupce čárkou, zatímco český Excel po dvojkliku očekává středník."
       },
       {
         "id": "b",
-        "text": "Soubor je prázdný a neobsahuje žádná čísla."
+        "text": "Soubor je uložený v kódování UTF-8, takže český Excel nerozpozná konce řádků."
       },
       {
         "id": "c",
-        "text": "Český Excel neumí otevřít žádný soubor stažený z internetu."
+        "text": "Tabulka obsahuje desetinné tečky, kvůli kterým Excel spojí čísla do prvního sloupce."
       },
       {
         "id": "d",
-        "text": "Soubor obsahuje vzorce, které CSV nepodporuje."
+        "text": "Soubor má na konci řádků prázdné středníky, které brání rozdělení do sloupců."
       }
     ],
     "correct_option_id": "a",
@@ -107,19 +107,19 @@ Poznámky k zadání testu v adminu:
     "options": [
       {
         "id": "a",
-        "text": "Protože Excel neumí zobrazit procenta bez absolutního čísla."
+        "text": "Protože tabulkový editor neumí správně formátovat procenta bez vedlejšího sloupce s rozdílem."
       },
       {
         "id": "b",
-        "text": "Protože procentní změna se počítá dělením novějším rokem, a proto bývá nepřesná."
+        "text": "Protože procentní změna se počítá dělením novějším rokem a u velkých měst bývá nepřesná."
       },
       {
         "id": "c",
-        "text": "Protože dvě čísla vedle sebe vypadají v tabulce odborněji."
+        "text": "Protože samotný absolutní rozdíl nikdy nelze srovnávat napříč dvěma po sobě jdoucími roky."
       },
       {
         "id": "d",
-        "text": "Protože samotná procenta mohou na malém základu vypadat dramaticky a na velkém základu naopak nenápadně."
+        "text": "Protože samotná procenta na malém základu klamou a na velkém základu naopak působí nenápadně."
       }
     ],
     "correct_option_id": "d",
@@ -132,19 +132,19 @@ Poznámky k zadání testu v adminu:
     "options": [
       {
         "id": "a",
-        "text": "Podle názvu obce, protože je pro čtenáře nejsrozumitelnější."
+        "text": "Podle názvu obce, protože je pro čtenáře nejsrozumitelnější a neobsahuje nuly na začátku."
       },
       {
         "id": "b",
-        "text": "Podle jedinečného kódu obce uloženého jako text."
+        "text": "Podle jedinečného kódu obce, který před spojením v obou tabulkách převedete na text."
       },
       {
         "id": "c",
-        "text": "Podle počtu obyvatel, protože je to číslo."
+        "text": "Podle počtu obyvatel v daném roce, protože jde o číselný sloupec bez české diakritiky."
       },
       {
         "id": "d",
-        "text": "Podle pořadí řádků v souboru bez kontroly klíče."
+        "text": "Podle pořadí řádků v souboru po abecedním seřazení, bez nutnosti kontrolovat klíč."
       }
     ],
     "correct_option_id": "b",
@@ -153,23 +153,23 @@ Poznámky k zadání testu v adminu:
   {
     "id": "q6",
     "type": "multiple_choice",
-    "question": "Máte širokou tabulku mezd, kde jsou na řádcích odvětví a ve sloupcích jednotlivá čtvrtletí plus roční průměry. Chcete ji otočit do dlouhého formátu pro graf vývoje. Na co si musíte dát pozor?",
+    "question": "Máte širokou tabulku mezd, kde jsou na řádcích odvětví a ve sloupcích jednotlivá čtvrtletí plus roční sloupce Q1-Q4. Chcete ji otočit do dlouhého formátu pro graf vývoje. Na co si musíte dát pozor?",
     "options": [
       {
         "id": "a",
-        "text": "Aby v tabulce zůstaly všechny sloučené buňky z původní hlavičky."
+        "text": "Aby v otočené tabulce zůstaly zachovány všechny sloučené buňky z původní hlavičky listu."
       },
       {
         "id": "b",
-        "text": "Aby se všechny mzdy převedly na text s příponou Kč."
+        "text": "Aby se všechny mzdy převedly na text s příponou Kč, aby se v grafu správně zobrazovaly."
       },
       {
         "id": "c",
-        "text": "Aby se do jednoho sloupce nesmíchala čtvrtletí se souhrnnými ročními sloupci a aby pár vybraných hodnot sedělo proti originálu."
+        "text": "Aby se nemíchala čtvrtletí se sloupci Q1-Q4 a aby pár vybraných hodnot sedělo na originál."
       },
       {
         "id": "d",
-        "text": "Aby tabulka po otočení měla méně řádků než původní široká tabulka."
+        "text": "Aby otočená tabulka měla méně řádků než původní široká tabulka s jednotlivými čtvrtletími."
       }
     ],
     "correct_option_id": "c",
@@ -182,19 +182,19 @@ Poznámky k zadání testu v adminu:
     "options": [
       {
         "id": "a",
-        "text": "Kliknete na vypočtené buňky, zkontrolujete vzorec začínající znakem =, ověříte nepřítomnost chyb (#DIV/0!, #VALUE!) a zkušebně změníte jedno vstupní číslo."
+        "text": "Kliknete na výsledek (má začínat znakem =), ověříte chyby a zkušebně změníte jeden vstup."
       },
       {
         "id": "b",
-        "text": "Přejmenujete soubor z .xlsx na .csv a otevřete ho v poznámkovém bloku."
+        "text": "Přejmenujete soubor z .xlsx na .csv a v poznámkovém bloku zkontrolujete zapsané funkce."
       },
       {
         "id": "c",
-        "text": "Zkontrolujete, že soubor má větší velikost než původní tabulka."
+        "text": "Zkontrolujete, že jsou všechna vypočtená čísla zarovnaná doprava a mají oddělovač tisíců."
       },
       {
         "id": "d",
-        "text": "Smažete list Poznámky k datům, aby nebrzdil přepočty."
+        "text": "Porovnáte velikost souboru s původní tabulkou – soubor se vzorci musí být vždy menší."
       }
     ],
     "correct_option_id": "a",

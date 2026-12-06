@@ -33,6 +33,8 @@
   <li><p><strong>Zelená (AI jako součást úlohy):</strong> žák má za úkol s AI pracovat cíleně – například zkontrolovat a opravit chyby v textu, který AI vygenerovala, nebo porovnat dvě vysvětlení.</p></li>
 </ul>
 
+<p>Oranžová a zelená úloha, při které žák pracuje s AI sám, platí jen tam, kde to dovoluje věk žáků podle podmínek konkrétního nástroje (například Claude vyžaduje 18 let, ChatGPT 13 let a do 18 let souhlas rodiče) a pravidla vaší školy – jinak AI předvádí učitel na svém účtu, nebo žáci pracují s vytištěným výstupem.</p>
+
 <p>K pravidlům přidejte dvě krátké věty: <em>„Za správnost odevzdané práce odpovídáš vždy ty, ne AI“</em> a <em>„Do AI nikdy nedávej osobní údaje své ani spolužáků“</em>.</p>
 
 <h3><strong>3. Jak přepracovat úlohu, kterou AI snadno vyřeší za žáka</strong></h3>
@@ -64,7 +66,7 @@ Navrhni 3 způsoby, jak tuto úlohu přepracovat pro žáky mého ročníku tak,
 
 <ul>
   <li><p><strong>ZŠ 1. stupeň:</strong> pravidla zjednodušte na tři krátké věty o tom, co děláme sami a kdy se ptáme dospělého. S mladšími dětmi žákovské účty v AI nezakládejte; stačí, když občas společně na tabuli ukážete, že „počítač se umí splést“.</p></li>
-  <li><p><strong>ZŠ 2. stupeň:</strong> semafor pravidel proberte se třídou jako krátkou 10minutovou debatu na začátku pololetí – žáci pravidla dodržují spíš tehdy, když chápou proč a mohou se k nim zeptat.</p></li>
+  <li><p><strong>ZŠ 2. stupeň:</strong> semafor pravidel proberte se třídou jako krátkou 10minutovou debatu na začátku pololetí – žáci pravidla dodržují spíš tehdy, když chápou proč a mohou se k nim zeptat. U oranžových a zelených úloh vždy hlídejte věkovou hranici nástroje i pravidla školy; mladším žákům AI předvádějte ze svého účtu nebo jim dejte vytištěný výstup.</p></li>
   <li><p><strong>SŠ:</strong> zařaďte u větších prací (referáty, seminární práce) krátkou povinnou „poznámku o použití AI“ (2 věty: zda a na co student AI použil) a pětiminutovou ústní obhajobu hlavních bodů.</p></li>
 </ul>
 
@@ -97,9 +99,9 @@ Navrhni 3 způsoby, jak tuto úlohu přepracovat pro žáky mého ročníku tak,
   "id": "e10-q1",
   "question": "Máte podezření, že žák napsal domácí referát pomocí AI, a online detektor AI ukázal „92 % napsáno umělou inteligencí“. Co je nejrozumnější udělat?",
   "options": [
-    { "id": "a", "text": "Dát žákovi rovnou pětku za podvod, protože výsledek detektoru je spolehlivý důkaz." },
-    { "id": "b", "text": "Nespoléhat se na detektor jako na důkaz, promluvit si s žákem nad textem (např. dvěma otázkami k obsahu) a do budoucna nastavit jasná pravidla i úlohy zaměřené na vlastní postup." },
-    { "id": "c", "text": "Nahrát podepsaný referát žáka do jiného nástroje AI a zeptat se ho, jestli ho napsal on." }
+    { "id": "a", "text": "Udělit žákovi rovnou pětku za podvod, protože vysoké procento z online detektoru slouží jako dostatečný důkaz." },
+    { "id": "b", "text": "Nespoléhat na detektor jako důkaz, promluvit si s žákem nad textem a nastavit jasná pravidla i lepší zadání." },
+    { "id": "c", "text": "Nahrát podepsaný referát žáka do jiného nástroje AI a zeptat se ho, jestli daný text skutečně napsal sám." }
   ],
   "correct_option_id": "b",
   "explanation": "Detektory AI často chybují na obě strany a nelze na nich stavět obvinění z podvodu. Mnohem férovější a účinnější je krátký rozhovor nad obsahem práce, jasná pravidla předem a úlohy, které vyžadují vlastní postup žáka."

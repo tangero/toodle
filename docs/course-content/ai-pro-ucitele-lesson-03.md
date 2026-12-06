@@ -103,9 +103,9 @@ Výstup napiš tak, aby se vešel na jednu stranu A4 a měl tuto strukturu:<br>
   "id": "e3-q1",
   "question": "Jak nejlépe zabránit tomu, aby vám AI navrhla přípravu vyučovací hodiny, která se do 45 minut nevejde?",
   "options": [
-    { "id": "a", "text": "Napsat do zadání jen obecný pokyn „udělej to stručně“." },
-    { "id": "b", "text": "Zadat přesný rozpis čistého času (např. 40 minut + 5 minut rezerva), pevnou strukturu bloků a součet minut si zkontrolovat." },
-    { "id": "c", "text": "Nechat AI připravit dvouhodinový blok a v hodině z něj náhodně vynechat polovinu." }
+    { "id": "a", "text": "Napsat do zadání obecný pokyn, aby výstup zůstal stručný a neobsahoval dlouhý teoretický výklad." },
+    { "id": "b", "text": "Zadat čistý čas na aktivity s rezervou (40 + 5 minut), strukturu bloků a součet minut si zkontrolovat." },
+    { "id": "c", "text": "Nechat AI navrhnout obsáhlejší program na celou dvouhodinovku a přebytečné části v hodině vynechat." }
   ],
   "correct_option_id": "b",
   "explanation": "AI bez časových mantinelů často přecpe hodinu aktivitami. Pevný rozpočet minut s rezervou a ruční kontrola součtu udrží plán realistický."

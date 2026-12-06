@@ -34,7 +34,7 @@
 
 <h3><strong>2. Co se může pokazit, i když AI počítá přesně</strong></h3>
 
-<p>Spuštěný výpočet zaručí, že se AI nesplete v malé násobilce. Nezaručí ale, že sečetla správné řádky. Tabulky z reálného světa mívají na začátku tři řádky nadpisů, uprostřed mezisoučty za kraje a okresy a na konci poznámku pod čarou. Pokud AI sečte sloupec bez toho, aby si tabulku nejdřív prohlédla, započítá kraje i jednotlivé obce dohromady a vyjde jí dvojnásobek nebo trojnásobek obyvatel.</p>
+<p>Spuštěný výpočet zaručí, že se AI nesplete v malé násobilce. Nezaručí ale, že vybrala správné sloupce a řádky. Tabulky z reálného světa mívají na začátku titulek, třířádkovou hlavičku se sloučenými buňkami a mezi daty vložené popisné řádky. Pokud si AI tabulku nejdřív neprohlédne, snadno zamění sloupce muži, ženy a celkem, nebo klidně sečte sloupec s průměrným věkem, což nedává žádný smysl.</p>
 
 <p>Proto před jakýmkoli výpočtem vždycky žádáme <strong>průzkum tabulky</strong>: kolik má řádků, jaké má sloupce a co je na prvních řádcích.</p>
 
@@ -87,7 +87,7 @@
   <li><p>První krok nad neznámou tabulkou je vždy průzkum struktury a jedno ručně ověřené číslo v původním souboru.</p></li>
 </ul>
 
-<p>Zítra se podíváme na to, proč tabulka obyvatel z dneška zatím nejde rovnou sečíst – a necháme AI uklidit vícenásobné hlavičky i skryté řádky krajů a okresů.</p>
+<p>Zítra se podíváme na to, proč tabulka obyvatel z dneška zatím nejde rovnou filtrovat – a necháme AI uklidit vícenásobnou hlavičku i vložené popisné řádky okresů.</p>
 
 <p>— <strong>Tým Školy AI</strong><br>Patrick a Andrea</p>
 ```
@@ -99,11 +99,11 @@
   "id": "f1-q1",
   "question": "Potřebujete rychle zjistit součet a průměr z tabulky s 500 řádky. Který postup dá nejspolehlivější výsledek?",
   "options": [
-    { "id": "a", "text": "Zkopírujete celou tabulku jako text do zprávy v chatu a požádáte AI o rychlý součet." },
-    { "id": "b", "text": "Nahrajete tabulku jako soubor XLSX nebo CSV, necháte AI prozkoumat strukturu a spočítat výsledek pomocí kódu a klíčové číslo ověříte." },
-    { "id": "c", "text": "Pošlete AI snímek obrazovky tabulky a zeptáte se, kolik přibližně vychází součet." }
+    { "id": "a", "text": "Zkopírujete všech 500 řádků jako prostý text do chatu a požádáte AI, ať hodnoty rovnou sečte a zprůměruje." },
+    { "id": "b", "text": "Nahrajete tabulku jako snímek obrazovky v PDF a necháte AI odhadnout výsledný součet i průměr po sloupcích." },
+    { "id": "c", "text": "Nahrajete soubor XLSX nebo CSV, necháte AI prozkoumat sloupce, spočítat výsledek kódem a číslo ověříte." }
   ],
-  "correct_option_id": "b",
+  "correct_option_id": "c",
   "explanation": "Když tabulku nahrajete jako soubor a AI spustí výpočetní kód, počítá přesně místo odhadování z textu. Průzkum struktury a ruční ověření zároveň zachytí případné mezisoučty nebo posunuté hlavičky."
 }
 ```

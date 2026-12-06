@@ -32,11 +32,11 @@ Poznámky k zadání testu v adminu:
     "options": [
       {
         "id": "a",
-        "text": "Naskenované doporučení z pedagogicko-psychologické poradny, pokud do zadání připíšu, ať AI jméno žáka neopakuje."
+        "text": "Naskenované doporučení z pedagogicko-psychologické poradny, pokud do zadání připíšete, ať AI jméno žáka neopakuje."
       },
       {
         "id": "b",
-        "text": "Seznam žáků své třídy se známkami za první pololetí, když zapnu dočasný chat."
+        "text": "Seznam žáků vaší třídy se známkami za první pololetí, pokud si před vložením v nastavení zapnete dočasný chat."
       },
       {
         "id": "c",
@@ -44,7 +44,7 @@ Poznámky k zadání testu v adminu:
       },
       {
         "id": "d",
-        "text": "Fotografii podepsaného žákovského sešitu, aby AI rychleji našla pravopisné chyby."
+        "text": "Fotografii podepsaného žákovského sešitu, aby vám AI rychleji pomohla odhalit pravopisné a věcné chyby."
       }
     ],
     "correct_option_id": "c",
@@ -57,19 +57,19 @@ Poznámky k zadání testu v adminu:
     "options": [
       {
         "id": "a",
-        "text": "Předmět, ročník a přibližný věk žáků, způsob oslovování, požadovaná srozumitelnost jazyka a pokyn, aby si AI při nejistotě nevymýšlela."
+        "text": "Předmět, ročník a věk žáků, způsob oslovování, požadovaná srozumitelnost jazyka a pokyn nevymýšlet si."
       },
       {
         "id": "b",
-        "text": "Jmenný seznam žáků s podpůrnými opatřeními a jejich osobní rodinné zázemí."
+        "text": "Jmenný seznam žáků s podpůrnými opatřeními a stručný popis jejich rodinného zázemí pro lepší úpravu úloh."
       },
       {
         "id": "c",
-        "text": "Pouze jediná věta „piš jako dobrý učitel“, protože kratší zadání vždy funguje lépe."
+        "text": "Pouze jediná obecná věta „piš jako dobrý učitel“, protože co nejkratší pokyny prý dávají přesnější výsledky."
       },
       {
         "id": "d",
-        "text": "Přihlašovací údaje do školního informačního systému, aby si AI mohla načíst rozvrh."
+        "text": "Přihlašovací údaje do školního informačního systému, aby si AI mohla sama načítat rozvrh a tematický plán."
       }
     ],
     "correct_option_id": "a",
@@ -82,19 +82,19 @@ Poznámky k zadání testu v adminu:
     "options": [
       {
         "id": "a",
-        "text": "Nechat AI naplánovat aktivity na celých 45 minut bez jakékoli rezervy."
+        "text": "Nechat AI rozplánovat aktivity přesně na celých 45 minut bez jakékoli rezervy na přechody a shrnutí."
       },
       {
         "id": "b",
-        "text": "Nepsat do zadání délku hodiny, aby AI mohla vybrat nejlepší tempo sama."
+        "text": "Nepsat do zadání délku vyučovací hodiny, aby AI mohla sama zvolit přirozené tempo podle rozsahu učiva."
       },
       {
         "id": "c",
-        "text": "Požádat o 10 různých aktivit a v hodině je zrychlit."
+        "text": "Požádat v zadání o deset krátkých aktivit navíc a ty, které se nestihnou, během hodiny jednoduše vynechat."
       },
       {
         "id": "d",
-        "text": "Zadat čistý čas na aktivity s rezervou (např. 40 + 5 minut), konkrétní pomůcky a součet minut i průběh upravit ve druhém kole podle své třídy."
+        "text": "Zadat čistý čas s rezervou (40 + 5 minut), konkrétní pomůcky a průběh i součet minut upravit pro svou třídu."
       }
     ],
     "correct_option_id": "d",
@@ -107,19 +107,19 @@ Poznámky k zadání testu v adminu:
     "options": [
       {
         "id": "a",
-        "text": "Úroveň A má jen jednu úlohu, úroveň B tři a úroveň C deset stejných úloh."
+        "text": "Úroveň A obsahuje jen jednu krátkou úlohu, úroveň B tři a úroveň C deset opakujících se příkladů stejného typu."
       },
       {
         "id": "b",
-        "text": "Všechny varianty směřují ke stejnému cíli hodiny, ale liší se mírou opory (např. nabídka slov či vzorový krok) a hloubkou uvažování."
+        "text": "Všechny varianty míří ke stejnému cíli hodiny, ale liší se mírou opory a hloubkou požadovaného uvažování."
       },
       {
         "id": "c",
-        "text": "Varianty jsou nadpisem označené jako „Pro slabší žáky“, „Pro průměrné“ a „Pro nejlepší“."
+        "text": "Varianty jsou v hlavičce zřetelně označené jako „Pro slabší žáky“, „Pro průměrné žáky“ a „Pro nejlepší žáky“."
       },
       {
         "id": "d",
-        "text": "Každá varianta procvičuje úplně jiné učivo z jiného ročníku."
+        "text": "Každá ze tří variant procvičuje úplně jiné učivo z odlišného ročníku podle toho, co jednotlivé žáky zrovna baví."
       }
     ],
     "correct_option_id": "b",
@@ -132,19 +132,19 @@ Poznámky k zadání testu v adminu:
     "options": [
       {
         "id": "a",
-        "text": "Říct žákům, ať si založí vlastní účet u AI, kdyby jim odkaz nešel otevřít."
+        "text": "Říct žákům, ať si v případě potřeby založí vlastní bezplatný účet u AI, kdyby jim sdílený odkaz nešel otevřít."
       },
       {
         "id": "b",
-        "text": "Přidat do kvízu povinné pole pro jméno a e-mail žáka, aby se výsledky veřejně ukládaly."
+        "text": "Přidat do kvízu povinné pole pro jméno a školní e-mail žáka, aby se výsledky celé třídy veřejně ukládaly."
       },
       {
         "id": "c",
-        "text": "Proklikat všechny otázky (včetně chybných odpovědí), zkontrolovat správnost a v anonymním okně ověřit otevření bez přihlášení – nebo použít stažený HTML soubor či promítání."
+        "text": "Proklikat všechny otázky i chybné odpovědi a v anonymním okně ověřit otevření bez přihlášení či použít HTML."
       },
       {
         "id": "d",
-        "text": "Zkontrolovat jen úvodní obrazovku, protože kód vygenerovaný AI neobsahuje chyby."
+        "text": "Zkontrolovat jen úvodní obrazovku a počet otázek, protože vygenerovaný kód kvízu od AI nebývá věcně chybný."
       }
     ],
     "correct_option_id": "c",
@@ -157,19 +157,19 @@ Poznámky k zadání testu v adminu:
     "options": [
       {
         "id": "a",
-        "text": "Omezit obsah na snímku na několik krátkých odrážek a podrobné vysvětlení s otázkami pro třídu přesunout do poznámek pro učitele."
+        "text": "Omezit text na snímku na pár krátkých odrážek a podrobný výklad s otázkami přesunout do poznámek učitele."
       },
       {
         "id": "b",
-        "text": "Nechat AI napsat celý mluvený výklad přímo na snímky, aby si ho žáci mohli doslova opisovat."
+        "text": "Nechat AI napsat celý mluvený výklad v souvislých odstavcích přímo na snímky, aby si ho žáci mohli doslova opisovat."
       },
       {
         "id": "c",
-        "text": "Vygenerovat PPTX bez předchozí kontroly osnovy a rovnou ho promítnout ve třídě."
+        "text": "Vygenerovat hotový soubor PPTX bez předchozí kontroly osnovy v chatu a rovnou ho bez úprav promítnout celé třídě."
       },
       {
         "id": "d",
-        "text": "Nechat AI vygenerovat složité schémata plná českých popisků a vůbec je nekontrolovat."
+        "text": "Nechat AI vygenerovat složitá schémata plná českých popisků a použít je ve výuce bez předchozího prohlédnutí."
       }
     ],
     "correct_option_id": "a",
@@ -182,19 +182,19 @@ Poznámky k zadání testu v adminu:
     "options": [
       {
         "id": "a",
-        "text": "Online detektor AI je spolehlivý důkaz, podle kterého lze žákovi rovnou udělit pětku."
+        "text": "Online detektor AI je spolehlivý důkaz podvodu, podle kterého můžete žákovi rovnou udělit nedostatečnou."
       },
       {
         "id": "b",
-        "text": "Podepsané slohy lze nahrát do osobního účtu AI, pokud má účet vypnuté trénování modelů."
+        "text": "Podepsané žákovské slohy lze nahrát do osobního účtu AI, pokud jste si v nastavení vypnuli trénování modelů."
       },
       {
         "id": "c",
-        "text": "AI může samostatně rozhodovat o známkách, když jí nahrajete předchozí známky žáka."
+        "text": "AI může samostatně rozhodovat o výsledných známkách, když jí předem nahrajete přehled dosavadního prospěchu."
       },
       {
         "id": "d",
-        "text": "Pro návrh zpětné vazby se používají jen anonymizované texty podle vašich kritérií a konečné hodnocení i rozhovor s žákem zůstávají vždy na učiteli."
+        "text": "Pro návrh komentáře použijete jen anonymní text a vlastní kritéria; známka i rozhovor s žákem zůstávají na vás."
       }
     ],
     "correct_option_id": "d",

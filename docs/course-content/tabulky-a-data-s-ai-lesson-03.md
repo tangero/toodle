@@ -46,11 +46,11 @@
 <p><strong>Nahrál jsem soubor inflace-isc-csu.csv (Zdroj: ČSÚ). Zjisti pomocí kódu: jaké má kódování, jaký oddělovač sloupců a jaký desetinný oddělovač používá, kolik má řádků a jaké jsou názvy sloupců. Vypiš mi také všechny jedinečné hodnoty ve sloupcích casz_kod a casz_txt a přehled hlavních skupin výdajů (ucel_kod a ucel_txt).</strong></p>
 
 <ol>
-  <li><p><strong>Podívejte se na přehled typů indexu.</strong> Najdete mezi nimi meziroční srovnání proti stejnému období předchozího roku (<em>stejné období předchozího roku</em>, kód <em>C</em>) a roční klouzavý průměr (<em>stejných 12 měsíců předchozího roku</em>, kód <em>K</em>).</p></li>
+  <li><p><strong>Podívejte se na přehled typů indexu a kódů skupin.</strong> Najdete mezi nimi meziroční srovnání proti stejnému období předchozího roku (<em>stejné období předchozího roku</em>, kód <em>C</em>) a roční klouzavý průměr (<em>stejných 12 měsíců předchozího roku</em>, kód <em>K</em>). Skupiny výdajů vždy filtrujte podle kódu <em>ucel_kod</em>, ne podle textového názvu v <em>ucel_txt</em> – v názvu „Potraviny a nealkoholické nápoje“ je totiž nezlomitelná mezera, takže textový filtr snadno nic nenajde. Celkový úhrn poznáte podle prázdného sloupce <em>ucel_kod</em>.</p></li>
   <li><p><strong>Nechte AI připravit čistý výřez inflace do XLSX</strong> pro náš miniprojekt:</p></li>
 </ol>
 
-<p><strong>Ze souboru inflace-isc-csu.csv vyfiltruj jen řádky pro meziroční srovnání (casz_kod = C, tedy stejné období předchozího roku) pro roky 2020 až 2025 a pouze pro celkový úhrn a 3 hlavní skupiny: Potraviny a nealkoholické nápoje, Bydlení a Doprava (podle přesných názvů v ucel_txt). Přepočítej index na procentní meziroční změnu (hodnota minus 100, zaokrouhleno na 1 desetinné místo). Zkontroluj, že pro každý měsíc a vybranou skupinu existuje právě jedna hodnota, a vypiš mi případné chybějící měsíce. Výsledek ulož ke stažení jako inflace-2020-2025-ciste.xlsx s řádnými číselnými hodnotami.</strong></p>
+<p><strong>Ze souboru inflace-isc-csu.csv vyfiltruj jen řádky pro meziroční srovnání (casz_kod = C, tedy stejné období předchozího roku) pro roky 2020 až 2025. Filtruj podle kódu ucel_kod (ne podle textu v ucel_txt): vyber celkový úhrn (řádky s prázdným ucel_kod) a 3 hlavní skupiny – 01 (Potraviny a nealkoholické nápoje), 04 (Bydlení, voda, energie, paliva) a 07 (Doprava). Přepočítej index na procentní meziroční změnu (hodnota minus 100, zaokrouhleno na 1 desetinné místo). Zkontroluj, že pro každý měsíc a vybranou skupinu existuje právě jedna hodnota, a vypiš mi případné chybějící měsíce. Výsledek ulož ke stažení jako inflace-2020-2025-ciste.xlsx s řádnými číselnými hodnotami.</strong></p>
 
 <ol>
   <li><p><strong>Stáhněte si</strong> <em>inflace-2020-2025-ciste.xlsx</em>, otevřete ho v Excelu nebo Google Tabulkách a ověřte, že jsou sloupce správně oddělené, česká diakritika v pořádku a čísla zarovnaná vpravo jako skutečná čísla (ne jako text nebo datum).</p></li>
@@ -94,9 +94,9 @@
   "id": "f3-q1",
   "question": "Otevřeli jste soubor CSV z ČSÚ dvojklikem v českém Excelu a všechny sloupce se slily do jediného sloupce A. Co je nejčastější příčinou?",
   "options": [
-    { "id": "a", "text": "Soubor je poškozený a data v něm chybí." },
-    { "id": "b", "text": "Soubor používá jako oddělovač sloupců čárku, zatímco český Excel po dvojkliku očekává středník." },
-    { "id": "c", "text": "Soubor je příliš velký a Excel umí otevřít jen tabulky do sta řádků." }
+    { "id": "a", "text": "Soubor používá kódování Windows-1250 místo UTF-8, takže český Excel nerozpozná konce jednotlivých řádků." },
+    { "id": "b", "text": "Soubor odděluje sloupce čárkou, zatímco český Excel po dvojkliku čeká jako oddělovač sloupců středník." },
+    { "id": "c", "text": "Tabulka má desetinné tečky místo čárek, a Excel proto automaticky sloučí všechny číselné sloupce do jednoho." }
   ],
   "correct_option_id": "b",
   "explanation": "Mezinárodní CSV používají čárku jako oddělovač sloupců, ale český Excel používá čárku pro desetinná místa a sloupce čeká oddělené středníkem. Stačí soubor správně načíst (nebo převést přes AI do XLSX)."

@@ -8,7 +8,7 @@
 - Předmět e-mailu: Lekce 6: Jak otočit širokou tabulku mezd, aby z ní šel graf
 - Preheader: Desítky sloupců s roky a čtvrtletími v jednom řádku? Ukážeme si, jak je s AI elegantně otočit.
 - Délka čtení: 7 minut
-- Ověření faktů: Pracuje se souborem mzdy-podle-odvetvi-csu.xlsx ze sady statistiky.zip (Průměrná hrubá měsíční mzda podle odvětví, čtvrtletně 2000–2025, Zdroj: ČSÚ, CC BY 4.0). Struktura velmi široké tabulky ověřena v cvicne-soubory.md ze dne 12. 11. 2026.
+- Ověření faktů: Pracuje se souborem mzdy-podle-odvetvi-csu.xlsx ze sady statistiky.zip (Průměrná hrubá měsíční mzda podle odvětví, čtvrtletně 2000–2026, roky 2025–2026 předběžné údaje s hlavičkami 20252) a 20262), roční sloupec Q1-Q4, 19 sekcí A–S + Česká republika celkem + mezisoučet B+C+D+E Průmysl celkem; Zdroj: ČSÚ, CC BY 4.0). Struktura ověřena přímo na souboru.
 
 ## Tělo e-mailu
 
@@ -24,7 +24,7 @@
 <p>Stejná data se dají zapsat dvěma způsoby:</p>
 
 <ul>
-  <li><p><strong>Široká tabulka:</strong> na řádcích jsou odvětví (třeba Vzdělávání, Zdravotnictví, Informační činnosti) a doprava se táhnou desítky sloupců pro jednotlivá čtvrtletí a roky (2000 Q1, 2000 Q2 … až 2025 Q4). Dobře se čte na papíře, špatně se v ní filtruje a srovnává.</p></li>
+  <li><p><strong>Široká tabulka:</strong> na řádcích je „Česká republika celkem“, 19 odvětvových sekcí <em>A–S</em> a vložený mezisoučet „B+C+D+E Průmysl celkem“. Doprava se táhnou desítky sloupců pro jednotlivá čtvrtletí i roční sloupec <em>Q1-Q4</em> od roku 2000 až po rok <em>20262)</em> (Q1, Q2, Q1-Q2), přičemž rok 2025 má hlavičku <em>20252)</em> (předběžné údaje). Dobře se čte na papíře, špatně se v ní filtruje a srovnává.</p></li>
   <li><p><strong>Dlouhá (datová) tabulka:</strong> má jen pár pevných sloupců – například <em>odvetvi</em>, <em>rok</em>, <em>ctvrtleti</em> a <em>mzda_kc</em>. Každé měření má svůj vlastní řádek. Přesně takový tvar potřebují kontingenční tabulky, grafy i další výpočty.</p></li>
 </ul>
 
@@ -35,9 +35,9 @@
 <p>Když otočíte tabulku s 20 odvětvími a 25 lety, snadno z ní vzniknou stovky nebo tisíce řádků. Jak poznáte, že AI tabulku otočila správně a neposunula hlavičku o jeden sloupec vedle?</p>
 
 <ul>
-  <li><p><strong>Kontrola počtu hodnot:</strong> pokud máte v originálu 19 odvětví a 6 let, roční přehled musí mít 19 krát 6 = 114 řádků (případně méně jen tehdy, když AI nahlásí prázdné buňky).</p></li>
+  <li><p><strong>Kontrola počtu hodnot:</strong> pokud necháte v přehledu 19 odvětvových sekcí <em>A–S</em> a řádek „Česká republika celkem“ za 6 let (2020–2025), roční tabulka ze sloupců <em>Q1-Q4</em> musí mít (19 sekcí + ČR) krát 6 let = <strong>120 řádků</strong>. Pozor na vložený mezisoučet „B+C+D+E Průmysl celkem“ – před otočením ho vyřaďte, aby se průmysl v tabulce ani v grafech nezdvojil.</p></li>
   <li><p><strong>Namátková kontrola tří čísel:</strong> vezměte tři konkrétní hodnoty z původní široké tabulky – třeba celkovou průměrnou mzdu v prvním a posledním sledovaném roce a mzdu v jednom vybraném odvětví – a ověřte, že v otočené tabulce sedí přesně na korunu.</p></li>
-  <li><p><strong>Pozor na čtvrtletí versus celý rok:</strong> v tabulce ČSÚ jsou čtvrtletní údaje (případně roční souhrny). Než cokoli zprůměrujete, nechte AI zkontrolovat, jestli v souboru už není rovnou sloupec za celý rok, nebo jestli jde o čtvrtletní data (a upozorněte ji, ať nemíchá čtvrtletí s ročními sloupci do jednoho průměru).</p></li>
+  <li><p><strong>Pozor na čtvrtletí, roční sloupec Q1-Q4 a předběžné roky:</strong> v tabulce ČSÚ je za každým celým rokem vedle čtvrtletí i roční sloupec <em>Q1-Q4</em>. Poslední roky mají v hlavičce odkaz na poznámku pod čarou (<em>20252)</em> a <em>20262)</em> – předběžné údaje; rok 2026 má zatím jen Q1, Q2 a Q1-Q2. Pro roční srovnání 2020–2025 berte jen sloupce <em>Q1-Q4</em> a nikdy nemíchejte čtvrtletí s ročním sloupcem do jednoho průměru.</p></li>
 </ul>
 
 <h3><strong>Dnešní úkol</strong></h3>
@@ -53,8 +53,8 @@
   <li><p><strong>Teď nechte AI tabulku otočit do dlouhého formátu</strong> a připravit přehled pro roky 2020 až 2025:</p></li>
 </ol>
 
-<p><strong>Otoč tabulku průměrných hrubých měsíčních mezd podle odvětví ze širokého tvaru do dlouhého formátu. Chci výsledek pro roky 2020 až 2025 s jasnými sloupci: odvetvi, rok, obdobi (čtvrtletí nebo celý rok podle toho, co je v datech) a prumerna_mzda_kc (jako číslo). Nemíchej čtvrtletní a roční sloupce dohromady – buď použij jen roční sloupce (pokud v souboru jsou), nebo ze čtyř čtvrtletí spočítej orientační průměr a jasně to uveď v poznámce.<br>
-Zkontroluj otočení tak, že vypíšeš 3 kontrolní hodnoty z původního listu (včetně souřadnice buňky, třeba B10) a vedle nich odpovídající řádek z nové tabulky.<br>
+<p><strong>Otoč tabulku průměrných hrubých měsíčních mezd podle odvětví ze širokého tvaru do dlouhého formátu. Chci roční přehled pro roky 2020 až 2025 (včetně roku 2025 s hlavičkou 20252) – v poznámce uveď, že rok 2025 jsou předběžné údaje). Použij výhradně roční sloupce Q1-Q4 a nemíchej je se čtvrtletními sloupci; rok 20262) zatím vynech. Ponech „Česká republika celkem“ a 19 odvětvových sekcí A–S, ale vyřaď mezisoučet „B+C+D+E Průmysl celkem“, aby se průmysl nezdvojil.<br>
+Výsledek ulož se sloupci odvetvi, rok, obdobi (Q1-Q4) a prumerna_mzda_kc (jako číslo) a ověř, že tabulka má přesně (19 sekcí + ČR) × 6 let = 120 řádků. Zkontroluj otočení tak, že vypíšeš 3 kontrolní hodnoty z původního listu (včetně souřadnice buňky, třeba B10) a vedle nich odpovídající řádek z nové tabulky.<br>
 Výsledek připrav ke stažení jako mzdy-odvetvi-2020-2025-dlouhe.xlsx.</strong></p>
 
 <ol>
@@ -98,11 +98,11 @@ Výsledek připrav ke stažení jako mzdy-odvetvi-2020-2025-dlouhe.xlsx.</strong
   "id": "f6-q1",
   "question": "Máte tabulku, kde na řádcích jsou oddělení a ve sloupcích Leden až Prosinec plus poslední sloupec Celkem. Chcete ji otočit do dlouhého formátu pro graf měsíčního vývoje. Co musíte hlídat?",
   "options": [
-    { "id": "a", "text": "Sloupec Celkem před otočením vyřadit, aby se v grafu nemíchal s jednotlivými měsíci a nezdvojil součet." },
-    { "id": "b", "text": "Sloupec Celkem nechat mezi měsíci, aby graf ukazoval i celoroční součet jako třináctý měsíc." },
-    { "id": "c", "text": "Všechny měsíční částky převést na text, aby se lépe řadily podle abecedy." }
+    { "id": "a", "text": "Sloupec Celkem nechat v datech, aby graf na konci ukázal celoroční součet hned vedle prosince." },
+    { "id": "b", "text": "Sloupec Celkem před otočením vyřadit, aby se v grafu nemíchal s měsíci a nezdvojil součet." },
+    { "id": "c", "text": "Měsíční názvy přejmenovat na čísla 1 až 12 a sloupec Celkem převést na textový komentář." }
   ],
-  "correct_option_id": "a",
+  "correct_option_id": "b",
   "explanation": "Souhrnný sloupec Celkem nesmí po otočení skončit vedle jednotlivých měsíců – jinak zkreslí součty i měřítko grafu."
 }
 ```

@@ -97,9 +97,9 @@ Požadavky:<br>
   "id": "e6-q1",
   "question": "Vytvořili jste v AI interaktivní procvičovací kvíz a chcete ho dát žákům k procvičení. Co musíte udělat předtím, než odkaz pošlete třídě?",
   "options": [
-    { "id": "a", "text": "Poslat odkaz rovnou do třídního chatu a napsat žákům, ať si případně založí vlastní účet u AI." },
-    { "id": "b", "text": "Celý kvíz proklikat (včetně špatných odpovědí), zkontrolovat věcnou správnost a v anonymním okně ověřit, že funguje bez přihlášení – případně použít stažený HTML soubor nebo promítání na tabuli." },
-    { "id": "c", "text": "Doplnit do kvízu pole pro jméno a příjmení žáka, aby se výsledky ukládaly na veřejném odkazu." }
+    { "id": "a", "text": "Poslat odkaz do třídního chatu s pokynem, ať si žáci při případné výzvě založí vlastní bezplatný účet u AI." },
+    { "id": "b", "text": "Celý kvíz proklikat včetně chybných odpovědí a v anonymním okně ověřit otevření bez přihlášení či použít HTML." },
+    { "id": "c", "text": "Doplnit do kvízu povinné pole pro jméno a příjmení žáka, aby se vám výsledky celé třídy ukládaly na jednom místě." }
   ],
   "correct_option_id": "b",
   "explanation": "Žáci by si kvůli procvičování neměli zakládat účty u AI ani vkládat osobní údaje. Před nasazením vždy kvíz projděte, zkontrolujte odpovědi a ověřte, jak se otevírá bez přihlášení."

@@ -12,7 +12,7 @@ Kurz vychází ze struktury v `rada-dalsi-kurzy.md`. Právní zmínky o ochraně
 - Cena: 0
 - Pořadí: 50
 - Pro koho: Pro učitele základních a středních škol, kteří chtějí s AI zrychlit přípravu hodin bez ohrožení soukromí žáků.
-- Co potřebujete: Účet v Claude nebo ChatGPT (většinu lekcí zvládnete s bezplatným tarifem) a vlastní téma jedné vyučovací hodiny.
+- Co potřebujete: Účet v Claude nebo ChatGPT (celý kurz zvládnete i na bezplatném účtu) a vlastní téma jedné vyučovací hodiny.
 - Doručování: next_workday
 - Perex: Deset praktických lekcí, ve kterých si k jednomu svému tématu připravíte celou hodinu od A do Z: přípravu, pracovní list ve třech úrovních, test s klíčem, kvíz, prezentaci, anonymní zpětnou vazbu i pravidla pro třídu.
 
@@ -35,7 +35,7 @@ V deseti krátkých ranních lekcích projdete miniprojekt **Jedna hodina od A d
 
 ## Co budete potřebovat
 
-Účet v Claude nebo ChatGPT. Většinu lekcí projdete na bezplatném účtu; u tvorby hotových souborů (docx, pptx) a projektů se hodí placený tarif, lekce ale vždy ukazují i bezplatnou cestu. Nepotřebujete žádné speciální školní nástroje ani znalost programování.
+Účet v Claude nebo ChatGPT. Celý kurz projdete i na bezplatném účtu: projekty jsou dostupné i v bezplatném Claude (až 5 projektů) a v ChatGPT, a pokud váš nástroj umí vytvářet soubory (Claude vytváří soubory docx a pptx i v bezplatném tarifu), stáhnete si je přímo – lekce ale vždy ukazují i postup v běžném textovém editoru nebo prezentačním programu. Nepotřebujete žádné speciální školní nástroje ani znalost programování.
 
 ## Pro koho kurz je
 

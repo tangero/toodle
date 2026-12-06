@@ -8,7 +8,7 @@
 - Předmět e-mailu: Lekce 7: Prezentace na 15 minut, která není zeď textu
 - Preheader: Krátké slajdy pro žáky a podrobné poznámky pro vás – rovnou v PPTX.
 - Délka čtení: 7 minut
-- Fakta o exportu PPTX v Claude a ChatGPT ověřena 12. 11. 2026 na support.claude.com a help.openai.com; bezplatná cesta přes PowerPoint / Google Prezentace funguje bez placeného tarifu.
+- Fakta o exportu PPTX v Claude a ChatGPT ověřena 12. 11. 2026 na support.claude.com a help.openai.com (Claude vytváří PPTX i v bezplatném tarifu); ruční cesta přes PowerPoint nebo Google Prezentace funguje v jakémkoli nástroji.
 
 ## Tělo e-mailu
 
@@ -50,8 +50,8 @@ Pravidla pro každý snímek:<br>
 <p>Přečtěte si navržené snímky, zkraťte příliš dlouhé odrážky a ověřte věcnou správnost. Pak převeďte osnovu do prezentace:</p>
 
 <ul>
-  <li><p><strong>Na placeném tarifu (Claude nebo ChatGPT):</strong> napište <em>„Vytvoř z této schválené osnovy soubor PPTX. Použij čistý, kontrastní vzhled bez přeplácaných ozdob, velké čitelné písmo (nadpis alespoň 32 pt, text alespoň 20 pt) a vlož Poznámky pro učitele do pole Speaker Notes pod každý snímek.“</em></p></li>
-  <li><p><strong>Na bezplatném účtu:</strong> otevřete prázdnou šablonu v PowerPointu, LibreOffice Impress nebo Google Prezentacích a překopírujte nadpisy, odrážky a poznámky. Díky krátkým odrážkám to zabere pět minut.</p></li>
+  <li><p><strong>Pokud váš nástroj umí vytvářet soubory (například Claude i v bezplatném tarifu nebo ChatGPT):</strong> napište <em>„Vytvoř z této schválené osnovy soubor PPTX. Použij čistý, kontrastní vzhled bez přeplácaných ozdob, velké čitelné písmo (nadpis alespoň 32 pt, text alespoň 20 pt) a vlož Poznámky pro učitele do pole Speaker Notes pod každý snímek.“</em></p></li>
+  <li><p><strong>Pokud chcete prezentaci sestavit ručně (nebo váš nástroj soubory nevytváří):</strong> otevřete prázdnou šablonu v PowerPointu, LibreOffice Impress nebo Google Prezentacích a překopírujte nadpisy, odrážky a poznámky. Díky krátkým odrážkám to zabere pět minut.</p></li>
 </ul>
 
 <p>Soubor <em>pptx</em> od AI si vždy otevřete a projděte snímek po snímku. Občas se text překrývá s okrajem nebo je písmo na zadní lavice příliš malé. Obrázky doplňte vlastní nebo z ověřených volných zdrojů (třeba Wikimedia Commons s uvedením zdroje) – nenechávejte AI vymýšlet schémata s popisky, v těch často komolí česká slova.</p>
@@ -102,11 +102,11 @@ Pravidla pro každý snímek:<br>
   "id": "e7-q1",
   "question": "Jak zadat AI přípravu prezentace do hodiny, aby snímky nebyly přeplněné textem?",
   "options": [
-    { "id": "a", "text": "Nechat AI napsat na každý snímek celý text výkladu, aby ho žáci mohli rovnou opsat." },
-    { "id": "b", "text": "Omezit počet odrážek a slov na snímku a oddělit podrobný výklad i otázky do třídy do poznámek pro učitele." },
-    { "id": "c", "text": "Zadat prezentaci o 30 snímcích bez poznámek a v hodině je rychle přeskakovat." }
+    { "id": "a", "text": "Nechat AI napsat na každý snímek celý text výkladu, aby si žáci mohli látku bez potíží přepsat." },
+    { "id": "b", "text": "Rozdělit látku do dvaceti až třiceti snímků bez poznámek a v průběhu výkladu je rychle promítat." },
+    { "id": "c", "text": "Omezit počet krátkých odrážek na snímku a podrobný výklad s otázkami přesunout do poznámek učitele." }
   ],
-  "correct_option_id": "b",
+  "correct_option_id": "c",
   "explanation": "Krátké odrážky na snímku udržují pozornost třídy na výkladu, zatímco poznámky pro učitele nesou detailní vysvětlení, časování i otázky pro žáky."
 }
 ```
