@@ -18,7 +18,7 @@ Stav: staženo 12. 11. 2026. Soubory jsou beze změn, jen přejmenované.
 ## Poznámky k datům (hodí se do lekcí jako „na co si dát pozor“)
 
 - **Rozpočet Prahy (CSV):** UTF-8, oddělovač středník, na konci řádku středník navíc (prázdný sloupec). Částky jsou v tis. Kč. Položky 1xxx–4xxx jsou příjmy, 5xxx–6xxx výdaje a 8xxx financování. Jde jen o Magistrát, bez městských částí. Rok 2026 je průběžný stav.
-- **Obyvatelé obcí:** třířádková česko-anglická hlavička, mezi obcemi jsou řádky krajů a okresů. To je dobré cvičení na „uklizení“ tabulky.
+- **Obyvatelé obcí:** titulek, třířádková česko-anglická hlavička, prázdný řádek před daty a mezi obcemi 76 popisných řádků „Okres …“ bez čísel (6 258 obcí, řádky krajů ani ČR v souboru nejsou). To je dobré cvičení na „uklizení“ tabulky.
 - **Inflace (CSV):** oddělovač čárka, takže se v českém Excelu po dvojkliku nerozdělí do sloupců. Data jsou v dlouhém formátu s kódy a typ indexu je potřeba vyfiltrovat. ČSÚ tento produkt od roku 2026 neaktualizuje (nástupce má 67 MB).
 - **Mzdy podle odvětví:** velmi široká tabulka (roky ve sloupcích), dobré cvičení na otočení tabulky.
 - **Ekonomické subjekty:** chybějící hodnoty jsou zapsané tečkou.
