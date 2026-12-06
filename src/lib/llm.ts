@@ -57,6 +57,7 @@ export async function evaluateOpenEndedAnswers(
   model = 'openrouter/auto',
 ): Promise<LLMEvalResult> {
   const hasRubric = answers.some((a) => a.rubric && a.rubric.length > 0);
+  const hasWithoutRubric = answers.some((a) => !a.rubric || a.rubric.length === 0);
 
   // Odpovědi předáváme jako JSON data, ne jako volný text promptu.
   const payload = answers.map((a) => ({
@@ -83,13 +84,15 @@ export async function evaluateOpenEndedAnswers(
   - "status": "met" (splněno), "partial" (částečně splněno – použij jen když je "povoleno_castecne": true), nebo "unmet" (nesplněno).
   - "reason": krátké zdůvodnění v češtině (max. 1 věta).
   - Body za otázky s rubrikou spočítá systém sám podle "status".
-- Pokud otázka pole "rubrika" nemá, uveď "points_awarded" jako celé číslo od 0 do max_points.`
+- Pokud otázka pole "rubrika" nemá, MUSÍŠ uvést "points_awarded" jako celé číslo od 0 do max_points.`
     : `
 - points_awarded musí být celé číslo od 0 do max_points.`;
 
-  const jsonExample = hasRubric
-    ? `{"evaluations":[{"question_id":"id-otazky","criteria":[{"criterion_id":"c1","status":"met","reason":"Krátké zdůvodnění."}],"feedback":"Krátká zpětná vazba."}]}`
-    : `{"evaluations":[{"question_id":"id-otazky","points_awarded":0,"max_points":1,"feedback":"Krátká zpětná vazba."}]}`;
+  const jsonExample = hasRubric && hasWithoutRubric
+    ? `{"evaluations":[{"question_id":"id-s-rubrikou","criteria":[{"criterion_id":"c1","status":"met","reason":"Krátké zdůvodnění."}],"feedback":"Krátká zpětná vazba."},{"question_id":"id-bez-rubriky","points_awarded":0,"max_points":1,"feedback":"Krátká zpětná vazba."}]}`
+    : hasRubric
+      ? `{"evaluations":[{"question_id":"id-otazky","criteria":[{"criterion_id":"c1","status":"met","reason":"Krátké zdůvodnění."}],"feedback":"Krátká zpětná vazba."}]}`
+      : `{"evaluations":[{"question_id":"id-otazky","points_awarded":0,"max_points":1,"feedback":"Krátká zpětná vazba."}]}`;
 
   let response: Response;
   try {
@@ -199,7 +202,10 @@ export function normalizeEvaluations(
       pointsAwarded = scored.points;
       if (scored.fallbackFeedback) fallbackFeedback = scored.fallbackFeedback;
     } else {
-      const points = Number.isFinite(ev.points_awarded) ? Math.round(ev.points_awarded!) : 0;
+      if (typeof ev.points_awarded !== 'number' || !Number.isFinite(ev.points_awarded)) {
+        throw new LLMEvaluationError(`OpenRouter nevrátil platný počet bodů u otázky ${ev.question_id}`);
+      }
+      const points = Math.round(ev.points_awarded);
       pointsAwarded = Math.min(Math.max(points, 0), maxPoints);
     }
 

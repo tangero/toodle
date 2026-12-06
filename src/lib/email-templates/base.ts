@@ -88,12 +88,16 @@ export function baseTemplate(title: string, body: string, opts: BaseOptions): st
 </html>`;
 }
 
-/** Plné tlačítko s ostrými rohy. `label` je prostý text, `url` se escapuje. Padding na <td> kvůli klasickému Outlooku. */
+/**
+ * Plné tlačítko s ostrými rohy. `label` je prostý text, `url` se escapuje.
+ * Silný border přímo na `<a>` zachovává plnou klikací plochu na mobilu i ve webových klientech
+ * a zároveň funguje v klasickém Windows Outlooku (který ignoruje padding na `<a>`).
+ */
 export function button(url: string, label: string): string {
   return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:24px 0;">
     <tr>
-      <td bgcolor="${COLOR.ink}" style="background-color:${COLOR.ink};padding:13px 24px;border-radius:0;">
-        <a href="${escapeHtml(url)}" style="display:inline-block;font-family:${FONT};font-size:16px;font-weight:600;line-height:1.3;color:#ffffff;text-decoration:none;border-radius:0;">${escapeHtml(label)}</a>
+      <td bgcolor="${COLOR.ink}" style="background-color:${COLOR.ink};border-radius:0;">
+        <a href="${escapeHtml(url)}" style="display:inline-block;background-color:${COLOR.ink};border-top:13px solid ${COLOR.ink};border-bottom:13px solid ${COLOR.ink};border-left:24px solid ${COLOR.ink};border-right:24px solid ${COLOR.ink};font-family:${FONT};font-size:16px;font-weight:600;line-height:1.3;color:#ffffff;text-decoration:none;border-radius:0;">${escapeHtml(label)}</a>
       </td>
     </tr>
   </table>`;

@@ -61,6 +61,7 @@ function validateQuestions(questions: unknown[]): string | null {
         return `Otázka ${i + 1} má neplatnou hodnoticí rubriku.`;
       }
       const rubricIds = new Set<string>();
+      let sumPoints = 0;
       for (const c of q.rubric as Array<Record<string, unknown>>) {
         if (!c || typeof c !== 'object' || typeof c.id !== 'string' || !c.id.trim() || rubricIds.has(c.id)) {
           return `Otázka ${i + 1} má neplatné nebo duplicitní id kritéria rubriky.`;
@@ -69,6 +70,16 @@ function validateQuestions(questions: unknown[]): string | null {
         if (typeof c.criterion !== 'string' || !c.criterion.trim() || typeof c.points !== 'number' || !Number.isInteger(c.points) || c.points < 1) {
           return `Otázka ${i + 1} má neplatné kritérium rubriky (${c.id}).`;
         }
+        if (c.partial_points !== undefined && (typeof c.partial_points !== 'number' || c.partial_points <= 0 || c.partial_points >= c.points)) {
+          return `Otázka ${i + 1} má neplatné partial_points u kritéria (${c.id}).`;
+        }
+        if (c.guidance !== undefined && typeof c.guidance !== 'string') {
+          return `Otázka ${i + 1} má neplatné guidance u kritéria (${c.id}).`;
+        }
+        sumPoints += c.points;
+      }
+      if (sumPoints !== q.max_points) {
+        return `Otázka ${i + 1}: součet bodů rubriky (${sumPoints}) musí odpovídat max_points (${q.max_points}).`;
       }
     }
   }

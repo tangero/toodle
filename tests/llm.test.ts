@@ -166,4 +166,39 @@ describe('evaluateOpenEndedAnswers', () => {
       },
     ], rubricAnswers)).toThrow(LLMEvaluationError);
   });
+
+  it('chybějící points_awarded u otázky bez rubriky vyhodí LLMEvaluationError (žádné tiché nulování)', () => {
+    const mixedAnswers = [
+      { questionId: 'q1', question: 'S rubrikou', answer: 'Ok', maxPoints: 1, rubric: [{ id: 'c1', criterion: 'Cíl', points: 1 }] },
+      { questionId: 'q2', question: 'Bez rubriky', answer: 'Dobrá odpověď', maxPoints: 5 },
+    ];
+    expect(() => normalizeEvaluations([
+      { question_id: 'q1', criteria: [{ criterion_id: 'c1', status: 'met', reason: 'Ok' }], feedback: 'Ok' },
+      { question_id: 'q2', feedback: 'Dobré' },
+    ], mixedAnswers)).toThrow(LLMEvaluationError);
+  });
+
+  it('smíšený test (otázka s rubrikou i bez ní) ukáže v promptu oba tvary JSONu', async () => {
+    const mixedAnswers = [
+      { questionId: 'q1', question: 'S rubrikou', answer: 'Ok', maxPoints: 1, rubric: [{ id: 'c1', criterion: 'Cíl', points: 1 }] },
+      { questionId: 'q2', question: 'Bez rubriky', answer: 'Dobrá odpověď', maxPoints: 5 },
+    ];
+    const content = JSON.stringify({
+      evaluations: [
+        { question_id: 'q1', criteria: [{ criterion_id: 'c1', status: 'met', reason: 'Ok' }], feedback: 'Ok' },
+        { question_id: 'q2', points_awarded: 4, max_points: 5, feedback: 'Skoro celé.' },
+      ],
+    });
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ model: 'm', choices: [{ message: { content } }] })));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const result = await evaluateOpenEndedAnswers('k', 'Kurz', mixedAnswers);
+    expect(result.evaluations).toEqual([
+      { question_id: 'q1', points_awarded: 1, max_points: 1, feedback: 'Ok' },
+      { question_id: 'q2', points_awarded: 4, max_points: 5, feedback: 'Skoro celé.' },
+    ]);
+    const body = JSON.parse((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string);
+    expect(body.messages[1].content).toContain('"id-s-rubrikou"');
+    expect(body.messages[1].content).toContain('"id-bez-rubriky"');
+  });
 });
