@@ -8,7 +8,7 @@
 - Předmět e-mailu: Lekce 6: Co si ChatGPT může pamatovat
 - Preheader: Dnes si ukážeme paměť, vlastní pokyny, dočasný chat a co do paměti raději nedávat.
 - Délka čtení: 7 minut
-- Fakta ověřena: 16. 11. 2026 (help.openai.com, anglická i česká verze: Memory in ChatGPT; ChatGPT Custom Instructions; Temporary chat in ChatGPT. Dále Data controls in ChatGPT)
+- Fakta ověřena: 16. 11. 2026; cesta k vlastním pokynům na webu a v mobilu znovu 11. 12. 2026 po připomínce čtenáře (help.openai.com „ChatGPT Custom Instructions“; umístění profilu vlevo dole nápověda neuvádí, je podle rozhraní) (help.openai.com, anglická i česká verze: Memory in ChatGPT; ChatGPT Custom Instructions; Temporary chat in ChatGPT. Dále Data controls in ChatGPT)
 - Ověřit před publikací: zda je paměť (Memory) dostupná na bezplatném účtu v Česku. Nápověda uvádí jen, že se funkce liší podle tarifu, regionu a platformy, proto má úkol variantu bez paměti. České názvy položek (Personalizace, Paměť, Uložené vzpomínky, Využívat historii chatů, Spravovat, Povolit přizpůsobení, Vlastní pokyny, Přizpůsobit ChatGPT, Dočasný, Personalizovaný, Nepersonalizovaný) jsou z české verze nápovědy, ne z rozhraní aplikace. Stránka „What is ChatGPT: FAQ“ tvrdí, že dočasný chat paměť nepoužívá; podrobnější a novější stránka „Temporary chat in ChatGPT“ uvádí volbu Personalized / Unpersonalized, lekce se drží jí. Počet znaků vlastních pokynů lekce záměrně neuvádí.
 
 ## Tělo e-mailu
@@ -71,10 +71,13 @@
 <p><strong>Vlastní pokyny</strong> (<em>Custom instructions</em>) jsou text, který napíšete do nastavení jednou a ChatGPT se jím řídí ve všech chatech. Říkáte v něm, co má o vás vědět a jak má odpovídat. Podle nápovědy jsou dostupné ve všech tarifech včetně bezplatného.</p>
 
 <ol>
-  <li><p>Otevřete <strong>Settings</strong> a zvolte <strong>Personalization</strong>. V mobilní aplikaci se položka jmenuje <strong>Customize ChatGPT</strong> (Přizpůsobit ChatGPT).</p></li>
-  <li><p>Zkontrolujte, že je zapnutý přepínač <strong>Enable customization</strong> (Povolit přizpůsobení).</p></li>
-  <li><p>Do pole <strong>Custom Instructions</strong> (Vlastní pokyny) napište své pokyny.</p></li>
+  <li><p>Klikněte na svůj profil (ikona nebo jméno, na webu a v aplikaci pro počítač v postranním panelu vlevo dole) a zvolte <strong>Settings</strong> (Nastavení).</p></li>
+  <li><p>Zvolte <strong>Personalization</strong> (Personalizace).</p></li>
+  <li><p>V části <strong>Custom instructions</strong> (Vlastní pokyny) zvolte <strong>ChatGPT</strong>. Pokud se objeví tlačítko <strong>Enable custom instructions</strong>, klikněte na něj.</p></li>
+  <li><p>Pokyny napište do pole <strong>ChatGPT instructions</strong> a dejte <strong>Save</strong> (Uložit).</p></li>
 </ol>
+
+<p>V mobilní aplikaci je cesta jiná: v nastavení zvolte <strong>Customize ChatGPT</strong> (Přizpůsobit ChatGPT), zapněte přepínač <strong>Enable customization</strong> (Povolit přizpůsobení) a pokyny napište do pole <strong>Custom Instructions</strong>.</p>
 
 <p>Příklad pokynů pro běžného uživatele:</p>
 
@@ -90,7 +93,7 @@
 
 <p>Vlastní pokyny můžete kdykoli upravit nebo smazat. Změna se projeví hned. Ani sem nepište citlivé údaje: podle nápovědy se i informace z vlastních pokynů mohou používat ke zlepšování modelů, pokud to nemáte vypnuté v nastavení, které jsme si ukázali včera.</p>
 
-<p>Oficiální popis: <a target="_blank" rel="noopener noreferrer nofollow" href="https://help.openai.com/en/articles/8096356-custom-instructions-for-chatgpt">ChatGPT Custom Instructions</a>.</p>
+<p>Oficiální popis: <a target="_blank" rel="noopener noreferrer nofollow" href="https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions">ChatGPT Custom Instructions</a>.</p>
 
 <h3><strong>4. Co si do paměti a pokynů ukládat</strong></h3>
 
@@ -140,8 +143,9 @@
 <h3><strong>Dnešní úkol</strong></h3>
 
 <ol>
-  <li><p>Otevřete nastavení ChatGPT a najděte část <strong>Personalization</strong> (Personalizace).</p></li>
-  <li><p>Zapněte <strong>Enable customization</strong> (Povolit přizpůsobení) a do pole <strong>Custom Instructions</strong> (Vlastní pokyny) vložte:<br><strong>„Odpovídej česky a v krátkých odrážkách.“</strong></p></li>
+  <li><p>Otevřete vlastní pokyny podle postupu v oddílu 3: profil vlevo dole → <strong>Settings</strong> → <strong>Personalization</strong> → <strong>Custom instructions</strong> → <strong>ChatGPT</strong>. V mobilní aplikaci nastavení → <strong>Customize ChatGPT</strong>.</p></li>
+  <li><p>Pokud se objeví <strong>Enable custom instructions</strong>, klikněte na něj, v mobilu zapněte přepínač <strong>Enable customization</strong>. Bez toho se pokyny nepoužijí.</p></li>
+  <li><p>Do pole pro pokyny (<strong>ChatGPT instructions</strong>, v mobilu <strong>Custom Instructions</strong>) vložte a uložte:<br><strong>„Odpovídej česky a v krátkých odrážkách.“</strong></p></li>
   <li><p>Otevřete nový chat a napište:<br><strong>„Doporuč mi tři sci-fi knihy pro začátečníka v tomto žánru.“</strong></p></li>
   <li><p>Zkontrolujte, jestli je odpověď opravdu v odrážkách.</p></li>
   <li><p>Potom napište:<br><strong>„Přidej další dvě knihy, ale tentokrát odpověz v krátkých odstavcích.“</strong></p></li>

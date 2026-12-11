@@ -9,6 +9,7 @@
 - Preheader: Necháte AI spočítat výdaje Magistrátu za tři roky, uděláte graf a jeden součet ověříte.
 - Délka čtení: 8 minut
 - Poznámka pro autory: kontrolní hodnoty spočítány ze souborů `rozpocet-praha-mhmp-2024/2025/2026.csv` 12. 11. 2026 (sloupec rozpocet_schvaleny, položky začínající 5 a 6). Výdaje celkem 109,4 / 113,5 / 119,1 mld. Kč, oblast Doprava 38,1 / 39,6 / 41,5 mld. Kč.
+- Úprava 11. 12. 2026: oddíl 1 přepsán srozumitelněji (odpověď „nerozuměl jsem“ k oddílu 1, bez komentáře); přidáno rozlišení spočítáno/odhadnuto a kontrolní otázka. Názvy kroků v rozhraní záměrně neuvádí.
 - Fakta o funkcích ověřena: 12. 11. 2026 (help.openai.com „ChatGPT capabilities overview“ – Data analysis; support.claude.com – artefakty)
 
 ## Tělo e-mailu
@@ -20,9 +21,18 @@
 
 <h3><strong>1. Kdy AI počítá a kdy odhaduje</strong></h3>
 
-<p>Jazykový model sám o sobě počítat neumí spolehlivě. Když mu dáte tisíc čísel a zeptáte se na součet, může ho odhadnout, a odhad bude vypadat stejně sebejistě jako správný výsledek.</p>
+<p>AI píše text tak, že odhaduje, jaké slovo má následovat. U čísel to znamená, že když jí dáte tisíc čísel a zeptáte se na součet, může výsledek jen odhadnout. Odhad přitom vypadá stejně sebejistě jako správný výsledek a na první pohled je nepoznáte.</p>
 
-<p>Claude i ChatGPT proto umí něco lepšího: napíšou si krátký program, <strong>spustí ho nad vaším souborem</strong> a výsledek vám ukážou. Pak nejde o odhad, ale o výpočet. Poznáte to tak, že v průběhu práce vidíte kroky jako „analyzuji soubor“ a že vám AI na požádání ukáže postup. Když u výsledku žádný postup není, berte číslo jako odhad.</p>
+<p>Claude i ChatGPT proto umí počítat jinak: samy si napíšou krátký program (pár řádků kódu, který sčítá a třídí), <strong>spustí ho nad vaším souborem</strong> a ukážou výsledek. Takové číslo je spočítané stejně, jako by ho spočítal Excel.</p>
+
+<p>Jak to rozlišit v praxi:</p>
+
+<ul>
+  <li><p><strong>Spočítáno:</strong> v odpovědi je krok, ve kterém AI spustila kód nad souborem, a právě tohle číslo je ve výstupu toho kódu.</p></li>
+  <li><p><strong>Odhadnuto:</strong> číslo přijde rovnou v textu odpovědi a žádný spuštěný výpočet, ze kterého by vyšlo, v odpovědi není.</p></li>
+</ul>
+
+<p>Pozor na jednu past: AI může kód spustit jen k načtení souboru a součet pak přesto odhadnout. Nestačí tedy, že nějaký kód proběhl, musí z něj vyjít to konkrétní číslo. Když si nejste jistí, napište: <strong>„Spočítej tohle číslo znovu programem nad souborem a ukaž mi výstup výpočtu.“</strong> Číslo, které ve výstupu výpočtu nenajdete, berte jako odhad a neposílejte ho dál.</p>
 
 <h3><strong>2. České CSV a jeho nástrahy</strong></h3>
 
