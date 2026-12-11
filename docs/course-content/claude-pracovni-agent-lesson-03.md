@@ -9,6 +9,7 @@
 - Preheader: První úloha, při které se soubory opravdu hýbou. Proto vždy na kopii.
 - Délka čtení: 6 minut + asi 25 minut práce
 - Režim doručení: on_click
+- Úprava 11. 12. 2026 po připomínce čtenářky: krok 1 výslovně rozlišuje vnější složku `neuklizena-slozka` a vnitřní originál `Neuklizena slozka`, jejichž jména se liší jen velikostí písmene a pomlčkou.
 - Poznámka pro autory: obsah `neuklizena-slozka.zip` ověřen 12. 11. 2026. Složka „Neuklizena slozka“ má 12 souborů ve třech úrovních (kořen, „k vyrizeni“, „stare“). Duplicity: zpráva o plnění rozpočtu 2× (`duvodova-zprava-i-hl-m-praha.pdf`, `k vyrizeni/zprava - precist!!.pdf`), rozpočet 2025 2× (`data (1).csv`, `stare/rozpocet25 KOPIE.csv`). Unikátních souborů je 10. Vedle složky jsou tři soubory ZDROJE-*.txt.
 
 ## Tělo e-mailu
@@ -39,8 +40,13 @@
 <ol>
   <li><p>Stáhněte do složky Kurz AI cvičnou sadu a rozbalte ji:<br>
   <a target="_blank" rel="noopener noreferrer nofollow" href="https://skola.aivefirmach.cz/soubory/neuklizena-slozka.zip"><strong>Stáhnout sadu Neuklizená složka (ZIP, 6 MB)</strong></a></p></li>
-  <li><p>Po rozbalení vznikne složka <strong>neuklizena-slozka</strong>. V ní je složka <strong>Neuklizena slozka</strong> a tři soubory ZDROJE. Složku Neuklizena slozka zkopírujte (Ctrl+C a Ctrl+V, na Macu Cmd), kopii přesuňte <strong>přímo do složky Kurz AI</strong> a přejmenujte ji na <strong>Uklid - pracovni</strong>.</p></li>
-  <li><p>Podívejte se dovnitř. Soubory jako <em>data (1).csv</em>, <em>tabulka.xlsx</em> nebo <em>export_final_v2.csv</em> asi znáte i ze svého počítače.</p></li>
+  <li><p>Po rozbalení vznikne složka <strong>neuklizena-slozka</strong> (malými písmeny, s pomlčkou). Uvnitř je další složka s téměř stejným jménem, <strong>Neuklizena slozka</strong> (velké N, mezera), a vedle ní tři soubory ZDROJE. Nenechte se zmást: vnější složka je jen obal balíčku, vnitřní je originál, se kterým se nic nedělá.</p></li>
+  <li><p>Vnitřní složku Neuklizena slozka zkopírujte (Ctrl+C a Ctrl+V, na Macu Cmd), kopii přesuňte <strong>přímo do složky Kurz AI</strong> a přejmenujte ji na <strong>Uklid - pracovni</strong>. Ve složce Kurz AI pak máte:</p>
+  <ul>
+    <li><p><strong>neuklizena-slozka</strong>: obal balíčku, uvnitř originál <strong>Neuklizena slozka</strong> a soubory ZDROJE. Sem nesahejte.</p></li>
+    <li><p><strong>Uklid - pracovni</strong>: vaše kopie. Jen s ní bude Claude pracovat.</p></li>
+  </ul></li>
+  <li><p>Podívejte se do složky Uklid - pracovni. Soubory jako <em>data (1).csv</em>, <em>tabulka.xlsx</em> nebo <em>export_final_v2.csv</em> asi znáte i ze svého počítače.</p></li>
 </ol>
 
 <h3><strong>Krok 2: brief na úklid</strong></h3>
