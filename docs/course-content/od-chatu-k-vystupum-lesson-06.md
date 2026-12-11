@@ -28,11 +28,11 @@
 <p>Jak to rozlišit v praxi:</p>
 
 <ul>
-  <li><p><strong>Spočítáno:</strong> během práce se objeví krok, že AI soubor analyzuje nebo spouští kód, a na požádání vám ukáže kód, kterým číslo spočítala.</p></li>
-  <li><p><strong>Odhadnuto:</strong> číslo přijde rovnou v textu odpovědi a žádný kód za ním není.</p></li>
+  <li><p><strong>Spočítáno:</strong> v odpovědi je krok, ve kterém AI spustila kód nad souborem, a právě tohle číslo je ve výstupu toho kódu.</p></li>
+  <li><p><strong>Odhadnuto:</strong> číslo přijde rovnou v textu odpovědi a žádný spuštěný výpočet, ze kterého by vyšlo, v odpovědi není.</p></li>
 </ul>
 
-<p>Když si nejste jistí, zeptejte se: <strong>„Spočítal jsi to programem nad souborem, nebo odhadem? Ukaž mi kód.“</strong> Číslo bez kódu berte jako odhad a neposílejte ho dál.</p>
+<p>Pozor na jednu past: AI může kód spustit jen k načtení souboru a součet pak přesto odhadnout. Nestačí tedy, že nějaký kód proběhl, musí z něj vyjít to konkrétní číslo. Když si nejste jistí, napište: <strong>„Spočítej tohle číslo znovu programem nad souborem a ukaž mi výstup výpočtu.“</strong> Číslo, které ve výstupu výpočtu nenajdete, berte jako odhad a neposílejte ho dál.</p>
 
 <h3><strong>2. České CSV a jeho nástrahy</strong></h3>
 

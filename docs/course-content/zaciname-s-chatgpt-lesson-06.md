@@ -144,6 +144,7 @@
 
 <ol>
   <li><p>Otevřete vlastní pokyny podle postupu v oddílu 3: profil vlevo dole → <strong>Settings</strong> → <strong>Personalization</strong> → <strong>Custom instructions</strong> → <strong>ChatGPT</strong>. V mobilní aplikaci nastavení → <strong>Customize ChatGPT</strong>.</p></li>
+  <li><p>Pokud se objeví <strong>Enable custom instructions</strong>, klikněte na něj, v mobilu zapněte přepínač <strong>Enable customization</strong>. Bez toho se pokyny nepoužijí.</p></li>
   <li><p>Do pole pro pokyny (<strong>ChatGPT instructions</strong>, v mobilu <strong>Custom Instructions</strong>) vložte a uložte:<br><strong>„Odpovídej česky a v krátkých odrážkách.“</strong></p></li>
   <li><p>Otevřete nový chat a napište:<br><strong>„Doporuč mi tři sci-fi knihy pro začátečníka v tomto žánru.“</strong></p></li>
   <li><p>Zkontrolujte, jestli je odpověď opravdu v odrážkách.</p></li>
