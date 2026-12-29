@@ -4,7 +4,7 @@ Projekt běží jako Cloudflare Worker (Astro 6 + `@astrojs/cloudflare`). Lokál
 
 ## Požadavky
 
-- Node.js >= 22.12
+- Node.js >= 22.23.4
 - Wrangler (je v devDependencies)
 
 ## Rychlý start
