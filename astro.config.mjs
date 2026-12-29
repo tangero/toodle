@@ -10,6 +10,8 @@ export default defineConfig({
   adapter: cloudflare(),
   integrations: [react()],
   site: 'https://skola.aivefirmach.cz',
+  // Astro 7 jinak maže mezery mezi řádkovými prvky na nových řádcích („slovoslovo“).
+  compressHTML: true,
   // Kontrolu Origin dělá src/middleware.ts – potřebuje výjimky (one-click odhlášení, webhook, crony).
   security: { checkOrigin: false },
   vite: {

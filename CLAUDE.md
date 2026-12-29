@@ -29,9 +29,9 @@ npm run generate-types   # wrangler types → worker-configuration.d.ts
 
 ## Architektura
 
-**Astro 6 v režimu `output: 'server'` na Cloudflare Workers** (`@astrojs/cloudflare`). PRD místy zmiňuje Cloudflare Pages, ve skutečnosti jde o Worker s vlastním vstupem `src/worker.ts`: `fetch` předává Astro `handle()` a `scheduled` obsluhuje crony. Statické assets jsou z `dist/client`.
+**Astro 7 v režimu `output: 'server'` na Cloudflare Workers** (`@astrojs/cloudflare` 14; verze 15 ruší `wrangler.jsonc` a nasazuje se přes `cf`, proto na ni zatím nepřecházet). PRD místy zmiňuje Cloudflare Pages, ve skutečnosti jde o Worker s vlastním vstupem `src/worker.ts`: `fetch` předává Astro `handle()` a `scheduled` obsluhuje crony. Statické assets jsou z `dist/client`.
 
-- **Přístup k env a bindingům výhradně přes `import { env } from '@lib/env'`** (obaluje `cloudflare:workers`, typ `AppEnv`). `locals.runtime.env` v Astro 6 vyhazuje výjimku (viz `MIGRATION_NEEDED.md`). Nové secrets a bindingy patří do `AppEnv` v `src/lib/env.ts`.
+- **Přístup k env a bindingům výhradně přes `import { env } from '@lib/env'`** (obaluje `cloudflare:workers`, typ `AppEnv`). `locals.runtime.env` od Astra 6 vyhazuje výjimku (viz `MIGRATION_NEEDED.md`). Nové secrets a bindingy patří do `AppEnv` v `src/lib/env.ts`.
 - **Aliasy** `@lib/*`, `@components/*` a `@layouts/*` jsou definované třikrát: v `tsconfig.json`, ve `vite.resolve.alias` v `astro.config.mjs` a ve `vitest.config.ts`.
 - **Databáze D1** bez ORM: tenké helpery `getOne` / `getAll` / `run` v `src/lib/db.ts` (`run` vrací `meta.changes`, používá se pro podmíněné „claim“ UPDATE). Víc příkazů atomicky → `env.DB.batch()`. ID jsou ULID (`generateId()`).
   - **Časy se ukládají ve formátu SQLite `YYYY-MM-DD HH:MM:SS` (UTC)**, vždy přes `toSqlDateTime()` z `src/lib/time.ts`, porovnávají se `datetime(col) <= datetime('now')`. ISO formát s `T` se s `datetime('now')` textově porovnává špatně.
